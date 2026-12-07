@@ -1,0 +1,17 @@
+{
+  "name": "The Fallen Planet Map Editor",
+  "short_name": "FP Map",
+  "description": "เครื่องมือสร้างแมพ 3D จากโมเดล GLB เก็บงานใน Google Drive ของคุณ",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f0d13",
+  "theme_color": "#15121a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

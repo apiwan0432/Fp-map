@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Fallen Planet Map Editor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15121a">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FP Map">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped game-engine editor: quiet chrome, exact controls, the world is the star
+   IDEA: the scene view of a level editor working on a crashed red planet
+   PICTURE: the live 3D viewport with sculpted crater terrain, framed by a floating tool rail
+   COLOUR and TYPE: one dusk-violet night palette in both themes; ember for action, lilac for selection; Chakra Petch (Thai-capable) for UI labels, Sarabun for text
+   LAYOUT: top bar; asset browser left, viewport centre, tabs right; under 860px viewport, then tabs and one panel */
+:root{color-scheme:dark;--bg:#0f0d13;--pn:#17141c;--pn2:#1f1b26;--pn3:#2a2533;--ln:#322c3b;--ink:#efeaf4;--mu:#a39bb0;--em:#ff6a3d;--em2:#ff9466;--li:#a99bff;--ok:#6fd3a0;--r:12px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:15px/1.5 Sarabun,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{font-family:"Chakra Petch",Sarabun,sans-serif;font-weight:500;background:var(--pn3);border:1px solid #3b3446;border-radius:9px;min-height:36px;padding:4px 12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s}
+button:hover{border-color:#5d5469;background:#322c3c}
+button.pri{background:linear-gradient(180deg,var(--em2),var(--em));border-color:var(--em);color:#200c05;font-weight:600}
+button.ghost{background:transparent;border-color:transparent}button.ghost:hover{background:var(--pn3)}
+button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));border-color:var(--em);color:#200c05}
+button:disabled{opacity:.45;cursor:default}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--li);outline-offset:2px}
+input,select,textarea{background:#110f15;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font-size:16px;width:100%}
+input[type=range]{padding:0;accent-color:var(--em);background:transparent;border:0;height:28px}
+input[type=color]{height:38px;padding:3px}
+h2{font:600 14px/1.2 "Chakra Petch",sans-serif;margin:0;color:var(--ink)}
+.mu{color:var(--mu);font-size:13px}
+kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-sel" viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.8L9.5 19z"/></symbol>
+ <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9M12 12l8-4.5M12 12L4 7.5"/></symbol>
+ <symbol id="i-scat" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="16" cy="5" r="1.5"/><circle cx="12" cy="13" r="2.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="18" cy="17" r="2"/></symbol>
+ <symbol id="i-ter" viewBox="0 0 24 24"><path d="M2 19l6.5-10 4 6 3-4L22 19z"/><path d="M8.5 9l1.8 2.7"/></symbol>
+ <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
+ <symbol id="i-rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></symbol>
+ <symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 20v-6M4 20h6M4 20l6.5-6.5M20 4h-6M20 4v6M20 4l-6.5 6.5"/></symbol>
+ <symbol id="i-mag" viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4z"/><path d="M6 8h4M14 8h4"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+ <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.2 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+ <symbol id="i-disk" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v5h8V4M8 20v-6h8v6"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+ <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+ <symbol id="i-top" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 15l9-6 9 6-9 6z"/><path d="M12 9V3"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+ <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(180deg,#1b1721,#15121a);border-bottom:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:4px}
+.logo svg{width:34px;height:34px;flex:none}
+.logo div{display:flex;flex-direction:column;line-height:1.05}
+.logo small{font:600 10.5px "Chakra Petch",sans-serif;color:var(--em2);letter-spacing:.04em}
+.logo b{font:700 17px "Chakra Petch",sans-serif}
+.mapbtn{max-width:280px;background:var(--pn2);gap:8px}
+.mapbtn span{overflow:hidden;text-overflow:ellipsis}
+.status{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu);white-space:nowrap}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--mu)}
+.status.ok .dot{background:var(--ok)}.status.busy .dot{background:var(--em2)}
+.sp{flex:1}
+.tb{display:flex;gap:4px}
+.brk{display:none}
+@media (max-width:860px),(max-height:500px){.top{flex-wrap:wrap;gap:6px 4px;padding:6px 8px}.logo{margin:0}.logo svg{width:30px;height:30px}.logo div,.sp{display:none}.lbl{display:none}
+ .mapbtn{order:1;flex:1 1 0;max-width:none;min-height:38px;padding:4px 8px}.top .tb{order:2}#bImport{order:3}#bExport{order:4}.brk{display:block;order:5;flex-basis:100%;height:0}
+ .status{order:6;flex:1 1 0}#bDrive{order:7}#bInstall{order:8}#bFull{order:9}#bHelp{order:10}#bDrive span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.top button{min-height:38px}.top .tb button,#bImport,#bExport,#bFull,#bHelp{padding:4px 9px}}
+:fullscreen body{height:100dvh}
+@media (max-width:860px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){.top{flex-wrap:nowrap;padding:4px 8px}.logo,.brk,#statusTx,#bInstall span{display:none}.status{flex:0 0 auto}.top button{min-height:34px}}
+</style>
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2502c"/><stop offset="1" stop-color="#5a1d18"/></radialGradient></defs><circle cx="20" cy="21" r="12" fill="url(#pl)"/><path d="M14 16l5 4-2 5 6 3" stroke="#2a0d08" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="21" rx="18" ry="5" fill="none" stroke="#a99bff" stroke-width="1.6" stroke-dasharray="20 6" transform="rotate(-18 20 21)"/></svg>
+    <div><small>THE FALLEN PLANET</small><b>Map Editor</b></div></div>
+  <button class="mapbtn" id="bMaps" title="จัดการแมพ"><svg class="i"><use href="#i-map"/></svg><span id="mapName">…</span></button>
+  <div class="status" id="status"><span class="dot"></span><span id="statusTx">กำลังเปิด…</span></div>
+  <button id="bDrive" title="บัญชี Google Drive"><svg class="i"><use href="#i-cloud"/></svg><span>เชื่อม Drive</span></button>
+  <span class="sp"></span>
+  <div class="tb"><button class="ghost" id="bUndo" title="ย้อนกลับ (Ctrl+Z)" aria-label="ย้อนกลับ"><svg class="i"><use href="#i-undo"/></svg></button><button class="ghost" id="bRedo" title="ทำซ้ำ (Ctrl+Y)" aria-label="ทำซ้ำ"><svg class="i"><use href="#i-redo"/></svg></button></div>
+  <button id="bImport"><svg class="i"><use href="#i-up"/></svg><span class="lbl">นำเข้า</span></button>
+  <button class="pri" id="bExport"><svg class="i"><use href="#i-down"/></svg><span class="lbl">ส่งออก</span></button>
+  <button class="ghost" id="bInstall" title="ติดตั้งเป็นแอพ"><svg class="i"><use href="#i-phone"/></svg><span>ติดตั้งแอพ</span></button>
+  <button class="ghost" id="bFull" title="เต็มจอ" aria-label="เต็มจอ" hidden><svg class="i"><use href="#i-full"/></svg></button>
+  <span class="brk"></span>
+  <button class="ghost" id="bHelp" aria-label="วิธีใช้" style="font-weight:700">?</button>
+  <input id="fileIn" type="file" accept=".glb,.zip,.json" multiple hidden>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:clamp(260px,24vw,340px) minmax(0,1fr) 300px;min-height:0}
+.side{display:flex;flex-direction:column;background:var(--pn);min-height:0}
+.left{border-right:1px solid var(--ln)}.right{border-left:1px solid var(--ln)}
+.pane{display:flex;flex-direction:column;min-height:0;flex:1;padding:12px;gap:10px;overflow:auto}
+.right .pane:not(.on){display:none}
+.tabs{display:flex;gap:2px;padding:8px 8px 0;border-bottom:1px solid var(--ln);background:var(--pn)}
+.tabs button{flex:1;border:0;border-radius:9px 9px 0 0;background:transparent;color:var(--mu);border-bottom:2px solid transparent;min-height:38px}
+.tabs button[aria-pressed=true]{background:var(--pn2);color:var(--ink);border-bottom-color:var(--em)}
+.dock,.grab{display:none}
+@media (max-width:860px),(max-height:500px){
+ body{height:100dvh;overflow:hidden}
+ .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"vp" "sheet" "dock"}
+ .side{display:contents}
+ .vp{grid-area:vp}
+ .pane{grid-area:sheet;flex:none;background:var(--pn);height:40dvh;overflow:auto;border-top:1px solid var(--ln);padding-top:0}
+ .big .pane{height:74dvh}
+ .pane:not(.mon),.shut .pane{display:none!important}
+ .right .tabs{display:none}
+ .dock{grid-area:dock;display:flex;gap:2px;background:#141119;border-top:1px solid var(--ln);padding:3px 6px calc(3px + env(safe-area-inset-bottom))}
+ .dock button{flex:1;flex-direction:column;gap:1px;border:0;background:transparent;color:var(--mu);min-height:50px;font-size:12px;padding:4px 2px;position:relative;border-radius:10px}
+ .dock button svg.i{width:22px;height:22px}
+ .dock button[aria-pressed=true]{background:#ff6a3d1f;color:var(--em2)}
+ .shut .dock button[aria-pressed=true]{background:transparent;color:var(--mu)}
+ .dock button.dot::after{content:'';position:absolute;top:6px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--li)}
+ .grab{display:flex;position:sticky;top:0;z-index:3;align-items:center;gap:6px;margin:0 -12px;padding:10px 4px 6px 14px;background:var(--pn);border:0;border-bottom:1px solid var(--ln);border-radius:0;min-height:46px;justify-content:flex-start;flex:none}
+ .grab:hover{background:var(--pn)}
+ .grab::before{content:'';position:absolute;top:4px;left:50%;width:38px;height:4px;border-radius:2px;background:#4b4457;transform:translateX(-50%)}
+ .grab b{flex:1;text-align:left;font-size:14.5px}
+ .grab span{display:grid;place-items:center;width:38px;height:34px;border-radius:8px;color:var(--mu)}
+}
+@media (max-width:860px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){
+ .main{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:minmax(0,1fr);grid-template-areas:"vp sheet dock"}
+ .pane,.big .pane{height:auto;width:min(340px,46vw);border-top:0;border-left:1px solid var(--ln)}
+ .dock{flex-direction:column;justify-content:center;border-top:0;border-left:1px solid var(--ln);padding:4px calc(4px + env(safe-area-inset-right)) 4px 4px}
+ .dock button{flex:0 0 auto;width:62px;min-height:56px}
+ .grab{padding-top:6px}.grab::before,.grab .ex{display:none}
+}
+</style>
+<main class="main">
+  <aside class="side left">
+    <section class="pane mon" data-p="lib" id="libPane">
+      <style>
+      .lhead{display:flex;align-items:center;gap:8px}
+      .lhead h2{flex:1}
+      .sz{display:flex;background:#110f15;border:1px solid var(--ln);border-radius:8px;padding:2px}
+      .sz button{min-height:28px;padding:0 8px;border:0;background:transparent;font-size:12px}
+      .chips{display:flex;flex-wrap:wrap;gap:6px}
+      .chip{min-height:32px;padding:2px 11px;border-radius:99px;font-size:13px;background:var(--pn2);gap:7px}
+      .chip i{width:9px;height:9px;border-radius:50%;flex:none}
+      .chip em{font-style:normal;color:var(--mu);font-size:11.5px}
+      .chip[aria-pressed=true] em{color:#4a1a0c}
+      .chip.drop-on{outline:2px dashed var(--li)}
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,112px),1fr));gap:10px;align-content:start}
+      .card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:var(--r);overflow:hidden;background:var(--pn2);border:1.5px solid #2e2836;text-align:left;white-space:normal;min-height:0;font-family:Sarabun,sans-serif;font-weight:400}
+      .card:hover{border-color:#5d5469;background:var(--pn2)}
+      .card[aria-pressed=true]{border-color:var(--em);background:var(--pn2);color:var(--ink);box-shadow:0 0 0 3px #ff6a3d33}
+      .card .th{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 38%,#4a3f55 0,#2a2432 48%,#18141d 100%)}
+      .card .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%}
+      .card .th .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-size:12px;color:var(--em2)}
+      .card .meta{display:flex;align-items:center;gap:6px;padding:6px 8px 8px}
+      .card .meta b{flex:1;font-weight:600;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+      .card .cnt{position:absolute;left:7px;top:7px;font:600 11px "Chakra Petch",sans-serif;background:#0f0d13cc;border-radius:6px;padding:1px 6px;color:var(--ink)}
+      .card .dotc{width:8px;height:8px;border-radius:50%;flex:none}
+      .card .mo{position:absolute;right:5px;top:5px;width:30px;height:30px;min-height:30px;padding:0;border-radius:8px;background:#0f0d13cc;border:0;opacity:.85}
+      .card .spin{position:absolute;inset:auto 8px 8px auto;width:16px;height:16px;border-radius:50%;border:2px solid #ffffff33;border-top-color:var(--em2);animation:sp .8s linear infinite}
+      @keyframes sp{to{transform:rotate(360deg)}}
+      .drop{border:1.5px dashed #4b4457;border-radius:var(--r);padding:16px 12px;text-align:center;color:var(--mu);font-size:13.5px;cursor:pointer;display:grid;gap:4px;place-items:center}
+      .drop svg{width:26px;height:26px;color:var(--em2)}
+      #libPane.hot{background:linear-gradient(#ff6a3d12,#ff6a3d12),var(--pn);outline:2px dashed var(--em);outline-offset:-6px}
+      .sec{font:600 12px "Chakra Petch",sans-serif;color:var(--mu);margin:4px 0 -2px}
+      </style>
+      <div class="lhead"><h2>คลังโมเดล</h2>
+        <div class="sz" role="group" aria-label="ขนาดภาพ"><button data-cw="84">S</button><button data-cw="112">M</button><button data-cw="150">L</button></div>
+        <button class="pri" id="bAddGlb" style="min-height:32px;padding:2px 10px"><svg class="i"><use href="#i-plus"/></svg>GLB</button></div>
+      <input id="libSearch" type="search" placeholder="ค้นหาโมเดล…">
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="libGrid"></div>
+      <div class="drop" id="drop" tabindex="0" role="button"><svg class="i"><use href="#i-up"/></svg><span>ลากไฟล์ <b>.glb</b> มาวางตรงนี้ หรือแตะเพื่อเลือก</span><span class="mu" id="dropCat"></span></div>
+      <p class="mu" id="syncNote" style="margin:0;display:flex;gap:6px;align-items:center"></p>
+    </section>
+  </aside>
+
+  <div class="vp" id="vp">
+    <style>
+    .vp{position:relative;min-height:0;background:#0b0a0e;touch-action:none;overflow:hidden}
+    .vp canvas{display:block;width:100%;height:100%;outline:none}
+    .boot{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font:600 15px "Chakra Petch",sans-serif}
+    .glass{background:#16131bdd;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #3a3345;border-radius:14px;box-shadow:0 8px 24px #0006}
+    .rail{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:6px;z-index:2}
+    .rail button{width:42px;height:42px;min-height:42px;padding:0;border:0;background:transparent;border-radius:10px;position:relative}
+    .rail button:hover{background:var(--pn3)}
+    .rail button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));color:#200c05}
+    .rail button svg.i{width:21px;height:21px}
+    .rail hr{border:0;border-top:1px solid var(--ln);margin:3px 4px;width:auto}
+    .rail button::after{content:attr(data-tip);position:absolute;left:52px;top:50%;transform:translateY(-50%);background:var(--ink);color:#16131b;font:600 12px "Chakra Petch",Sarabun,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+    .rail button:hover::after{opacity:1}
+    .ctx{position:absolute;top:10px;left:70px;right:150px;display:flex;justify-content:center;pointer-events:none;z-index:2}
+    .ctx>div{pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:7px 12px;max-width:100%}
+    .ctx label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);white-space:nowrap}
+    .ctx input[type=range]{width:96px}
+    .ctx input[type=number]{width:64px;padding:4px 6px;font-size:14px}
+    .ctx .seg{display:flex;gap:2px;background:#110f15;border-radius:9px;padding:2px}
+    .ctx .seg button{border:0;background:transparent;min-height:32px;padding:2px 10px;font-size:13px}
+    .ctx .seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em))}
+    .ctx .ast{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
+    .ctx .ast img{width:30px;height:30px;object-fit:contain;background:#2a2432;border-radius:7px}
+    .ctx .tog{min-height:32px;font-size:13px;padding:2px 10px}
+    .vbtn{position:absolute;top:10px;right:10px;display:flex;gap:2px;padding:4px;z-index:2}
+    .vbtn button{width:36px;height:36px;min-height:36px;padding:0;border:0;background:transparent}
+    .hint{position:absolute;left:70px;bottom:10px;padding:6px 11px;font-size:13px;color:var(--mu);max-width:calc(100% - 200px)}
+    .stat{position:absolute;right:10px;bottom:10px;padding:5px 10px;font:600 12px "Chakra Petch",sans-serif;color:var(--mu)}
+    .vpdrop{position:absolute;inset:0;border:3px dashed var(--em);background:#ff6a3d14;display:grid;place-items:center;font:600 18px "Chakra Petch",sans-serif;pointer-events:none;z-index:4}
+    @media (max-width:860px),(max-height:500px){
+      .rail{top:auto;bottom:8px;left:50%;transform:translateX(-50%);flex-direction:row;padding:4px;gap:2px}
+      .rail hr{border-top:0;border-left:1px solid var(--ln);margin:4px 2px}
+      .rail button{width:38px;height:38px;min-height:38px}.rail button::after{display:none}
+      .ctx{left:8px;right:8px;top:8px;justify-content:flex-start}.ctx>div{flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+      .ctx{right:56px}.vbtn{top:8px;right:8px;flex-direction:column;padding:2px}
+      .hint,.stat{display:none}
+      .rail{max-width:calc(100% - 16px);overflow-x:auto}
+    }
+    </style>
+    <div class="boot" id="boot">กำลังโหลด 3D engine…</div>
+    <nav class="rail glass" aria-label="เครื่องมือ">
+      <button data-mode="select" data-tip="เลือก / แก้ไข  (Q)" aria-label="เลือก"><svg class="i"><use href="#i-sel"/></svg></button>
+      <button data-mode="place" data-tip="วางโมเดล  (1)" aria-label="วาง"><svg class="i"><use href="#i-place"/></svg></button>
+      <button data-mode="scatter" data-tip="โปรยโมเดล  (2)" aria-label="โปรย"><svg class="i"><use href="#i-scat"/></svg></button>
+      <button data-mode="terrain" data-tip="ปั้นภูมิประเทศ  (3)" aria-label="ภูมิประเทศ"><svg class="i"><use href="#i-ter"/></svg></button>
+      <hr>
+      <button data-gz="translate" data-tip="ย้าย  (W)" aria-label="ย้าย"><svg class="i"><use href="#i-move"/></svg></button>
+      <button data-gz="rotate" data-tip="หมุน  (E)" aria-label="หมุน"><svg class="i"><use href="#i-rot"/></svg></button>
+      <button data-gz="scale" data-tip="ย่อ/ขยาย  (R)" aria-label="ย่อขยาย"><svg class="i"><use href="#i-scale"/></svg></button>
+      <hr>
+      <button id="bSnap" data-tip="ยึดตาราง  (G)" aria-label="Snap"><svg class="i"><use href="#i-mag"/></svg></button>
+    </nav>
+    <div class="ctx"><div class="glass" id="ctx"></div></div>
+    <div class="vbtn glass"><button id="bFocus" title="โฟกัสวัตถุ (F)" aria-label="โฟกัส"><svg class="i"><use href="#i-focus"/></svg></button><button id="bTop" title="มุมบน" aria-label="มุมบน"><svg class="i"><use href="#i-top"/></svg></button><button id="bHome" title="มุมปกติ" aria-label="มุมปกติ"><svg class="i"><use href="#i-home"/></svg></button></div>
+    <div class="hint glass" id="hint"></div>
+    <div class="stat glass" id="stat"></div>
+    <div class="vpdrop" id="vpdrop" hidden>วางเพื่อเพิ่มเข้าคลัง</div>
+  </div>
+
+
+  <aside class="side right">
+    <nav class="tabs"><button data-r="insp">คุณสมบัติ</button><button data-r="objs">วัตถุ</button><button data-r="scene">ฉาก</button></nav>
+    <section class="pane" data-p="insp">
+      <style>
+      .f{display:grid;gap:4px}.f>label,.lb{font-size:12.5px;color:var(--mu)}
+      .xyz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+      .xyz input{text-align:right;padding:6px 7px}
+      .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .row{display:flex;flex-wrap:wrap;gap:6px}.row>button{flex:1}
+      .empty{display:grid;gap:10px;place-items:center;text-align:center;color:var(--mu);font-size:14px;padding:28px 8px}
+      .empty svg{width:40px;height:40px;color:#4b4457}
+      .err{color:var(--em2);font-size:12.5px}
+      .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mu);cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--em)}
+      .ihead{display:flex;gap:10px;align-items:center}
+      .ihead img,.ihead .ph{width:56px;height:56px;border-radius:10px;object-fit:contain;background:radial-gradient(circle at 50% 38%,#4a3f55,#18141d);flex:none}
+      .box{background:var(--pn2);border:1px solid var(--ln);border-radius:var(--r);padding:10px;display:grid;gap:10px}
+      </style>
+      <div class="empty" id="iEmpty"><svg class="i"><use href="#i-sel"/></svg>ยังไม่ได้เลือกวัตถุ<br>คลิกโมเดลในฉาก หรือเลือกจากแท็บ “วัตถุ”</div>
+      <div id="iBody" hidden style="display:grid;gap:12px">
+        <div class="ihead"><span id="iThumb"></span><div class="f" style="flex:1"><label for="iName">ชื่อ</label><input id="iName"></div></div>
+        <div class="two"><div class="f"><label for="iTag">แท็ก</label><input id="iTag" list="tags"></div><div class="f"><span class="lb">โมเดล</span><span id="iAsset" style="font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-top:7px"></span></div></div>
+        <datalist id="tags"><option>prop</option><option>collider</option><option>spawn</option><option>trigger</option><option>enemy</option><option>item</option><option>light</option><option>decor</option><option>terrain</option></datalist>
+        <div class="box">
+          <div class="f"><span class="lb">ตำแหน่ง X · Y · Z</span><div class="xyz" data-k="p"><input type="number" step="0.1" aria-label="X"><input type="number" step="0.1" aria-label="Y"><input type="number" step="0.1" aria-label="Z"></div></div>
+          <div class="f"><span class="lb">หมุน (องศา) X · Y · Z</span><div class="xyz" data-k="r"><input type="number" step="15" aria-label="หมุน X"><input type="number" step="15" aria-label="หมุน Y"><input type="number" step="15" aria-label="หมุน Z"></div></div>
+          <div class="f"><span class="lb">สเกล X · Y · Z</span><div class="xyz" data-k="s"><input type="number" step="0.1" aria-label="สเกล X"><input type="number" step="0.1" aria-label="สเกล Y"><input type="number" step="0.1" aria-label="สเกล Z"></div>
+          <label class="chk"><input type="checkbox" id="iUni" checked> สเกลเท่ากันทุกแกน</label></div>
+        </div>
+        <div class="row"><button id="iDup">ทำสำเนา</button><button id="iDrop">วางลงพื้น</button></div>
+        <div class="row"><button id="iLock"><svg class="i"><use href="#i-lock"/></svg><span>ล็อก</span></button><button id="iDel">ลบ</button></div>
+        <div class="f"><label for="iProps">ข้อมูลเกม (JSON) — เช่น {"hp":100,"drop":"crystal"}</label><textarea id="iProps" rows="5" spellcheck="false" style="font:13px/1.4 ui-monospace,monospace"></textarea><span class="err" id="iErr"></span></div>
+      </div>
+    </section>
+    <section class="pane" data-p="objs">
+      <style>
+      .orow{display:flex;align-items:center;gap:2px;border-radius:8px}
+      .orow:hover{background:var(--pn2)}
+      .orow.sel{background:#a99bff26}
+      .orow .n{flex:1;justify-content:flex-start;text-align:left;border:0;background:transparent;min-height:34px;padding:3px 8px;font-family:Sarabun,sans-serif;font-weight:500;gap:8px}
+      .orow .n span{overflow:hidden;text-overflow:ellipsis}
+      .orow .n small{color:var(--mu);font-weight:400;flex:none}
+      .orow .t{border:0;background:transparent;width:32px;min-height:32px;padding:0;color:var(--mu)}
+      .orow .t.off{opacity:.3}
+      </style>
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>วัตถุในแมพ</h2><span class="mu" id="oCount"></span></div>
+      <input id="oSearch" type="search" placeholder="ค้นหาชื่อหรือแท็ก">
+      <div id="oList" style="display:flex;flex-direction:column;gap:1px"></div>
+    </section>
+    <section class="pane" data-p="scene">
+      <div class="f"><label for="sName">ชื่อแมพ</label><input id="sName"></div>
+      <div class="box"><h2>ภูมิประเทศ</h2>
+        <div class="two">
+          <div class="f"><label for="tSize">ขนาด (ม.)</label><input id="tSize" type="number" min="20" max="2000" step="10"></div>
+          <div class="f"><label for="tRes">ความละเอียด</label><select id="tRes"><option value="64">64 (เร็ว)</option><option value="128">128</option><option value="256">256 (ละเอียด)</option></select></div>
+          <div class="f"><label for="sGround">สีพื้นดิน</label><input id="sGround" type="color"></div>
+          <div class="f"><label for="sGrid">ช่องตาราง (ม.)</label><input id="sGrid" type="number" min="0.25" step="0.25"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="sShowGrid"> แสดงเส้นตารางบนพื้น</label>
+        <label class="chk"><input type="checkbox" id="sShowT"> แสดงพื้น (ปิดเมื่อใช้โมเดลภูมิประเทศเอง)</label>
+        <div class="row"><button id="tFlat">ทำให้พื้นเรียบ</button><button id="tCrater">สร้างหลุมอุกกาบาต</button></div>
+      </div>
+      <div class="box"><h2>แสงและบรรยากาศ</h2>
+        <div class="two">
+          <div class="f"><label for="sSky">สีท้องฟ้า</label><input id="sSky" type="color"></div>
+          <div class="f"><label for="sFog">หมอก</label><input id="sFog" type="range" min="0" max="0.03" step="0.001"></div>
+          <div class="f"><label for="sSun">แสงอาทิตย์</label><input id="sSun" type="range" min="0" max="6" step="0.1"></div>
+          <div class="f"><label for="sAmb">แสงรอบข้าง</label><input id="sAmb" type="range" min="0" max="3" step="0.05"></div>
+          <div class="f"><label for="sAz">ทิศแสง</label><input id="sAz" type="range" min="0" max="360" step="1"></div>
+          <div class="f"><label for="sEl">มุมสูงแสง</label><input id="sEl" type="range" min="5" max="90" step="1"></div>
+        </div>
+      </div>
+      <div class="f"><label for="sRot">Snap การหมุน (องศา)</label><input id="sRot" type="number" min="1" step="5"></div>
+      <button id="bClear">ล้างวัตถุทั้งหมดในแมพนี้</button>
+    </section>
+  </aside>
+  <nav class="dock" aria-label="แผง">
+    <button data-t="lib"><svg class="i"><use href="#i-grid"/></svg>คลัง</button><button data-t="insp"><svg class="i"><use href="#i-sliders"/></svg>คุณสมบัติ</button><button data-t="objs"><svg class="i"><use href="#i-list"/></svg>วัตถุ</button><button data-t="scene"><svg class="i"><use href="#i-sun"/></svg>ฉาก</button>
+  </nav>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:#07060acc;display:grid;place-items:center;padding:16px;z-index:20}
+.md{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:20px;width:min(560px,100%);max-height:90dvh;overflow:auto;display:grid;gap:12px;box-shadow:0 20px 60px #000a}
+.md h3{font:700 22px/1.1 "Chakra Petch",sans-serif;margin:0}
+.mhead{display:flex;align-items:center;gap:8px}.mhead h3{flex:1}
+.opt{display:grid;gap:2px;justify-items:start;text-align:left;white-space:normal;padding:10px 14px;min-height:58px;font-family:Sarabun,sans-serif;font-weight:400}
+.opt b{font:600 15px "Chakra Petch",Sarabun,sans-serif}.opt span{font-size:13px;color:var(--mu)}
+.md table{border-collapse:collapse;font-size:13.5px;width:100%}.md td{padding:5px 6px;border-bottom:1px solid var(--ln);vertical-align:top}.md td:first-child{white-space:nowrap;color:var(--li);font-weight:600}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--pn2)}
+.mrow.cur{outline:1.5px solid var(--em)}
+.mrow .nm{flex:1;display:grid}.mrow .nm b{font-weight:600}.mrow .nm small{color:var(--mu);font-size:12.5px}
+.mrow input[type=color]{width:42px;flex:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);background:var(--ink);color:#16131b;padding:9px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:30;max-width:90vw;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="ov" id="ovExport" hidden><div class="md" role="dialog" aria-label="ส่งออก">
+  <div class="mhead"><h3>ส่งออกแมพ</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <button class="opt" data-ex="project"><b>โปรเจกต์ (.zip)</b><span>map.json + ภูมิประเทศ + ไฟล์ GLB ที่ใช้ — สำรองงานหรือย้ายไปเครื่องอื่น</span></button>
+  <button class="opt" data-ex="json"><b>ข้อมูลแมพ (.json)</b><span>ตำแหน่ง/หมุน/สเกล/แท็กของทุกวัตถุ + ความสูงพื้น — ให้โค้ดเกมอ่านไปสร้างฉาก</span></button>
+  <button class="opt" data-ex="glb"><b>ฉากรวมเป็น GLB (.glb)</b><span>รวมพื้นและวัตถุเป็นโมเดลเดียว แท็กอยู่ใน extras — ลากเข้า Unity / Godot / Blender ได้ทันที</span></button>
+  <button class="opt" data-ex="copy"><b>คัดลอก JSON</b><span>วางในโค้ดหรือไฟล์ของคุณเอง</span></button>
+</div></div>
+<div class="ov" id="ovMaps" hidden><div class="md" role="dialog" aria-label="แมพ">
+  <div class="mhead"><h3>แมพของคุณ</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="row"><button class="pri" data-new="flat"><svg class="i"><use href="#i-plus"/></svg>แมพใหม่ (พื้นเรียบ)</button><button data-new="crater"><svg class="i"><use href="#i-plus"/></svg>แมพใหม่ (หลุมอุกกาบาต)</button></div>
+  <div id="mapList" style="display:grid;gap:6px"></div>
+</div></div>
+<div class="ov" id="ovCats" hidden><div class="md" role="dialog" aria-label="หมวดหมู่">
+  <div class="mhead"><h3>หมวดหมู่โมเดล</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="mu" style="margin:0">เปลี่ยนชื่อและสีได้เลย ลบหมวดแล้วโมเดลข้างในจะย้ายไป “ไม่มีหมวด” · ลากการ์ดโมเดลไปวางบนชิปหมวดเพื่อย้ายหมวดได้</p>
+  <div id="catList" style="display:grid;gap:6px"></div>
+  <div class="row"><button id="catAdd"><svg class="i"><use href="#i-plus"/></svg>เพิ่มหมวด</button></div>
+</div></div>
+<div class="ov" id="ovAsset" hidden><div class="md" role="dialog" aria-label="แก้ไขโมเดล">
+  <div class="mhead"><h3>ตั้งค่าโมเดล</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="ihead"><span id="aThumb"></span><div class="f" style="flex:1"><label for="aName">ชื่อ</label><input id="aName"></div></div>
+  <div class="two"><div class="f"><label for="aCat">หมวดหมู่</label><select id="aCat"></select></div><div class="f"><label for="aTag">แท็กเริ่มต้น</label><input id="aTag" list="tags"></div></div>
+  <p class="mu" id="aInfo" style="margin:0"></p>
+  <div class="row"><button class="pri" id="aSave">บันทึก</button><button id="aThumbRe">สร้างภาพใหม่</button><button id="aDel">ลบออกจากคลัง</button></div>
+</div></div>
+<div class="ov" id="ovHelp" hidden><div class="md" role="dialog" aria-label="วิธีใช้">
+  <div class="mhead"><h3>วิธีใช้</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <table><tbody>
+  <tr><td>คลังโมเดล</td><td>นำเข้า .glb ครั้งเดียว เก็บใน Google Drive ของคุณ ใช้ได้ทุกแมพทุกเครื่อง · ⋯ บนการ์ด = เปลี่ยนชื่อ/หมวด/ลบ · ลากการ์ดลงฉากเพื่อวาง</td></tr>
+  <tr><td>วาง (1)</td><td>เลือกการ์ดแล้วคลิกบนพื้น · [ ] หมุนก่อนวาง · “เอียงตามพื้น” ให้วัตถุนอนตามเนิน</td></tr>
+  <tr><td>โปรย (2)</td><td>กดลากเพื่อโรยหิน ต้นไม้ ซาก แบบสุ่มขนาดและทิศ</td></tr>
+  <tr><td>ภูมิประเทศ (3)</td><td>กดลากเพื่อปั้น: ยกเนิน · ขุดหลุม · เกลี่ยเรียบ · ปรับระดับ · ขรุขระ · กด Shift ค้าง = กลับด้าน · [ ] ปรับขนาดแปรง</td></tr>
+  <tr><td>W E R</td><td>ย้าย · หมุน · ย่อขยาย ด้วย Gizmo · G เปิด/ปิด Snap</td></tr>
+  <tr><td>Ctrl Z / Y</td><td>ย้อนกลับ / ทำซ้ำ (รวมการปั้นพื้น)</td></tr>
+  <tr><td>Ctrl D · Del · F</td><td>ทำสำเนา · ลบ · โฟกัส</td></tr>
+  <tr><td>กล้อง</td><td>ลากซ้าย หมุน · ลากขวา เลื่อน · ล้อ ซูม · มือถือ 1 นิ้วหมุน 2 นิ้วซูม/เลื่อน (ในโหมดปั้น/โปรย สลับไปโหมดเลือกเพื่อขยับกล้อง)</td></tr>
+  </tbody></table>
+  <p class="mu" style="margin:0">map.json: <code>terrain</code> = ความสูงจุดยอด (res+1)² ค่า Int16 หน่วย ซม. เข้ารหัส base64 แถวเรียงจาก −Z ไป +Z · <code>objects[]</code> มี <code>model</code>, <code>tag</code>, <code>p</code> ตำแหน่ง (ม.), <code>r</code> องศา XYZ, <code>s</code> สเกล, <code>props</code> · แกน Y ชี้ขึ้น</p>
+  <p class="mu" style="margin:0">ไฟล์ GLB ที่บีบอัดแบบ Draco ยังไม่รองรับ (ส่งออกจาก Blender โดยปิด Compression) · โมเดลและแมพเก็บใน Google Drive โฟลเดอร์ “Fallen Planet Map Editor” — อย่าย้ายหรือเปลี่ยนชื่อไฟล์ในโฟลเดอร์นั้นเอง</p>
+</div></div>
+<div class="ov" id="ovInstall" hidden><div class="md" role="dialog" aria-label="ติดตั้งแอพ">
+  <div class="mhead"><h3>ติดตั้งเป็นแอพ</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="row"><button class="pri" id="bPwa" hidden><svg class="i"><use href="#i-down"/></svg>ติดตั้งแอพบนเครื่องนี้</button></div>
+  <p class="mu" id="pwaNote" style="margin:0"></p>
+  <div class="row"><input id="appLink" readonly style="flex:3"><button id="bCopyLink" style="flex:1">คัดลอกลิงก์</button></div>
+  <div class="box"><h2>Android — Chrome</h2><ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6"><li>เปิดลิงก์ด้านบนใน Chrome</li><li>กด <b>⋮</b> มุมขวาบน → <b>ติดตั้งแอป</b> หรือ <b>ติดตั้งและสร้างทางลัด</b></li><li>เปิดแอพจากไอคอน “FP Map” แล้วกด <b>เชื่อม Drive</b> ด้วย Gmail เดียวกับในคอม</li></ol></div>
+  <div class="box"><h2>iPhone / iPad — Safari</h2><ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6"><li>เปิดลิงก์ใน Safari</li><li>กด <b>แชร์</b> → <b>เพิ่มไปยังหน้าจอโฮม</b></li></ol></div>
+  <div class="box"><h2>คอมพิวเตอร์ — Chrome / Edge</h2><p style="margin:0;font-size:14px">กดปุ่มติดตั้งด้านบน หรือไอคอนติดตั้งท้ายช่องที่อยู่ จะได้แอพหน้าต่างแยกพร้อมไอคอน หรือจะเปิดผ่านเว็บตามปกติก็ได้ ข้อมูลชุดเดียวกัน</p></div>
+</div></div>
+<div class="ov" id="ovAcct" hidden><div class="md" role="dialog" aria-label="บัญชี Google Drive">
+  <div class="mhead"><h3>Google Drive</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="box"><b id="acEmail" style="font-size:16px"></b><span class="mu" id="acQuota"></span><span class="mu" id="acLib"></span></div>
+  <div class="row"><button class="pri" id="acSync">ซิงก์ตอนนี้</button><a id="acFolder" target="_blank" rel="noopener" style="flex:1;display:flex"><button style="flex:1" tabindex="-1">เปิดโฟลเดอร์ใน Drive</button></a></div>
+  <div class="row"><button id="acOut">ออกจากระบบ</button><button id="acSetup">เปลี่ยน Client ID</button></div>
+  <p class="mu" style="margin:0">แอพเห็นเฉพาะไฟล์ที่แอพสร้างเอง (สิทธิ์ drive.file) ไม่เห็นไฟล์อื่นใน Drive ของคุณ · ใช้คนเดียว ไม่มีการแชร์</p>
+</div></div>
+<div class="ov" id="ovSetup" hidden><div class="md" role="dialog" aria-label="ตั้งค่า Google Drive">
+  <div class="mhead"><h3>ตั้งค่า Google Drive (ครั้งเดียว)</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p style="margin:0;font-size:14px">ต้องมี <b>OAuth Client ID</b> ของคุณเองเพื่อให้แอพล็อกอิน Gmail และเก็บไฟล์ใน Drive ของคุณ ทำครั้งเดียวที่ <a href="https://console.cloud.google.com/" target="_blank" rel="noopener" style="color:var(--em2)">console.cloud.google.com</a></p>
+  <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.65">
+    <li>สร้างโปรเจกต์ใหม่ (ชื่ออะไรก็ได้)</li>
+    <li>APIs &amp; Services → Library → ค้น <b>Google Drive API</b> → Enable</li>
+    <li>Google Auth Platform (OAuth consent screen) → Get started → ใส่ชื่อแอพและอีเมล → Audience: <b>External</b> → ในหัวข้อ Test users เพิ่ม <b>Gmail ของคุณ</b></li>
+    <li>Clients → Create client → <b>Web application</b> → Authorized JavaScript origins ใส่:<div class="row" style="margin:4px 0"><code id="suOrigin" style="flex:1;background:#110f15;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;overflow-wrap:anywhere"></code><button id="suCopy">คัดลอก</button></div></li>
+    <li>Create → คัดลอก <b>Client ID</b> มาวางด้านล่าง</li>
+  </ol>
+  <div class="f"><label for="suId">Client ID</label><input id="suId" placeholder="xxxxxxxx.apps.googleusercontent.com" spellcheck="false" autocomplete="off"></div>
+  <div class="row"><button class="pri" id="suSave">บันทึกและเริ่มใช้</button></div>
+  <p class="mu" style="margin:0">ใส่ Client ID ไว้ในไฟล์ <code>config.js</code> บนเว็บของคุณ จะได้ไม่ต้องกรอกซ้ำทุกเครื่อง · ตอนล็อกอินครั้งแรก Google จะเตือนว่าแอพยังไม่ได้ยืนยัน ให้กด “ดำเนินการต่อ” ได้ เพราะเป็นแอพของคุณเอง</p>
+</div></div>
+<div class="ov" id="ovCopy" hidden><div class="md" role="dialog" aria-label="JSON">
+  <div class="mhead"><h3>map.json</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <textarea id="copyTa" rows="12" readonly style="font:12px/1.4 ui-monospace,monospace"></textarea>
+  <div class="row"><button class="pri" id="bCopy">คัดลอก</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.addEventListener('error',e=>{const b=document.getElementById('boot');if(b&&b.isConnected)b.textContent='โหลดไม่สำเร็จ: '+(e.message||'ไม่ทราบสาเหตุ')});setTimeout(()=>{const b=document.getElementById('boot');if(b&&b.isConnected)b.textContent='โหลด 3D engine ไม่สำเร็จ — ตรวจการเชื่อมต่อแล้วรีโหลดหน้า'},25000);</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/","fflate":"https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {TransformControls} from 'three/addons/controls/TransformControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
+{
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DEG=Math.PI/180,r3=n=>Math.round(n*1000)/1000,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okId=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s);
+const okColor=s=>typeof s==='string'&&/^#[0-9a-fA-F]{6}$/.test(s)?s:'#a39bb0';
+const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800)}
+const b64enc=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+const b64dec=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const errMsg=e=>String(e&&(e.code?e.code+': ':'')+(e.message||e)).slice(0,120);
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+/* ================= storage: Google Drive (your own Drive) + IndexedDB cache ================= */
+const idb={db:null,
+  open(name='fp-drive',stores=['kv','glb','thumb','maps']){return new Promise(r=>{try{const q=indexedDB.open(name,1);q.onupgradeneeded=()=>{for(const s of stores)if(!q.result.objectStoreNames.contains(s))q.result.createObjectStore(s)};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}})},
+  req(st,mode,fn){return new Promise(r=>{if(!this.db)return r(null);try{const t=this.db.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>r(q&&q.result);t.onerror=()=>r(null)}catch{r(null)}})},
+  get(st,k){return this.req(st,'readonly',s=>s.get(k))},
+  all(st){return this.req(st,'readonly',s=>s.getAll())},
+  keys(st){return this.req(st,'readonly',s=>s.getAllKeys())},
+  put(st,k,v){return this.req(st,'readwrite',s=>s.put(v,k))},
+  del(st,k){return this.req(st,'readwrite',s=>s.delete(k))}};
+const blobToData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)});
+
+const CLIENT_ID=String((window.FP_CONFIG&&window.FP_CONFIG.clientId)||lsGet('fp-client-id')||'').trim();
+const SCOPE='https://www.googleapis.com/auth/drive.file';
+const DAPI='https://www.googleapis.com/drive/v3/',UAPI='https://www.googleapis.com/upload/drive/v3/files';
+const G={token:null,exp:0,client:null,email:lsGet('fp-email')||'',quota:null,cb:null,ecb:null};
+const authed=()=>!!G.token&&Date.now()<G.exp;
+const authErr=()=>{const e=new Error('ยังไม่ได้เชื่อม Google Drive');e.code='auth';return e};
+function loadGIS(){return new Promise((res,rej)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return res();
+  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error('โหลด Google Sign-In ไม่ได้ — ตรวจอินเทอร์เน็ต'));document.head.append(s)})}
+async function initAuth(){if(!CLIENT_ID)return false;await loadGIS();
+  G.client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:r=>G.cb&&G.cb(r),error_callback:e=>G.ecb&&G.ecb(e)});return true}
+let authWait=null;
+function signIn(prompt=''){
+  if(!G.client)return Promise.reject(new Error(CLIENT_ID?'กำลังโหลด Google Sign-In…':'ยังไม่ได้ตั้งค่า Client ID'));
+  if(authWait)return authWait;
+  authWait=new Promise((res,rej)=>{
+    G.cb=r=>{authWait=null;if(r&&r.access_token){G.token=r.access_token;G.exp=Date.now()+((+r.expires_in||3600)-120)*1000;lsSet('fp-signed',true);res(true)}else rej(new Error((r&&r.error)||'ล็อกอินไม่สำเร็จ'))};
+    G.ecb=e=>{authWait=null;const t=e&&e.type;rej(new Error(t==='popup_closed'?'ปิดหน้าต่างล็อกอินก่อนเสร็จ':t==='popup_failed_to_open'?'เบราว์เซอร์บล็อกป๊อปอัป — แตะปุ่มเชื่อม Drive อีกครั้ง':(t||'ล็อกอินไม่สำเร็จ')))};
+    try{G.client.requestAccessToken({prompt,hint:G.email||undefined,login_hint:G.email||undefined})}catch(e){authWait=null;rej(e)}
+  });return authWait;
+}
+function signOut(){try{if(G.token)google.accounts.oauth2.revoke(G.token,()=>{})}catch{}G.token=null;G.exp=0;lsSet('fp-signed',false)}
+async function api(url,opt={},as='json'){
+  if(!authed())throw authErr();
+  const r=await fetch(url.startsWith('http')?url:DAPI+url,{...opt,headers:{Authorization:'Bearer '+G.token,...(opt.headers||{})}});
+  if(r.status===401){G.token=null;onAuthLost();throw authErr()}
+  if(!r.ok){let t='';try{t=(await r.json()).error.message}catch{}throw new Error(`Drive ${r.status}${t?': '+t:''}`)}
+  if(as==='raw')return r;if(as==='buf')return r.arrayBuffer();if(as==='blob')return r.blob();if(as==='text')return r.text();
+  return r.status===204?null:r.json();
+}
+const qe=s=>encodeURIComponent(s);
+async function findOne(q){const r=await api(`files?q=${qe(q+' and trashed=false')}&fields=files(id,name,modifiedTime)&pageSize=10&spaces=drive`);return r.files[0]||null}
+const JH={'Content-Type':'application/json; charset=UTF-8'};
+function mkFolder(name,parent,tag){const m={name,mimeType:'application/vnd.google-apps.folder',appProperties:{fp:tag}};if(parent)m.parents=[parent];return api('files?fields=id',{method:'POST',headers:JH,body:JSON.stringify(m)})}
+function multipart(method,url,meta,body,type){const b='fp'+Math.random().toString(36).slice(2);
+  const blob=new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${type}\r\n\r\n`,body,`\r\n--${b}--`]);
+  return api(url+(url.includes('?')?'&':'?')+'uploadType=multipart&fields=id,modifiedTime',{method,headers:{'Content-Type':'multipart/related; boundary='+b},body:blob})}
+async function resumable(method,url,meta,blob,onProg){
+  const r=await api(url+(url.includes('?')?'&':'?')+'uploadType=resumable&fields=id,modifiedTime',{method,headers:{...JH,'X-Upload-Content-Type':blob.type||'application/octet-stream'},body:JSON.stringify(meta||{})},'raw');
+  const loc=r.headers.get('Location');if(!loc)return multipart(method,url,meta||{},blob,blob.type||'application/octet-stream');
+  return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('PUT',loc);
+    x.upload.onprogress=e=>{if(e.lengthComputable&&onProg)onProg(e.loaded/e.total)};
+    x.onload=()=>{if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText||'{}'))}catch{res({})}}else rej(new Error('อัปโหลดไม่สำเร็จ ('+x.status+')'))};
+    x.onerror=()=>rej(new Error('เครือข่ายขัดข้องระหว่างอัปโหลด'));x.send(blob)})}
+const F={root:null,models:null,maps:null,thumbs:null,index:null,...(lsGet('fp-folders')||{})};
+let folderP=null;
+function ensureFolders(){return folderP||(folderP=(async()=>{
+  if(F.root){try{const r=await api(`files/${F.root}?fields=id,trashed`);if(!r.trashed&&F.models&&F.maps&&F.thumbs)return}catch(e){if(e.code==='auth'){folderP=null;throw e}}}
+  let root=await findOne(`mimeType='application/vnd.google-apps.folder' and appProperties has {key='fp' and value='root'}`);
+  if(!root)root=await mkFolder('Fallen Planet Map Editor',null,'root');
+  const sub=async(tag,name)=>(await findOne(`'${root.id}' in parents and appProperties has {key='fp' and value='${tag}'}`))||mkFolder(name,root.id,tag);
+  F.root=root.id;F.models=(await sub('models','models')).id;F.maps=(await sub('maps','maps')).id;F.thumbs=(await sub('thumbs','thumbnails')).id;
+  const ix=await findOne(`'${root.id}' in parents and appProperties has {key='fp' and value='index'}`);F.index=ix?ix.id:null;
+  lsSet('fp-folders',{...F});
+})().catch(e=>{folderP=null;throw e}))}
+
+/* library index: library.json in your Drive folder */
+let IX={v:1,cats:null,assets:{},deleted:{}},ixMod=null,ixDirty=false,ixT=null,ixBusy=null;
+const cacheIndex=()=>idb.put('kv','index',{IX,ixMod,ixDirty});
+function mergeIndex(r){if(!r||typeof r!=='object')return false;let ch=false;
+  for(const [id,t] of Object.entries(r.deleted||{}))if(!(IX.deleted[id]>=t))IX.deleted[id]=t;
+  for(const [id,a] of Object.entries(r.assets||{})){if(!a||!okId(id))continue;const l=IX.assets[id];if(!l||(a.updated||0)>(l.updated||0)){IX.assets[id]={...a,id};ch=true}}
+  for(const [id,t] of Object.entries(IX.deleted)){const l=IX.assets[id];if(l&&(l.updated||0)<=t){delete IX.assets[id];ch=true}}
+  if(r.cats&&Array.isArray(r.cats.list)&&(r.cats.updated||0)>((IX.cats&&IX.cats.updated)||0)){IX.cats=r.cats;ch=true}
+  return ch}
+async function pullIndex(){await ensureFolders();
+  if(!F.index){const f=await findOne(`'${F.root}' in parents and appProperties has {key='fp' and value='index'}`);F.index=f?f.id:null;lsSet('fp-folders',{...F})}
+  if(!F.index)return false;
+  let m;try{m=await api(`files/${F.index}?fields=modifiedTime,trashed`)}catch(e){if(/404/.test(e.message)){F.index=null;return false}throw e}
+  if(m.trashed){F.index=null;return false}
+  if(m.modifiedTime===ixMod)return false;
+  const j=await api(`files/${F.index}?alt=media`);const ch=mergeIndex(j);ixMod=m.modifiedTime;cacheIndex();return ch}
+function saveIndexSoon(){ixDirty=true;cacheIndex();clearTimeout(ixT);ixT=setTimeout(()=>pushIndex().catch(e=>{if(e.code!=='auth')toast('บันทึกคลังลง Drive ไม่สำเร็จ: '+errMsg(e))}),900)}
+function pushIndex(){if(ixBusy)return ixBusy.then(()=>pushIndex());if(!ixDirty||!authed())return Promise.resolve();
+  ixBusy=(async()=>{await pullIndex();ixDirty=false;const cut=Date.now()-90*864e5;for(const [id,t] of Object.entries(IX.deleted))if(t<cut)delete IX.deleted[id];
+    const body=JSON.stringify({v:1,cats:IX.cats,assets:IX.assets,deleted:IX.deleted});
+    try{const r=F.index?await api(`${UAPI}/${F.index}?uploadType=media&fields=id,modifiedTime`,{method:'PATCH',headers:JH,body},'json')
+      :await multipart('POST',UAPI,{name:'library.json',parents:[F.root],mimeType:'application/json',appProperties:{fp:'index'}},body,'application/json');
+      F.index=r.id;ixMod=r.modifiedTime;lsSet('fp-folders',{...F});cacheIndex()}catch(e){ixDirty=true;throw e}})().finally(()=>{ixBusy=null});
+  return ixBusy}
+const thumbURL={};
+async function thumbFor(e,net){if(!e||!e.thumbId)return '';const k=e.thumbId+':'+(e.tver||0);if(thumbURL[k])return thumbURL[k];
+  let b=await idb.get('thumb',k);if(!b&&net&&authed()){b=await api(`files/${e.thumbId}?alt=media`,{},'blob');idb.put('thumb',k,b)}
+  if(!b)return '';return thumbURL[k]=URL.createObjectURL(b)}
+async function upThumb(e,blob){const r=e.thumbId?await api(`${UAPI}/${e.thumbId}?uploadType=media&fields=id`,{method:'PATCH',headers:{'Content-Type':'image/png'},body:blob})
+  :await multipart('POST',UAPI,{name:`${e.name}.png`,parents:[F.thumbs],appProperties:{fp:'thumb',aid:e.id}},blob,'image/png');
+  e.thumbId=r.id;e.tver=Date.now();await idb.put('thumb',e.thumbId+':'+e.tver,blob);return thumbFor(e)}
+const mapMod={};
+const Store={mode:'drive',onProg:null,
+  async init(){idb.db=await idb.open();const c=await idb.get('kv','index');if(c&&c.IX){IX=c.IX;IX.deleted=IX.deleted||{};ixMod=c.ixMod;ixDirty=!!c.ixDirty}},
+  async libList(){return Promise.all(Object.values(IX.assets).map(async e=>({...e,thumbUrl:await thumbFor(e,false)})))},
+  async libPut(meta,buf,thumbBlob){
+    if(!authed())throw authErr();await ensureFolders();
+    const prev=IX.assets[meta.id],e={...(prev||{}),id:meta.id,name:meta.name,cat:meta.cat||'',tag:meta.tag||'prop',bbox:meta.bbox,size:buf.byteLength};
+    const blob=new Blob([buf],{type:'model/gltf-binary'}),prog=p=>this.onProg&&this.onProg(meta.name,p);
+    const r=prev&&prev.fileId?await resumable('PATCH',`${UAPI}/${prev.fileId}`,{name:`${meta.name}.glb`},blob,prog)
+      :await resumable('POST',UAPI,{name:`${meta.name}.glb`,parents:[F.models],appProperties:{fp:'model',aid:meta.id}},blob,prog);
+    e.fileId=r.id||e.fileId;e.ver=Date.now();await idb.put('glb',e.fileId+':'+e.ver,buf);
+    let thumbUrl='';if(thumbBlob)try{thumbUrl=await upThumb(e,thumbBlob)}catch{}
+    e.updated=Date.now();IX.assets[e.id]=e;delete IX.deleted[e.id];saveIndexSoon();this.onProg&&this.onProg(null);
+    return {...e,thumbUrl};
+  },
+  async libMeta(a){const e=IX.assets[a.id];if(!e)return;const renamed=e.name!==a.name;Object.assign(e,{name:a.name,cat:a.cat||'',tag:a.tag||'prop',updated:Date.now()});saveIndexSoon();
+    if(renamed&&authed()&&e.fileId)api(`files/${e.fileId}?fields=id`,{method:'PATCH',headers:JH,body:JSON.stringify({name:`${a.name}.glb`})}).catch(()=>{})},
+  async libThumb(a,blob){const e=IX.assets[a.id];if(!e)return '';if(!authed())throw authErr();await ensureFolders();const u=await upThumb(e,blob);e.updated=Date.now();saveIndexSoon();return u},
+  async libBuf(a){const e=IX.assets[a.id];if(!e||!e.fileId)throw new Error('ไม่พบไฟล์ใน Drive');const k=e.fileId+':'+e.ver;
+    const c=await idb.get('glb',k);if(c)return c;if(!authed())throw authErr();
+    const b=await api(`files/${e.fileId}?alt=media`,{},'buf');idb.put('glb',k,b);return b},
+  async libDel(a){const e=IX.assets[a.id];IX.deleted[a.id]=Date.now();delete IX.assets[a.id];saveIndexSoon();
+    if(e&&authed())for(const id of [e.fileId,e.thumbId])if(id)api(`files/${id}?fields=id`,{method:'PATCH',headers:JH,body:JSON.stringify({trashed:true})}).catch(()=>{})},
+  async catsGet(){return IX.cats&&Array.isArray(IX.cats.list)?IX.cats.list:null},
+  async catsSet(list){IX.cats={list,updated:Date.now()};saveIndexSoon()},
+  async mapsList(){
+    const local=((await idb.all('maps'))||[]).map(r=>({id:r.id,name:r.name,updated:r.updated,count:r.count,local:!r.synced}));
+    if(!authed())return local;
+    await ensureFolders();
+    const r=await api(`files?q=${qe(`'${F.maps}' in parents and trashed=false`)}&fields=files(id,name,modifiedTime,appProperties)&pageSize=200&orderBy=modifiedTime desc&spaces=drive`);
+    const list=r.files.map(f=>({id:f.id,name:f.name.replace(/\.fpmap\.json$/,''),updated:Date.parse(f.modifiedTime),count:+(f.appProperties&&f.appProperties.count)||0}));
+    for(const l of local)if(!list.find(x=>x.id===l.id)&&(l.local||/^m/.test(l.id)))list.push(l);
+    return list},
+  async mapGet(id){
+    if(authed()&&!/^m/.test(id)){try{const meta=await api(`files/${id}?fields=modifiedTime`);const c=await idb.get('maps',id);
+      if(c&&!c.synced)return JSON.parse(c.json);
+      const json=await api(`files/${id}?alt=media`,{},'text');mapMod[id]=meta.modifiedTime;
+      const m=JSON.parse(json);idb.put('maps',id,{id,json,name:m.name,count:(m.objects||[]).length,updated:Date.parse(meta.modifiedTime),synced:true});return m}catch(e){if(e.code!=='auth'&&!/Failed to fetch|NetworkError/i.test(e.message))throw e}}
+    const c=await idb.get('maps',id);return c?JSON.parse(c.json):null},
+  async mapPut(id,obj){
+    const json=JSON.stringify(obj),rec={id,json,name:obj.name,count:obj.objects.length,updated:Date.now(),synced:false};
+    await idb.put('maps',id,rec);
+    if(!authed())return {id,synced:false};
+    await ensureFolders();
+    const meta={name:`${obj.name}.fpmap.json`,appProperties:{fp:'map',count:String(obj.objects.length)}};
+    let r;
+    if(/^m/.test(id)){r=await multipart('POST',UAPI,{...meta,parents:[F.maps],mimeType:'application/json'},json,'application/json');await idb.del('maps',id)}
+    else r=await multipart('PATCH',`${UAPI}/${id}`,meta,json,'application/json');
+    mapMod[r.id]=r.modifiedTime;await idb.put('maps',r.id,{...rec,id:r.id,synced:true});return {id:r.id,synced:true}},
+  async mapRename(id,name){const m=await this.mapGet(id);if(m){m.name=name;await this.mapPut(id,m)}},
+  async mapDel(id){await idb.del('maps',id);if(authed()&&!/^m/.test(id))await api(`files/${id}?fields=id`,{method:'PATCH',headers:JH,body:JSON.stringify({trashed:true})})},
+  async mapRemoteMod(id){if(!authed()||/^m/.test(id))return null;try{return (await api(`files/${id}?fields=modifiedTime`)).modifiedTime}catch{return null}},
+  async pendingMaps(){return ((await idb.all('maps'))||[]).filter(r=>!r.synced)},
+  async pruneCache(){const keep=new Set(Object.values(IX.assets).map(e=>e.fileId+':'+e.ver));for(const k of (await idb.keys('glb'))||[])if(!keep.has(k))idb.del('glb',k)}
+};
+
+/* ================= settings ================= */
+const DEF={grid:1,rotSnap:15,sky:'#2b1e2c',ground:'#7a5443',fog:0.006,sunI:2.6,amb:0.8,sunAz:35,sunEl:40,showGrid:true,showT:true};
+let S={...DEF};
+const P={snap:true,space:'world',cw:112,place:{align:false},scatter:{spacing:2.5,smin:0.7,smax:1.4,rot:true,align:true},brush:{tool:'raise',size:8,str:6},...(lsGet('tfp-prefs')||{})};
+const savePrefs=()=>lsSet('tfp-prefs',P);
+
+/* ================= three ================= */
+const vp=$('#vp');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+vp.prepend(renderer.domElement);$('#boot').remove();
+const cv=renderer.domElement;cv.tabIndex=0;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(55,1,0.1,8000);
+const orbit=new OrbitControls(camera,cv);orbit.enableDamping=true;orbit.maxPolarAngle=Math.PI*0.495;
+const hemi=new THREE.HemisphereLight(0xcfc8ff,0x3a2420,1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe0c8,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;scene.add(sun,sun.target);
+const world=new THREE.Group();world.name='Map';scene.add(world);
+const tc=new TransformControls(camera,cv);scene.add(tc.getHelper());
+const selBox=new THREE.BoxHelper(undefined,0xa99bff);selBox.visible=false;scene.add(selBox);
+new ResizeObserver(()=>{const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}).observe(vp);
+
+/* ================= terrain ================= */
+const T={size:160,res:128,h:new Float32Array(129*129),mesh:null};
+const gridTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,128,128);g.strokeStyle='rgba(60,40,60,.38)';g.lineWidth=3;g.strokeRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
+const tMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0});
+function buildTerrain(){
+  if(T.mesh){scene.remove(T.mesh);T.mesh.geometry.dispose()}
+  const g=new THREE.PlaneGeometry(T.size,T.size,T.res,T.res).rotateX(-Math.PI/2);
+  g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3),3));
+  T.mesh=new THREE.Mesh(g,tMat);T.mesh.receiveShadow=true;T.mesh.name='Terrain';scene.add(T.mesh);syncTerrain();styleTerrain();
+}
+const cBase=new THREE.Color(),cRock=new THREE.Color(),cTmp=new THREE.Color();
+function syncTerrain(){
+  const g=T.mesh.geometry,pos=g.attributes.position,col=g.attributes.color,h=T.h;
+  for(let i=0;i<h.length;i++)pos.array[i*3+1]=h[i];
+  pos.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();g.computeBoundingBox();
+  const nrm=g.attributes.normal.array;cBase.set(S.ground);cRock.copy(cBase).offsetHSL(0,-.12,-.08);
+  for(let i=0;i<h.length;i++){const l=1+clamp(h[i]*0.022,-.38,.3),sl=1-nrm[i*3+1],m=clamp((sl-.18)/.3,0,1);
+    cTmp.copy(cBase).multiplyScalar(l).lerp(cRock,m*.75);col.array[i*3]=cTmp.r;col.array[i*3+1]=cTmp.g;col.array[i*3+2]=cTmp.b}
+  col.needsUpdate=true;
+}
+function styleTerrain(){tMat.map=S.showGrid?gridTex:null;gridTex.repeat.set(T.size/S.grid,T.size/S.grid);tMat.needsUpdate=true;T.mesh.visible=S.showT}
+function heightAt(x,z){const n=T.res+1,cell=T.size/T.res,fx=clamp((x+T.size/2)/cell,0,T.res),fz=clamp((z+T.size/2)/cell,0,T.res);
+  const i=Math.min(Math.floor(fx),T.res-1),j=Math.min(Math.floor(fz),T.res-1),u=fx-i,v=fz-j,h=T.h;
+  return (h[j*n+i]*(1-u)+h[j*n+i+1]*u)*(1-v)+(h[(j+1)*n+i]*(1-u)+h[(j+1)*n+i+1]*u)*v}
+function resample(res,size){const old={...T,h:T.h},n=res+1,nh=new Float32Array(n*n),cell=size/res;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){T.res=old.res;T.size=old.size;T.h=old.h;nh[j*n+i]=heightAt(-size/2+i*cell,-size/2+j*cell)}
+  T.res=res;T.size=size;T.h=nh}
+const hash=(x,z)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)};
+function vnoise(x,z){const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,su=u*u*(3-2*u),sv=v*v*(3-2*v);
+  return ((hash(i,j)*(1-su)+hash(i+1,j)*su)*(1-sv)+(hash(i,j+1)*(1-su)+hash(i+1,j+1)*su)*sv)*2-1}
+const fbm=(x,z)=>vnoise(x,z)*.6+vnoise(x*2.1,z*2.1)*.28+vnoise(x*4.3,z*4.3)*.12;
+function genCrater(){const n=T.res+1,cell=T.size/T.res,half=T.size/2;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=-half+i*cell,z=-half+j*cell;
+    let h=fbm(x*.04,z*.04)*2.2;const edge=Math.max(Math.abs(x),Math.abs(z))/half;h+=Math.max(0,edge-.62)**2*42*(.7+.3*vnoise(x*.05,z*.05));
+    const cx=x-T.size*.14,cz=z+T.size*.1,d=Math.hypot(cx,cz)/(T.size*.11);h+=-6*Math.max(0,1-d*d)+3.2*Math.exp(-((d-1.05)**2)/.05);
+    const dc=Math.hypot(x,z)/(T.size*.08);h*=clamp((dc-.6)/.5,0,1);T.h[j*n+i]=h}}
+
+/* ================= library ================= */
+const lib=new Map();let cats=[];let catSel='all';
+const DEFAULT_CATS=[['หินและภูมิประเทศ','#c98b5e'],['พืช','#7fbf7a'],['สิ่งก่อสร้าง','#8aa4d6'],['ซากยาน','#ff6a3d'],['ศัตรูและ NPC','#e05a7a'],['ไอเท็ม','#e6c35c']].map(([name,color],i)=>({id:'c'+i,name,color}));
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.8,...o});
+const mats={spawn:M('#ff6a3d',{emissive:'#ff6a3d',emissiveIntensity:.6}),box:M('#8d7f93'),pillar:M('#6c6176'),tile:M('#5b4a4f',{roughness:.9}),bulb:M('#fff2d6',{emissive:'#ffd9a8',emissiveIntensity:2}),trig:new THREE.MeshBasicMaterial({color:'#a99bff',wireframe:true}),miss:new THREE.MeshBasicMaterial({color:'#ff6a3d',wireframe:true}),wait:new THREE.MeshBasicMaterial({color:'#a99bff',wireframe:true,transparent:true,opacity:.5})};
+const mesh=(g,m)=>{const x=new THREE.Mesh(g,m);x.castShadow=x.receiveShadow=true;return x};
+const BUILTIN=[
+  {id:'@spawn',name:'จุดเกิด',tag:'spawn',make(){const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(.7,.7,.06,32).translate(0,.03,0),mats.spawn));g.add(mesh(new THREE.ConeGeometry(.28,.8,16).rotateX(Math.PI/2).translate(0,.5,.35),mats.spawn));return g}},
+  {id:'@box',name:'กล่อง 1×1',tag:'collider',make(){return mesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),mats.box)}},
+  {id:'@tile',name:'แผ่นพื้น 4×4',tag:'terrain',make(){return mesh(new THREE.BoxGeometry(4,.2,4).translate(0,.1,0),mats.tile)}},
+  {id:'@pillar',name:'เสา',tag:'collider',make(){return mesh(new THREE.CylinderGeometry(.5,.5,3,24).translate(0,1.5,0),mats.pillar)}},
+  {id:'@light',name:'ไฟจุด',tag:'light',make(){const g=new THREE.Group();const l=new THREE.PointLight(0xffd2a0,40,22,2);l.position.y=.25;const b=mesh(new THREE.SphereGeometry(.22,16,12).translate(0,.25,0),mats.bulb);b.castShadow=false;g.add(l,b);return g}},
+  {id:'@trigger',name:'โซนทริกเกอร์',tag:'trigger',make(){return new THREE.Mesh(new THREE.BoxGeometry(2,2,2).translate(0,1,0),mats.trig)}},
+];
+/* thumbnails */
+const tr=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});tr.setSize(256,256);tr.setPixelRatio(1);tr.outputColorSpace=THREE.SRGBColorSpace;tr.toneMapping=THREE.ACESFilmicToneMapping;
+const ts=new THREE.Scene();ts.add(new THREE.HemisphereLight(0xffffff,0x5a4455,2.2));const tl=new THREE.DirectionalLight(0xfff0e0,2.4);tl.position.set(3,5,4);ts.add(tl);const tl2=new THREE.DirectionalLight(0xa99bff,1.4);tl2.position.set(-4,2,-3);ts.add(tl2);
+const tcam=new THREE.PerspectiveCamera(30,1,.01,1e5);
+function renderThumb(obj){
+  ts.add(obj);obj.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(obj);
+  if(b.isEmpty()){ts.remove(obj);return ''}
+  const c=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3()),r=sz.length()/2||1;
+  tcam.position.copy(c).add(new THREE.Vector3(1,.7,1.3).normalize().multiplyScalar(r*2.9));tcam.near=r/100;tcam.far=r*40;tcam.lookAt(c);tcam.updateProjectionMatrix();
+  tr.render(ts,tcam);const u=tr.domElement.toDataURL('image/png');ts.remove(obj);return u;
+}
+const dataToBlob=d=>{const [h,b]=d.split(',');return new Blob([b64dec(b)],{type:(h.match(/:(.*?);/)||[])[1]||'image/png'})};
+for(const b of BUILTIN){const o=b.make();o.updateMatrixWorld(true);lib.set(b.id,{...b,builtin:true,cat:'@basic',bbox:new THREE.Box3().setFromObject(o),thumbUrl:renderThumb(o)})}
+
+const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+function parseGLB(buf){return new Promise((res,rej)=>{
+  const cib=window.createImageBitmap;try{window.createImageBitmap=undefined}catch{}
+  try{loader.parse(buf.slice(0),'',res,rej)}catch(e){rej(e)}finally{try{window.createImageBitmap=cib}catch{}}})}
+const bbArr=b=>[...b.min.toArray(),...b.max.toArray()].map(r3);
+const bbFrom=a=>Array.isArray(a)&&a.length===6?new THREE.Box3(new THREE.Vector3(a[0],a[1],a[2]),new THREE.Vector3(a[3],a[4],a[5])):new THREE.Box3(new THREE.Vector3(-.5,0,-.5),new THREE.Vector3(.5,1,.5));
+function libFromMeta(m){return{id:m.id,name:String(m.name||'model'),cat:m.cat||'',tag:m.tag||'prop',bbox:bbFrom(m.bbox),thumbUrl:m.thumbUrl||'',meta:m}}
+function ensureLoaded(a){
+  if(!a||a.builtin||a.tpl||a.missing)return Promise.resolve(a);
+  if(a.loading)return a.loading;
+  a.loading=(async()=>{try{const buf=await Store.libBuf(a);const g=await parseGLB(buf);a.tpl=g.scene;a.buf=buf;a.tpl.updateMatrixWorld(true);rebuildInstances(a.id);if(active===a.id)buildGhost();}
+    catch(e){a.failed=true;a.loading=null;toast(`โหลด ${a.name} ไม่สำเร็จ (${errMsg(e)})`)}finally{renderLib()}return a})();
+  renderLib();return a.loading;
+}
+async function importGLB(name,buf,opt={}){
+  let g;try{g=await parseGLB(buf)}catch(e){const m=errMsg(e);toast(/draco/i.test(m)?`${name}: ไฟล์บีบอัดแบบ Draco ยังไม่รองรับ`:`${name}: อ่านไฟล์ไม่ได้ (${m})`);return null}
+  const tpl=g.scene;tpl.updateMatrixWorld(true);let bb=new THREE.Box3().setFromObject(tpl);if(bb.isEmpty())bb=bbFrom();
+  const users=[...lib.values()].filter(a=>!a.builtin);
+  let a=(opt.id&&lib.get(opt.id))||users.find(x=>x.name===name&&!x.missing)||users.find(x=>x.missing&&x.name===name);
+  const upd=!!(a&&!a.missing);
+  if(!a){a={id:opt.id&&okId(opt.id)?opt.id:rid('a'),name,cat:opt.cat||'',tag:'prop'};lib.set(a.id,a)}
+  if(a.missing&&opt.cat)a.cat=opt.cat;
+  const turl=renderThumb(tpl);
+  Object.assign(a,{tpl,buf,bbox:bb,missing:false,failed:false,loading:Promise.resolve(a),thumbUrl:turl,saving:true});
+  rebuildInstances(a.id);renderLib();
+  try{const saved=await Store.libPut({id:a.id,name:a.name,cat:a.cat,tag:a.tag,bbox:bbArr(bb)},buf,turl?dataToBlob(turl):null,a.meta);a.meta=saved;if(saved.thumbUrl)a.thumbUrl=saved.thumbUrl}
+  catch(e){toast(`บันทึก ${name} ลงคลังไม่สำเร็จ: ${errMsg(e)}`)}
+  a.saving=false;renderLib();return {a,upd};
+}
+function missingAsset(id,name){const a={id,name:name||id,cat:'',tag:'prop',missing:true,bbox:bbFrom()};lib.set(id,a);return a}
+
+/* ================= objects & history ================= */
+const objects=new Map();
+let sel=null,mode='select',active=null,yaw=0;
+function makeContent(a){
+  if(!a||a.missing||a.failed)return new THREE.Mesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),mats.miss);
+  if(a.builtin)return a.make();
+  if(!a.tpl){ensureLoaded(a);const s=a.bbox.getSize(new THREE.Vector3()),c=a.bbox.getCenter(new THREE.Vector3());return new THREE.Mesh(new THREE.BoxGeometry(s.x||1,s.y||1,s.z||1).translate(c.x,c.y,c.z),mats.wait)}
+  const c=SkeletonUtils.clone(a.tpl);c.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true}});return c;
+}
+function createObject(rec){
+  const a=lib.get(rec.asset)||missingAsset(rec.asset,rec.model);
+  const root=new THREE.Group();root.add(makeContent(a));root.name=String(rec.name||a.name);
+  root.userData={mapId:rec.id,asset:a.id,tag:String(rec.tag||a.tag||'prop'),props:rec.props&&typeof rec.props==='object'?rec.props:{},locked:!!rec.locked};
+  root.position.fromArray(rec.p||[0,0,0]);root.rotation.set(...(rec.r||[0,0,0]).map(d=>d*DEG));root.scale.fromArray(rec.s||[1,1,1]);
+  root.visible=rec.visible!==false;world.add(root);objects.set(rec.id,root);return root;
+}
+function rebuildInstances(aid){for(const o of objects.values())if(o.userData.asset===aid){o.clear();o.add(makeContent(lib.get(aid)))}}
+const recOf=o=>{const u=o.userData;return{id:u.mapId,name:o.name,asset:u.asset,model:lib.get(u.asset)?.name,tag:u.tag,p:o.position.toArray().map(r3),r:[o.rotation.x,o.rotation.y,o.rotation.z].map(v=>r3(v/DEG)),s:o.scale.toArray().map(r3),visible:o.visible,locked:u.locked,props:u.props}};
+const snapshot=()=>[...objects.values()].map(recOf);
+let tState=null;const tSnap=()=>({res:T.res,size:T.size,h:T.h.slice()});
+let past=[],future=[],last=null;
+function resetHistory(){tState=tSnap();last={o:snapshot(),t:tState};past=[];future=[]}
+function commit(terrain){if(terrain)tState=tSnap();past.push(last);if(past.length>120)past.shift();last={o:snapshot(),t:tState};future=[];refresh();dirty()}
+function applyHist(s){
+  if(s.t!==tState){tState=s.t;const same=T.res===s.t.res&&T.size===s.t.size;T.res=s.t.res;T.size=s.t.size;T.h=s.t.h.slice();same?syncTerrain():buildTerrain();fillScene()}
+  const ids=new Set(s.o.map(r=>r.id));
+  for(const [id,o] of [...objects])if(!ids.has(id)){world.remove(o);objects.delete(id)}
+  for(const r of s.o){const o=objects.get(r.id);if(!o){createObject(r);continue}
+    o.name=r.name;o.position.fromArray(r.p);o.rotation.set(...r.r.map(d=>d*DEG));o.scale.fromArray(r.s);o.visible=r.visible!==false;Object.assign(o.userData,{tag:r.tag,props:r.props||{},locked:!!r.locked})}
+  select(objects.has(sel)?sel:null);refresh();dirty();
+}
+function undo(){if(!past.length)return toast('ไม่มีอะไรให้ย้อน');future.push(last);last=past.pop();applyHist(last)}
+function redo(){if(!future.length)return;past.push(last);last=future.pop();applyHist(last)}
+
+/* ================= selection, modes, ghost ================= */
+function select(id){
+  sel=objects.has(id)?id:null;const o=objects.get(sel);
+  if(o&&mode==='select'&&!o.userData.locked&&o.visible)tc.attach(o);else tc.detach();
+  selBox.visible=!!o;renderInspector();renderOutliner();
+  if(o&&!isCompact())rtab('insp');$$('.dock [data-t=insp]').forEach(b=>b.classList.toggle('dot',!!o));
+}
+const HINT={select:'คลิกเพื่อเลือก · ลากลูกศรเพื่อย้าย · ดับเบิลคลิกในรายการเพื่อโฟกัส',place:'คลิกบนพื้นหรือบนโมเดลเพื่อวาง · [ ] หมุน · Esc กลับโหมดเลือก',scatter:'กดลากเพื่อโปรย · คลิกขวาลากเพื่อเลื่อนกล้อง',terrain:'กดลากเพื่อปั้น · Shift ค้าง = กลับด้าน · [ ] ขนาดแปรง · คลิกขวาลากเพื่อเลื่อนกล้อง'};
+function setMode(m){
+  if((m==='place'||m==='scatter')&&!active){toast('เลือกโมเดลจากคลังก่อน');m='select'}
+  mode=m;$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  $('#hint').textContent=HINT[m];ring.visible=false;
+  buildGhost();select(sel);renderCtx();renderLib();
+}
+let ghost=null;
+function buildGhost(){
+  if(ghost){scene.remove(ghost);ghost=null}
+  const a=lib.get(active);if(!a||mode!=='place')return;
+  ghost=new THREE.Group();const c=makeContent(a);
+  c.traverse(m=>{if(m.isLight)m.intensity=0;if(m.isMesh){const fix=x=>{const y=x.clone();y.transparent=true;y.opacity=.5;y.depthWrite=false;return y};m.material=Array.isArray(m.material)?m.material.map(fix):fix(m.material);m.castShadow=false}});
+  ghost.add(c);ghost.visible=false;scene.add(ghost);
+}
+/* brush ring */
+const RN=72,ring=new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(RN*3),3)),new THREE.LineBasicMaterial({color:0xff9466,depthTest:false,transparent:true}));
+ring.renderOrder=10;ring.visible=false;scene.add(ring);
+function placeRing(p){const a=ring.geometry.attributes.position.array,R=P.brush.size;for(let i=0;i<RN;i++){const t=i/RN*Math.PI*2,x=p.x+Math.cos(t)*R,z=p.z+Math.sin(t)*R;a[i*3]=x;a[i*3+1]=heightAt(x,z)+.08;a[i*3+2]=z}ring.geometry.attributes.position.needsUpdate=true;ring.geometry.computeBoundingSphere();ring.visible=true}
+
+/* ================= picking & placing ================= */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),UPP=new THREE.Plane(new THREE.Vector3(0,1,0),0),UP=new THREE.Vector3(0,1,0);
+function setRay(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera)}
+const rootOf=o=>{while(o&&o.parent!==world)o=o.parent;return o};
+function shown(o){for(;o;o=o.parent)if(!o.visible)return false;return true}
+function hitSurface(skip,terrainOnly){
+  const t=terrainOnly?[T.mesh]:[world,T.mesh];
+  for(const h of ray.intersectObjects(t,true)){if(!h.object.isMesh||h.object.material.wireframe||!shown(h.object))continue;if(skip&&h.object!==T.mesh&&skip.has(rootOf(h.object)))continue;
+    const n=h.face?h.face.normal.clone().transformDirection(h.object.matrixWorld):UP.clone();if(n.y<0)n.negate();return{point:h.point,normal:n,terrain:h.object===T.mesh}}
+  if(terrainOnly)return null;const p=new THREE.Vector3();return ray.ray.intersectPlane(UPP,p)?{point:p,normal:UP.clone()}:null;
+}
+function pick(){for(const h of ray.intersectObject(world,true))if(shown(h.object)&&h.object.isMesh)return rootOf(h.object);return null}
+function poseFor(h,a,s,yawDeg,align,snap){
+  const p=h.point.clone();if(snap&&P.snap){p.x=Math.round(p.x/S.grid)*S.grid;p.z=Math.round(p.z/S.grid)*S.grid;if(h.terrain)p.y=heightAt(p.x,p.z)}
+  const q=new THREE.Quaternion().setFromAxisAngle(UP,yawDeg*DEG);if(align)q.premultiply(new THREE.Quaternion().setFromUnitVectors(UP,h.normal));
+  const off=new THREE.Vector3(0,-a.bbox.min.y*s,0).applyQuaternion(q);p.add(off);
+  const e=new THREE.Euler().setFromQuaternion(q);return{p:p.toArray().map(r3),r:[e.x,e.y,e.z].map(v=>r3(v/DEG))}
+}
+function uniqueName(base){const names=new Set([...objects.values()].map(o=>o.name));let i=1;while(names.has(`${base}_${i}`))i++;return `${base}_${i}`}
+function place(h){
+  const a=lib.get(active);if(!a||!h)return;const pose=poseFor(h,a,1,yaw,P.place.align,true);const id=rid('o');
+  createObject({id,name:uniqueName(a.name),asset:a.id,tag:a.tag||'prop',...pose,s:[1,1,1]});commit();select(id);
+}
+/* scatter */
+let painting=false,lastPaint=null,stroke=new Set();
+function paintAt(e){
+  setRay(e);const a=lib.get(active);const h=hitSurface(stroke);if(!a||!h)return;
+  if(lastPaint&&lastPaint.distanceTo(h.point)<P.scatter.spacing)return;
+  const {smin,smax,rot,align}=P.scatter,s=r3(smin+Math.random()*Math.max(0,smax-smin));
+  const pose=poseFor(h,a,s,rot?Math.round(Math.random()*360):0,align,false);
+  stroke.add(createObject({id:rid('o'),name:uniqueName(a.name),asset:a.id,tag:a.tag||'decor',...pose,s:[s,s,s]}));
+  lastPaint=h.point.clone();$('#stat').textContent=`${objects.size} ชิ้น`;
+}
+/* sculpt */
+const sc={on:false,pt:null,target:0,follow:[]};let shiftDown=false;
+function startSculpt(){sc.on=true;sc.target=heightAt(sc.pt.x,sc.pt.z);
+  sc.follow=[];for(const o of objects.values()){const b=new THREE.Box3().setFromObject(o);const g=heightAt(o.position.x,o.position.z);if(!b.isEmpty()&&Math.abs(b.min.y-g)<.4)sc.follow.push({o,off:o.position.y-g})}}
+function applyBrush(dt){
+  const {x,z}=sc.pt,R=P.brush.size,res=T.res,n=res+1,cell=T.size/res,half=T.size/2,h=T.h,amt=P.brush.str*dt;
+  let tool=P.brush.tool;if(shiftDown)tool={raise:'lower',lower:'raise'}[tool]||tool;
+  const i0=Math.max(0,Math.floor((x-R+half)/cell)),i1=Math.min(res,Math.ceil((x+R+half)/cell)),j0=Math.max(0,Math.floor((z-R+half)/cell)),j1=Math.min(res,Math.ceil((z+R+half)/cell));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const vx=-half+i*cell,vz=-half+j*cell,d=Math.hypot(vx-x,vz-z);if(d>=R)continue;
+    const f=1-(d/R)**2,w=f*f,k=j*n+i;
+    if(tool==='raise')h[k]+=amt*w;else if(tool==='lower')h[k]-=amt*w;
+    else if(tool==='smooth'){let s=0,c=0;for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){const a=i+di,b=j+dj;if(a>=0&&a<=res&&b>=0&&b<=res){s+=h[b*n+a];c++}}h[k]+=(s/c-h[k])*Math.min(1,w*amt*.35)}
+    else if(tool==='flatten')h[k]+=(sc.target-h[k])*Math.min(1,w*amt*.3);
+    else if(tool==='noise')h[k]+=fbm(vx*.35,vz*.35)*amt*w*.6;
+  }
+  syncTerrain();for(const f of sc.follow)f.o.position.y=heightAt(f.o.position.x,f.o.position.z)+f.off;
+}
+
+/* pointer */
+vp.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary&&(painting||sc.on)){endStroke();return}
+  if(e.target!==cv||e.button!==0||!e.isPrimary)return;
+  if(mode==='scatter'){painting=true;orbit.enabled=false;stroke=new Set();lastPaint=null;try{cv.setPointerCapture(e.pointerId)}catch{}paintAt(e)}
+  else if(mode==='terrain'){setRay(e);const h=hitSurface(null,true);if(!h)return;sc.pt=h.point.clone();orbit.enabled=false;try{cv.setPointerCapture(e.pointerId)}catch{}startSculpt();placeRing(sc.pt)}
+},true);
+let down=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,axis:tc.axis}});
+cv.addEventListener('pointermove',e=>{
+  if(painting)return paintAt(e);
+  if(mode==='terrain'&&(sc.on||e.pointerType!=='touch')){setRay(e);const h=hitSurface(null,true);if(h){if(sc.on)sc.pt=h.point.clone();else sc.pt=null;placeRing(h.point)}else if(!sc.on)ring.visible=false;return}
+  if(mode==='place'&&ghost&&e.pointerType!=='touch'){setRay(e);const h=hitSurface();moveGhost(h)}
+});
+function moveGhost(h){if(!h||!ghost)return;const pose=poseFor(h,lib.get(active),1,yaw,P.place.align,true);ghost.position.fromArray(pose.p);ghost.rotation.set(...pose.r.map(d=>d*DEG));ghost.visible=true}
+cv.addEventListener('pointerleave',()=>{if(ghost)ghost.visible=false;if(!sc.on)ring.visible=false});
+function endStroke(){if(painting){painting=false;orbit.enabled=true;if(stroke.size)commit();return true}if(sc.on){sc.on=false;orbit.enabled=true;sc.pt=null;commit(true);return true}return false}
+window.addEventListener('pointerup',e=>{
+  if(endStroke()){down=null;if(e.pointerType==='touch')ring.visible=false;return}
+  if(!down)return;const d=down;down=null;
+  if(e.target!==cv||d.axis||Math.hypot(e.clientX-d.x,e.clientY-d.y)>6||e.button!==0)return;
+  setRay(e);if(mode==='place')place(hitSurface());else if(mode==='select'){const o=pick();select(o?o.userData.mapId:null)}
+});
+tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value)commit()});
+tc.addEventListener('objectChange',()=>fillInspector());
+window.addEventListener('keyup',e=>{if(e.key==='Shift')shiftDown=false});
+window.addEventListener('blur',()=>{shiftDown=false});
+
+/* ================= object ops ================= */
+function duplicate(){const o=objects.get(sel);if(!o)return;const r=recOf(o);r.id=rid('o');r.name=uniqueName(lib.get(r.asset)?.name||'obj');r.p[0]=r3(r.p[0]+S.grid);r.locked=false;r.props=JSON.parse(JSON.stringify(r.props||{}));createObject(r);commit();select(r.id)}
+function del(id=sel){const o=objects.get(id);if(!o)return;if(sel===id)tc.detach();world.remove(o);objects.delete(id);if(sel===id)select(null);commit()}
+function focus(){const o=objects.get(sel);const b=o?new THREE.Box3().setFromObject(o):new THREE.Box3(new THREE.Vector3(-8,0,-8),new THREE.Vector3(8,3,8));
+  const c=b.getCenter(new THREE.Vector3()),r=Math.max(b.getSize(new THREE.Vector3()).length(),1),dir=camera.position.clone().sub(orbit.target).normalize();
+  orbit.target.copy(c);camera.position.copy(c).add(dir.multiplyScalar(r*1.8+2))}
+function homeCam(){const s=T.size;camera.position.set(s*.16+10,s*.13+10,s*.22+12);orbit.target.set(0,0,0)}
+function dropToGround(){const o=objects.get(sel);if(!o)return;const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3());
+  ray.set(new THREE.Vector3(c.x,b.min.y+0.001,c.z),new THREE.Vector3(0,-1,0));const h=hitSurface(new Set([o]));
+  const y=h?h.point.y:heightAt(c.x,c.z);o.position.y=r3(o.position.y+(y-b.min.y));commit();fillInspector()}
+
+/* ================= UI: library ================= */
+const catOf=id=>cats.find(c=>c.id===id);
+function libCount(aid){let n=0;for(const o of objects.values())if(o.userData.asset===aid)n++;return n}
+function visibleAssets(){
+  const q=$('#libSearch').value.trim().toLowerCase();
+  return [...lib.values()].filter(a=>{
+    if(catSel==='@basic'){if(!a.builtin)return false}else if(a.builtin)return false;
+    else if(catSel==='none'){if(a.cat&&catOf(a.cat))return false}else if(catSel!=='all'&&a.cat!==catSel)return false;
+    return !q||a.name.toLowerCase().includes(q)}).sort((x,y)=>x.builtin?0:x.name.localeCompare(y.name,'th'));
+}
+function renderChips(){
+  const users=[...lib.values()].filter(a=>!a.builtin);const cnt=id=>users.filter(a=>id==='none'?!(a.cat&&catOf(a.cat)):a.cat===id).length;
+  const chip=(id,name,color,n)=>`<button class="chip" data-cat="${esc(id)}" aria-pressed="${catSel===id}">${color?`<i style="background:${okColor(color)}"></i>`:''}${esc(name)}${n!=null?`<em>${n}</em>`:''}</button>`;
+  $('#chips').innerHTML=chip('all','ทั้งหมด','',users.length)+cats.map(c=>chip(c.id,c.name,c.color,cnt(c.id))).join('')+(cnt('none')?chip('none','ไม่มีหมวด','#6f6779',cnt('none')):'')+chip('@basic','พื้นฐาน','#a99bff',null)
+    +`<button class="chip ghost" id="catEdit" aria-label="จัดการหมวดหมู่"><svg class="i"><use href="#i-gear"/></svg>หมวด</button>`;
+  const c=catOf(catSel);$('#dropCat').textContent=c?`ไฟล์ใหม่จะเข้าหมวด “${c.name}”`:'นำเข้าครั้งเดียว เก็บไว้ในคลังถาวร';
+}
+function renderLib(){
+  renderChips();const list=visibleAssets();
+  $('#libGrid').innerHTML=list.map(a=>{const c=catOf(a.cat),n=libCount(a.id);
+    const th=a.thumbUrl?`<img src="${esc(a.thumbUrl)}" alt="" loading="lazy" draggable="false">`:`<span class="ph">${a.missing?'ไม่พบไฟล์ — นำเข้า GLB ชื่อนี้':a.failed?'โหลดไม่สำเร็จ':'…'}</span>`;
+    return `<button class="card" draggable="true" data-a="${esc(a.id)}" aria-pressed="${active===a.id}" title="${esc(a.name)}"><span class="th">${th}${n?`<span class="cnt">×${n}</span>`:''}${(a.loading&&!a.tpl&&!a.failed)||a.saving?'<span class="spin"></span>':''}</span><span class="meta">${c?`<span class="dotc" style="background:${okColor(c.color)}"></span>`:''}<b>${esc(a.name)}</b></span>${a.builtin?'':`<span class="mo" role="button" tabindex="0" aria-label="ตั้งค่าโมเดล" data-more="${esc(a.id)}"><svg class="i"><use href="#i-more"/></svg></span>`}</button>`}).join('')
+   ||`<p class="mu" style="grid-column:1/-1;margin:6px 0">${catSel==='all'&&!$('#libSearch').value?'ยังไม่มีโมเดลในคลัง — กด + GLB หรือลากไฟล์มาวาง (หิน ต้นไม้ ซากยาน ฐาน อาคาร)':'ไม่มีโมเดลในหมวดนี้'}</p>`;
+}
+function chooseAsset(id){
+  if(active===id&&mode!=='select'){active=null;setMode('select');return}
+  active=id;ensureLoaded(lib.get(id));setMode(mode==='scatter'?'scatter':'place');
+  if(isLand()){document.body.classList.add('shut');toast('แตะบนพื้นเพื่อวาง · กด “คลัง” เพื่อเปลี่ยนโมเดล')}
+}
+$('#libGrid').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){e.stopPropagation();openAsset(m.dataset.more);return}const c=e.target.closest('[data-a]');if(c)chooseAsset(c.dataset.a)});
+$('#libGrid').addEventListener('keydown',e=>{const m=e.target.closest('[data-more]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();openAsset(m.dataset.more)}});
+$('#libGrid').addEventListener('dragstart',e=>{const c=e.target.closest('[data-a]');if(!c)return;e.dataTransfer.setData('text/x-asset',c.dataset.a);e.dataTransfer.effectAllowed='copyMove'});
+$('#chips').addEventListener('click',e=>{if(e.target.closest('#catEdit'))return openCats();const c=e.target.closest('[data-cat]');if(c){catSel=c.dataset.cat;renderLib()}});
+$('#chips').addEventListener('dragover',e=>{const c=e.target.closest('[data-cat]');if(c&&[...e.dataTransfer.types].includes('text/x-asset')&&(catOf(c.dataset.cat)||c.dataset.cat==='none')){e.preventDefault();$$('.chip.drop-on').forEach(x=>x.classList.remove('drop-on'));c.classList.add('drop-on')}});
+$('#chips').addEventListener('dragleave',e=>{const c=e.target.closest('[data-cat]');if(c)c.classList.remove('drop-on')});
+$('#chips').addEventListener('drop',e=>{const c=e.target.closest('[data-cat]');const id=e.dataTransfer.getData('text/x-asset');if(!c||!id)return;e.preventDefault();e.stopPropagation();c.classList.remove('drop-on');
+  const a=lib.get(id);if(!a||a.builtin||a.missing)return;a.cat=c.dataset.cat==='none'?'':c.dataset.cat;Store.libMeta(a).catch(err=>toast('บันทึกไม่สำเร็จ: '+errMsg(err)));renderLib();toast(`ย้าย ${a.name} ไป ${catOf(a.cat)?.name||'ไม่มีหมวด'}`)});
+$('#libSearch').addEventListener('input',renderLib);
+function setCw(v){P.cw=v;savePrefs();$('#libGrid').style.setProperty('--cw',v+'px');$$('[data-cw]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cw===v))}
+$$('[data-cw]').forEach(b=>b.onclick=()=>setCw(+b.dataset.cw));
+
+/* asset settings modal */
+let editA=null;
+function catOptions(sel){return `<option value="">ไม่มีหมวด</option>`+cats.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('')}
+function openAsset(id){const a=lib.get(id);if(!a||a.builtin)return;editA=a;
+  $('#aThumb').innerHTML=a.thumbUrl?`<img src="${esc(a.thumbUrl)}" alt="">`:'<span class="ph"></span>';
+  $('#aName').value=a.name;$('#aCat').innerHTML=catOptions(a.cat);$('#aTag').value=a.tag||'prop';
+  const n=libCount(a.id);$('#aInfo').textContent=a.missing?'ไฟล์นี้ไม่อยู่ในคลัง — นำเข้า GLB ชื่อเดียวกันเพื่อเติม':`${a.meta&&a.meta.size?(a.meta.size/1048576).toFixed(2)+' MB · ':''}ใช้ในแมพนี้ ${n} ชิ้น · นำเข้าไฟล์ชื่อเดิมซ้ำ = อัปเดตโมเดลทุกที่`;
+  const d=$('#aDel');delete d.dataset.arm;d.textContent='ลบออกจากคลัง';$('#aThumbRe').disabled=!a.tpl;$('#ovAsset').hidden=false}
+$('#aSave').onclick=async()=>{const a=editA;if(!a)return;const nm=$('#aName').value.trim();if(nm)a.name=nm;a.cat=$('#aCat').value;a.tag=$('#aTag').value.trim()||'prop';
+  $('#ovAsset').hidden=true;renderLib();if(a.missing)return;try{await Store.libMeta(a);toast('บันทึกแล้ว')}catch(e){toast('บันทึกไม่สำเร็จ: '+errMsg(e))}};
+$('#aThumbRe').onclick=async()=>{const a=editA;if(!a||!a.tpl)return;const u=renderThumb(SkeletonUtils.clone(a.tpl));if(!u)return;a.thumbUrl=u;renderLib();$('#aThumb').innerHTML=`<img src="${u}" alt="">`;
+  try{a.thumbUrl=await Store.libThumb(a,dataToBlob(u));renderLib()}catch(e){toast('บันทึกภาพไม่สำเร็จ: '+errMsg(e))}};
+$('#aDel').onclick=async e=>{const a=editA,b=e.currentTarget;if(!a)return;const n=libCount(a.id);
+  if(!b.dataset.arm){b.dataset.arm=1;b.textContent=n?`ยืนยันลบ (และลบ ${n} ชิ้นในแมพนี้)`:'ยืนยันลบถาวร';return}
+  $('#ovAsset').hidden=true;for(const [oid,o] of [...objects])if(o.userData.asset===a.id){world.remove(o);objects.delete(oid)}
+  lib.delete(a.id);if(active===a.id){active=null;setMode('select')}select(null);if(n)commit();renderLib();
+  if(!a.missing)try{await Store.libDel(a);toast(`ลบ ${a.name} แล้ว`)}catch(err){toast('ลบไม่สำเร็จ: '+errMsg(err))}};
+
+/* categories modal */
+function openCats(){renderCats();$('#ovCats').hidden=false}
+function renderCats(){$('#catList').innerHTML=cats.map(c=>`<div class="mrow" data-c="${esc(c.id)}"><input type="color" value="${okColor(c.color)}" aria-label="สี"><input value="${esc(c.name)}" aria-label="ชื่อหมวด"><button class="ghost" data-cdel aria-label="ลบหมวด"><svg class="i"><use href="#i-x"/></svg></button></div>`).join('')||'<p class="mu">ยังไม่มีหมวด</p>'}
+let catT,catEditing=0;const saveCats=()=>{clearTimeout(catT);catEditing=Date.now();catT=setTimeout(()=>Store.catsSet(cats).catch(e=>toast('บันทึกหมวดไม่สำเร็จ: '+errMsg(e))),500);renderLib()};
+$('#catList').addEventListener('input',e=>{const r=e.target.closest('[data-c]');const c=r&&catOf(r.dataset.c);if(!c)return;if(e.target.type==='color')c.color=e.target.value;else c.name=e.target.value.trim()||'หมวด';saveCats()});
+$('#catList').addEventListener('click',e=>{const b=e.target.closest('[data-cdel]');if(!b)return;const id=b.closest('[data-c]').dataset.c;
+  if(!b.dataset.arm){b.dataset.arm=1;b.innerHTML='ลบ?';return}
+  cats=cats.filter(c=>c.id!==id);for(const a of lib.values())if(a.cat===id){a.cat='';if(!a.missing)Store.libMeta(a).catch(()=>{})}if(catSel===id)catSel='all';renderCats();saveCats()});
+$('#catAdd').onclick=()=>{cats.push({id:rid('c'),name:'หมวดใหม่',color:'#'+((Math.random()*0xffffff)|0x404040).toString(16).padStart(6,'0').slice(0,6)});renderCats();saveCats();const ins=$$('#catList input:not([type=color])');const l=ins[ins.length-1];if(l){l.focus();l.select()}};
+
+/* ================= UI: context bar ================= */
+const BRUSH=[['raise','ยกเนิน'],['lower','ขุดหลุม'],['smooth','เกลี่ย'],['flatten','ปรับระดับ'],['noise','ขรุขระ']];
+function renderCtx(){
+  const a=lib.get(active),ast=a?`<span class="ast">${a.thumbUrl?`<img src="${esc(a.thumbUrl)}" alt="">`:''}${esc(a.name)}</span>`:'';
+  const tog=(k,label)=>{const v=k.split('.').reduce((o,x)=>o[x],P);return `<button class="tog" data-tog="${k}" aria-pressed="${!!v}">${label}</button>`};
+  let h='';
+  if(mode==='select')h=`<span class="mu">${sel?'':'เลือกวัตถุเพื่อแก้ไข · '}Gizmo</span><button class="tog" id="cSpace">${P.space==='world'?'แกน World':'แกน Local'}</button><button class="tog" id="cDrop"${sel?'':' disabled'}>วางลงพื้น</button>`;
+  else if(mode==='place')h=`${ast}<span class="seg"><button data-yaw="-1" aria-label="หมุนซ้าย">⟲</button><button disabled style="opacity:1;min-width:48px">${yaw}°</button><button data-yaw="1" aria-label="หมุนขวา">⟳</button></span>${tog('place.align','เอียงตามพื้น')}`;
+  else if(mode==='scatter')h=`${ast}<label>ห่าง<input type="number" min="0.2" step="0.5" data-pref="scatter.spacing" value="${P.scatter.spacing}"></label><label>สเกล<input type="number" min="0.05" step="0.1" data-pref="scatter.smin" value="${P.scatter.smin}">–<input type="number" min="0.05" step="0.1" data-pref="scatter.smax" value="${P.scatter.smax}"></label>${tog('scatter.rot','สุ่มทิศ')}${tog('scatter.align','เอียงตามพื้น')}`;
+  else h=`<span class="seg">${BRUSH.map(([k,l])=>`<button data-brush="${k}" aria-pressed="${P.brush.tool===k}">${l}</button>`).join('')}</span><label>ขนาด<input type="range" min="1" max="40" step="0.5" data-pref="brush.size" value="${P.brush.size}"></label><label>แรง<input type="range" min="0.5" max="20" step="0.5" data-pref="brush.str" value="${P.brush.str}"></label>`;
+  $('#ctx').innerHTML=h;
+}
+const setPath=(o,k,v)=>{const ks=k.split('.');let t=o;while(ks.length>1)t=t[ks.shift()];t[ks[0]]=v};
+$('#ctx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='cSpace'){P.space=P.space==='world'?'local':'world';tc.setSpace(P.space);savePrefs();renderCtx()}
+  else if(b.id==='cDrop')dropToGround();
+  else if(b.dataset.yaw)spinYaw(+b.dataset.yaw*(P.snap?S.rotSnap:15));
+  else if(b.dataset.tog){const k=b.dataset.tog;setPath(P,k,!k.split('.').reduce((o,x)=>o[x],P));savePrefs();renderCtx()}
+  else if(b.dataset.brush){P.brush.tool=b.dataset.brush;savePrefs();renderCtx()}});
+$('#ctx').addEventListener('input',e=>{const k=e.target.dataset.pref;if(!k)return;const v=parseFloat(e.target.value);if(!(v>0))return;setPath(P,k,v);savePrefs()});
+function spinYaw(d){yaw=((yaw+d)%360+360)%360;if(mode==='place')renderCtx()}
+
+/* ================= UI: outliner ================= */
+function renderOutliner(){
+  const q=$('#oSearch').value.trim().toLowerCase(),all=[...objects.values()],list=q?all.filter(o=>(o.name+' '+o.userData.tag).toLowerCase().includes(q)):all;
+  $('#oCount').textContent=`${objects.size} ชิ้น`;
+  $('#oList').innerHTML=list.slice(0,400).map(o=>{const u=o.userData;return `<div class="orow${u.mapId===sel?' sel':''}" data-o="${esc(u.mapId)}"><button class="n" data-act="sel"><span>${esc(o.name)}</span><small>${esc(u.tag)}</small></button><button class="t${o.visible?'':' off'}" data-act="vis" aria-label="ซ่อน/แสดง"><svg class="i"><use href="#i-eye"/></svg></button><button class="t${u.locked?'':' off'}" data-act="lock" aria-label="ล็อก"><svg class="i"><use href="#i-lock"/></svg></button></div>`}).join('')
+   +(list.length>400?`<p class="mu">และอีก ${list.length-400} ชิ้น — พิมพ์ค้นหาเพื่อกรอง</p>`:'')+(!objects.size?'<p class="mu">ยังไม่มีวัตถุ — เลือกโมเดลจากคลังแล้วคลิกในฉาก</p>':'');
+}
+$('#oList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.closest('[data-o]').dataset.o,o=objects.get(id);if(!o)return;
+  if(b.dataset.act==='sel'){if(mode!=='select')setMode('select');select(id)}
+  else if(b.dataset.act==='vis'){o.visible=!o.visible;commit();select(sel)}
+  else{o.userData.locked=!o.userData.locked;commit();select(sel)}});
+$('#oList').addEventListener('dblclick',e=>{if(e.target.closest('[data-act=sel]'))focus()});
+$('#oSearch').addEventListener('input',renderOutliner);
+
+/* ================= UI: inspector ================= */
+const xyz=k=>[...$(`.xyz[data-k=${k}]`).querySelectorAll('input')];
+function renderInspector(){
+  const o=objects.get(sel);$('#iEmpty').hidden=!!o;$('#iBody').hidden=!o;if(!o)return renderCtx();
+  const u=o.userData,a=lib.get(u.asset);
+  $('#iThumb').innerHTML=a&&a.thumbUrl?`<img src="${esc(a.thumbUrl)}" alt="">`:'<span class="ph"></span>';
+  $('#iName').value=o.name;$('#iTag').value=u.tag;$('#iAsset').textContent=(a?.name||u.asset)+(a?.missing?' (ไม่พบไฟล์)':'');
+  $('#iProps').value=Object.keys(u.props||{}).length?JSON.stringify(u.props,null,2):'';$('#iErr').textContent='';
+  $('#iLock span').textContent=u.locked?'ปลดล็อก':'ล็อก';fillInspector(true);renderCtx();
+}
+function fillInspector(force){const o=objects.get(sel);if(!o)return;const ae=document.activeElement;
+  const v={p:o.position.toArray(),r:[o.rotation.x,o.rotation.y,o.rotation.z].map(x=>x/DEG),s:o.scale.toArray()};
+  for(const k in v)xyz(k).forEach((inp,i)=>{if(force||inp!==ae)inp.value=r3(v[k][i])})}
+for(const k of ['p','r','s'])xyz(k).forEach((inp,i)=>{
+  inp.addEventListener('input',()=>{const o=objects.get(sel),n=parseFloat(inp.value);if(!o||!isFinite(n))return;
+    if(k==='p')o.position.setComponent(i,n);else if(k==='r')o.rotation[['x','y','z'][i]]=n*DEG;
+    else if($('#iUni').checked){o.scale.set(n,n,n);xyz('s').forEach(x=>{if(x!==inp)x.value=n})}else o.scale.setComponent(i,n)});
+  inp.addEventListener('change',()=>commit())});
+$('#iName').addEventListener('change',e=>{const o=objects.get(sel);if(o){o.name=e.target.value.trim()||o.name;commit()}});
+$('#iTag').addEventListener('change',e=>{const o=objects.get(sel);if(o){o.userData.tag=e.target.value.trim()||'prop';commit()}});
+$('#iProps').addEventListener('change',e=>{const o=objects.get(sel);if(!o)return;const t=e.target.value.trim();
+  try{const v=t?JSON.parse(t):{};if(typeof v!=='object'||Array.isArray(v)||v===null)throw new Error('ต้องเป็น object { }');o.userData.props=v;$('#iErr').textContent='';commit()}catch(err){$('#iErr').textContent='JSON ไม่ถูกต้อง: '+err.message}});
+$('#iDup').onclick=duplicate;$('#iDel').onclick=()=>del();$('#iDrop').onclick=dropToGround;
+$('#iLock').onclick=()=>{const o=objects.get(sel);if(o){o.userData.locked=!o.userData.locked;commit();select(sel)}};
+
+/* ================= UI: scene ================= */
+function applySettings(){
+  const sky=new THREE.Color(S.sky);scene.background=sky;scene.fog=S.fog>0?new THREE.FogExp2(sky,S.fog):null;
+  hemi.intensity=S.amb;sun.intensity=S.sunI;
+  const R=T.size*.7,az=S.sunAz*DEG,el=S.sunEl*DEG;sun.position.set(R*Math.cos(el)*Math.sin(az),R*Math.sin(el),R*Math.cos(el)*Math.cos(az));
+  const s=sun.shadow.camera,h=T.size/2;s.left=-h;s.right=h;s.top=h;s.bottom=-h;s.far=R*3;s.updateProjectionMatrix();
+  tc.setTranslationSnap(P.snap?S.grid:null);tc.setRotationSnap(P.snap?S.rotSnap*DEG:null);tc.setScaleSnap(P.snap?0.1:null);tc.setSpace(P.space);
+  $('#bSnap').setAttribute('aria-pressed',!!P.snap);if(T.mesh)styleTerrain();
+}
+const SB=[['#sGrid','grid','n'],['#sRot','rotSnap','n'],['#sFog','fog','n'],['#sSky','sky','t'],['#sSun','sunI','n'],['#sAmb','amb','n'],['#sAz','sunAz','n'],['#sEl','sunEl','n'],['#sShowGrid','showGrid','b'],['#sShowT','showT','b']];
+function fillScene(){for(const[s,k,t]of SB){const el=$(s);t==='b'?el.checked=!!S[k]:el.value=S[k]}$('#sGround').value=S.ground;$('#tSize').value=T.size;$('#tRes').value=T.res;$('#sName').value=cur.name}
+for(const[s,k,t]of SB)$(s).addEventListener('input',e=>{const v=t==='b'?e.target.checked:t==='n'?parseFloat(e.target.value):e.target.value;if(t==='n'&&!(v>=0))return;if((k==='grid'||k==='rotSnap')&&!(v>=.25))return;S[k]=v;applySettings();dirty()});
+let gT;$('#sGround').addEventListener('input',e=>{S.ground=e.target.value;clearTimeout(gT);gT=setTimeout(()=>{syncTerrain();dirty()},60)});
+$('#sName').addEventListener('change',e=>{cur.name=e.target.value.trim()||cur.name;$('#mapName').textContent=cur.name;dirty()});
+$('#tSize').addEventListener('change',e=>{const v=clamp(parseFloat(e.target.value)||T.size,20,2000);resample(T.res,v);buildTerrain();applySettings();commit(true)});
+$('#tRes').addEventListener('change',e=>{const v=+e.target.value;if([64,128,256].includes(v)){resample(v,T.size);buildTerrain();commit(true)}});
+$('#tFlat').onclick=()=>{T.h.fill(0);syncTerrain();commit(true);toast('พื้นเรียบแล้ว — กด ↶ เพื่อย้อน')};
+$('#tCrater').onclick=()=>{genCrater();syncTerrain();commit(true)};
+$('#bClear').onclick=()=>{if(!objects.size)return;for(const o of objects.values())world.remove(o);objects.clear();select(null);commit();toast('ล้างแล้ว — กด ↶ เพื่อย้อนกลับ')};
+
+/* ================= tabs ================= */
+function rtab(t){$$('.right .pane').forEach(p=>p.classList.toggle('on',p.dataset.p===t));$$('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===t))}
+$$('[data-r]').forEach(b=>b.onclick=()=>rtab(b.dataset.r));
+const CQ=matchMedia('(max-width:860px),(max-height:500px)'),LQ=matchMedia('(orientation:landscape)');
+const isCompact=()=>CQ.matches,isLand=()=>CQ.matches&&LQ.matches;
+let curTab='lib';
+function mtab(t,toggle){const bd=document.body;
+  if(toggle&&isCompact()&&t===curTab&&!bd.classList.contains('shut')){bd.classList.add('shut');return}
+  curTab=t;bd.classList.remove('shut');$$('.pane').forEach(p=>p.classList.toggle('mon',p.dataset.p===t));$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(t!=='lib')rtab(t)}
+$$('[data-t]').forEach(b=>b.onclick=()=>mtab(b.dataset.t,true));
+const TITLE={lib:'คลังโมเดล',insp:'คุณสมบัติวัตถุ',objs:'วัตถุในแมพ',scene:'ตั้งค่าฉาก'};
+for(const p of $$('.pane')){const g=document.createElement('button');g.className='grab';g.type='button';
+  g.innerHTML=`<b>${TITLE[p.dataset.p]}</b><span class="ex" aria-hidden="true"><svg class="i"><use href="#i-chev"/></svg></span><span class="cl" aria-label="ปิดแผง"><svg class="i"><use href="#i-x"/></svg></span>`;
+  g.onclick=e=>{if(e.target.closest('.cl')||isLand()){document.body.classList.add('shut');return}const big=document.body.classList.toggle('big');g.querySelector('.ex').style.transform=big?'rotate(180deg)':''};
+  p.prepend(g)}
+
+/* ================= toolbar & keys ================= */
+$$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function gz(m){tc.setMode(m);$$('[data-gz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gz===m));if(mode!=='select')setMode('select')}
+$$('[data-gz]').forEach(b=>b.onclick=()=>gz(b.dataset.gz));
+function toggleSnap(){P.snap=!P.snap;savePrefs();applySettings();toast(P.snap?`Snap เปิด (${S.grid} ม. / ${S.rotSnap}°)`:'Snap ปิด')}
+$('#bSnap').onclick=toggleSnap;$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
+$('#bFocus').onclick=focus;$('#bHome').onclick=homeCam;
+$('#bTop').onclick=()=>{const c=orbit.target.clone();camera.position.set(c.x,c.y+T.size*.6,c.z+0.01)};
+window.addEventListener('keydown',e=>{
+  if(e.key==='Shift')shiftDown=true;
+  if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  if($('.ov:not([hidden])')&&e.key!=='Escape')return;
+  const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
+  if(k==='escape'){const ov=$('.ov:not([hidden])');if(ov){ov.hidden=true;return}if(mode!=='select')setMode('select');else select(null);return}
+  if(c&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(c&&k==='y'){e.preventDefault();redo()}
+  else if(c&&k==='d'){e.preventDefault();duplicate()}
+  else if(c)return;
+  else if(k==='delete'||k==='backspace')del();
+  else if(k==='q')setMode('select');else if(k==='1')setMode('place');else if(k==='2')setMode('scatter');else if(k==='3')setMode('terrain');
+  else if(k==='w')gz('translate');else if(k==='e')gz('rotate');else if(k==='r')gz('scale');
+  else if(k==='g')toggleSnap();else if(k==='f')focus();
+  else if(k==='['||k===']'){const d=k===']'?1:-1;if(mode==='terrain'){P.brush.size=clamp(P.brush.size+d,1,40);savePrefs();renderCtx()}else spinYaw(d*(P.snap?S.rotSnap:15))}
+});
+
+/* ================= import ================= */
+async function importFiles(files){
+  if(files.some(f=>/\.(glb|zip)$/i.test(f.name))&&!authed()){toast(CLIENT_ID?'เชื่อม Google Drive ก่อนนำเข้าโมเดล (ปุ่ม “เชื่อม Drive” ด้านบน)':'ตั้งค่า Google Drive ก่อนนำเข้าโมเดล');renderDriveBtn();return}
+  let added=0,updated=0;const catNew=catOf(catSel)?catSel:'';
+  for(const f of files){const n=f.name,low=n.toLowerCase();
+    try{
+      if(low.endsWith('.glb')){const r=await importGLB(n.replace(/\.glb$/i,''),await f.arrayBuffer(),{cat:catNew});if(r){r.upd?updated++:added++;if(!active)active=r.a.id}}
+      else if(low.endsWith('.json'))await openMapData(JSON.parse(await f.text()),null);
+      else if(low.endsWith('.zip')){
+        const z=unzipSync(new Uint8Array(await f.arrayBuffer()));const mj=Object.keys(z).find(k=>/(^|\/)map\.json$/i.test(k));
+        if(!mj){for(const k in z)if(/\.glb$/i.test(k)){const r=await importGLB(k.split('/').pop().replace(/\.glb$/i,''),z[k].slice().buffer,{cat:catNew});if(r)added++}continue}
+        const m=JSON.parse(strFromU8(z[mj])),dir=mj.slice(0,mj.lastIndexOf('/')+1),zr={};
+        for(const a of m.assets||[]){if(!a||!a.id||lib.has(a.id)&&!lib.get(a.id).missing)continue;const d=z[dir+a.file]||z[a.file];if(d){const r=await importGLB(String(a.name||a.id),d.slice().buffer,{id:okId(a.id)?a.id:undefined,cat:catNew});if(r&&r.a.id!==a.id){zr[a.id]=r.a.id;a.id=r.a.id}if(r)added++}}
+        for(const o of m.objects||[])if(o&&zr[o.asset])o.asset=zr[o.asset];
+        await openMapData(m,null);toast(`เปิดโปรเจกต์ “${m.name||n}” แล้ว`);
+      } else toast(`${n}: รองรับ .glb .zip .json`);
+    }catch(err){toast(`${n}: ${errMsg(err)}`)}
+  }
+  if(added||updated){toast(`เพิ่ม ${added} โมเดลเข้าคลัง${updated?` · อัปเดต ${updated}`:''}`);if(mode==='select'&&active)setMode('place')}
+  renderLib();refresh();
+}
+$('#bImport').onclick=$('#bAddGlb').onclick=()=>{if(!authed()){connect('');toast('เชื่อม Google Drive แล้วกดนำเข้าอีกครั้ง');return}$('#fileIn').click()};
+$('#drop').onclick=()=>$('#fileIn').click();$('#drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fileIn').click()}};
+$('#fileIn').onchange=e=>{importFiles([...e.target.files]);e.target.value=''};
+let dragN=0;const isFiles=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
+window.addEventListener('dragenter',e=>{if(!isFiles(e))return;e.preventDefault();dragN++;$('#libPane').classList.add('hot');$('#vpdrop').hidden=false});
+window.addEventListener('dragleave',e=>{if(!isFiles(e))return;if(--dragN<=0){dragN=0;$('#libPane').classList.remove('hot');$('#vpdrop').hidden=true}});
+window.addEventListener('dragover',e=>{e.preventDefault();if(e.dataTransfer&&[...e.dataTransfer.types].includes('text/x-asset')&&e.target===cv){if(!ghost){const id=assetDragId;if(id&&lib.get(id)){active=id;ensureLoaded(lib.get(id));setMode('place')}}setRay(e);moveGhost(hitSurface())}});
+let assetDragId=null;document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-a]');assetDragId=c?c.dataset.a:null});
+document.addEventListener('dragend',()=>{assetDragId=null;$$('.chip.drop-on').forEach(x=>x.classList.remove('drop-on'))});
+window.addEventListener('drop',e=>{e.preventDefault();dragN=0;$('#libPane').classList.remove('hot');$('#vpdrop').hidden=true;
+  if(isFiles(e)&&e.dataTransfer.files.length)return importFiles([...e.dataTransfer.files]);
+  const id=e.dataTransfer&&e.dataTransfer.getData('text/x-asset');if(id&&e.target===cv&&lib.get(id)){active=id;if(mode!=='place')setMode('place');setRay(e);place(hitSurface())}});
+
+/* ================= maps: save / open ================= */
+let cur={id:null,name:''},saveT=null,saving=false,pending=false;
+function setStatus(tx,cls){$('#statusTx').textContent=tx;$('#status').className='status '+(cls||'')}
+const timeNow=()=>new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});let lastSaved='';
+function flushStatus(){if(pending||saving)return;Store.pendingMaps().then(p=>{if(pending||saving)return;
+  if(p.length)setStatus(authed()?'มีงานรออัปโหลด…':'บันทึกในเครื่องแล้ว — รอเชื่อม Drive','busy');
+  else setStatus(authed()?`บันทึกใน Google Drive แล้ว ${lastSaved}`:'ยังไม่ได้เชื่อม Google Drive',authed()?'ok':'')})}
+function dirty(){if(!cur.id)return;pending=true;setStatus('มีการแก้ไข…','busy');clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+async function flush(){clearTimeout(saveT);if(!pending||!cur.id)return;if(saving){saveT=setTimeout(flush,600);return}
+  saving=true;pending=false;setStatus('กำลังบันทึก…','busy');
+  try{const r=await Store.mapPut(cur.id,mapJSON());if(r.id!==cur.id)cur.id=r.id;lsSet('tfp-last',cur.id);
+    if(r.synced){lastSaved=timeNow();setStatus(`บันทึกใน Google Drive แล้ว ${lastSaved}`,'ok')}else setStatus('บันทึกในเครื่องแล้ว — รอเชื่อม Drive','busy')}
+  catch(e){pending=true;setStatus('บันทึกไม่สำเร็จ — จะลองใหม่','busy');saveT=setTimeout(flush,5000)}
+  saving=false;
+}
+window.addEventListener('pagehide',()=>{if(pending)flush()});
+function encodeH(){const q=new Int16Array(T.h.length);for(let i=0;i<q.length;i++)q[i]=clamp(Math.round(T.h[i]*100),-32767,32767);return b64enc(new Uint8Array(q.buffer))}
+function decodeH(s,n){try{const u=b64dec(s);if(u.length!==n*2)return null;const q=new Int16Array(u.buffer),h=new Float32Array(n);for(let i=0;i<n;i++)h[i]=q[i]/100;return h}catch{return null}}
+function mapJSON(){
+  const used=new Set([...objects.values()].map(o=>o.userData.asset));
+  return{format:'fallen-planet-map',version:2,name:cur.name,units:'meters',upAxis:'Y',settings:{...S},
+    terrain:{size:T.size,res:T.res,encoding:'int16-cm-base64',heights:encodeH()},
+    assets:[...lib.values()].filter(a=>!a.builtin&&used.has(a.id)).map(a=>({id:a.id,name:a.name,file:`models/${a.id}.glb`})),
+    objects:snapshot()};
+}
+async function openMapData(m,id){
+  if(pending)await flush();
+  for(const o of objects.values())world.remove(o);objects.clear();sel=null;tc.detach();
+  S={...DEF};const ms=m.settings&&typeof m.settings==='object'?m.settings:{};for(const k in DEF)if(typeof ms[k]===typeof DEF[k])S[k]=ms[k];
+  for(const k of ['sky','ground'])S[k]=okColor(S[k]);
+  const t=m.terrain;
+  if(t&&[64,128,256].includes(t.res)&&t.size>0){T.res=t.res;T.size=t.size;T.h=decodeH(t.heights,(t.res+1)**2)||new Float32Array((t.res+1)**2)}
+  else{T.res=128;T.size=m.settings&&m.settings.groundSize||160;T.h=new Float32Array(129*129)}
+  const remap={};
+  for(const a of m.assets||[]){if(!a||!a.id)continue;if(lib.has(a.id))continue;const same=[...lib.values()].find(x=>!x.builtin&&x.name===a.name);if(same)remap[a.id]=same.id;else missingAsset(a.id,a.name)}
+  for(const r of m.objects||[])if(r&&r.id&&r.asset){if(remap[r.asset])r.asset=remap[r.asset];createObject(r)}
+  cur={id:id||rid('m'),name:String(m.name||'แมพใหม่')};$('#mapName').textContent=cur.name;
+  buildTerrain();applySettings();fillScene();resetHistory();select(null);homeCam();refresh();renderCtx();
+  if(!id){pending=true;flush()}else{lsSet('tfp-last',id);flushStatus()}
+}
+function newMapData(kind,name){
+  const m={name,settings:{...DEF},objects:[]};T.res=128;T.size=160;T.h=new Float32Array(129*129);
+  if(kind==='crater'){genCrater();
+    const R=(asset,p,r=0,s=1)=>({id:rid('o'),asset,p,r:[0,r,0],s:[s,s,s],tag:lib.get(asset).tag});const nm={'@spawn':'PlayerSpawn','@tile':'Floor','@box':'Crate','@pillar':'Pillar','@light':'Lamp','@trigger':'ExitZone'},cnt={};
+    m.objects=[R('@spawn',[0,0,0]),R('@tile',[0,0,0]),R('@tile',[4,0,0]),R('@tile',[-4,0,0]),R('@tile',[0,0,4]),R('@box',[3,.2,-1],20),R('@box',[3.6,.2,.3],-10,.8),R('@box',[3.2,1.2,-.6],35,.7),R('@pillar',[-5,.2,-2]),R('@pillar',[-5,.2,2]),R('@light',[-3,2.6,0]),R('@trigger',[0,0,8])]
+      .map(r=>{cnt[r.asset]=(cnt[r.asset]||0)+1;r.name=`${nm[r.asset]}_${cnt[r.asset]}`;return r})}
+  m.terrain={size:T.size,res:T.res,heights:encodeH()};return m;
+}
+async function openMap(id){setStatus('กำลังเปิดแมพ…','busy');try{const m=await Store.mapGet(id);if(!m)throw new Error('ไม่พบแมพ');await openMapData(m,id)}catch(e){toast('เปิดแมพไม่สำเร็จ: '+errMsg(e));setStatus('เปิดแมพไม่สำเร็จ','')}}
+async function renderMaps(){
+  $('#mapList').innerHTML='<p class="mu">กำลังโหลด…</p>';
+  let list=[];try{list=await Store.mapsList()}catch(e){toast(errMsg(e))}
+  if(cur.id&&!list.find(x=>x.id===cur.id))list.push({id:cur.id,name:cur.name,updated:Date.now(),count:objects.size});
+  list.sort((a,b)=>(b.updated||0)-(a.updated||0));
+  $('#mapList').innerHTML=list.map(m=>`<div class="mrow${m.id===cur.id?' cur':''}" data-m="${esc(m.id)}"><span class="nm"><b>${esc(m.name)}</b><small>${m.count??0} ชิ้น · แก้ไข ${m.updated?new Date(m.updated).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'-'}</small></span>${m.id===cur.id?'<span class="mu">กำลังเปิด</span>':`<button data-mo>เปิด</button>`}<button class="ghost" data-mr aria-label="เปลี่ยนชื่อ">ชื่อ</button>${m.id===cur.id?'':`<button class="ghost" data-md aria-label="ลบแมพ"><svg class="i"><use href="#i-x"/></svg></button>`}</div>`).join('');
+}
+$('#bMaps').onclick=async()=>{if(pending)await flush();$('#ovMaps').hidden=false;renderMaps()};
+$('#ovMaps').addEventListener('click',async e=>{
+  const nb=e.target.closest('[data-new]');if(nb){$('#ovMaps').hidden=true;if(pending)await flush();const kind=nb.dataset.new;await openMapData(newMapData(kind,kind==='crater'?'หลุมอุกกาบาตใหม่':'แมพใหม่'),null);toast('สร้างแมพใหม่แล้ว');return}
+  const row=e.target.closest('[data-m]');if(!row)return;const id=row.dataset.m;
+  if(e.target.closest('[data-mo]')){$('#ovMaps').hidden=true;openMap(id)}
+  else if(e.target.closest('[data-mr]')){const b=row.querySelector('.nm b');const inp=document.createElement('input');inp.value=b.textContent;b.replaceWith(inp);inp.focus();inp.select();
+    const done=async()=>{const v=inp.value.trim();if(v){if(id===cur.id){cur.name=v;$('#mapName').textContent=v;$('#sName').value=v;dirty();await flush()}else await Store.mapRename(id,v).catch(err=>toast(errMsg(err)))}renderMaps()};
+    inp.addEventListener('keydown',k=>{if(k.key==='Enter')inp.blur()});inp.addEventListener('blur',done,{once:true})}
+  else{const b=e.target.closest('[data-md]');if(!b)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='ลบ?';return}await Store.mapDel(id).catch(err=>toast(errMsg(err)));renderMaps()}
+});
+
+/* ================= export ================= */
+const fname=ext=>(cur.name.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'map')+ext;
+function save(filename,data){
+  const blob=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.json')?'application/json':'application/octet-stream'});
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);toast('ดาวน์โหลด '+filename)}
+async function exportAs(kind){
+  const m=mapJSON(),js=JSON.stringify(m,null,2);
+  if(kind==='json')return save(fname('.json'),js);
+  if(kind==='copy'){$('#ovExport').hidden=true;$('#copyTa').value=js;$('#ovCopy').hidden=false;return}
+  if(kind==='project'){toast('กำลังรวมไฟล์…');const files={'map.json':strToU8(js)},miss=[];
+    for(const ref of m.assets){const a=lib.get(ref.id);await ensureLoaded(a);if(a&&a.buf)files[ref.file]=new Uint8Array(a.buf);else miss.push(ref.name)}
+    if(miss.length)toast(`ไม่มีไฟล์ของ: ${miss.join(', ')}`);return save(fname('.zip'),zipSync(files,{level:6}))}
+  if(kind==='glb'){toast('กำลังรวมฉาก…');await Promise.all([...new Set([...objects.values()].map(o=>o.userData.asset))].map(id=>ensureLoaded(lib.get(id))));
+    try{const t=T.mesh.clone();t.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96});t.userData={tag:'terrain'};
+      const buf=await new GLTFExporter().parseAsync(S.showT?[t,world]:[world],{binary:true,onlyVisible:true});
+      save(fname('.glb'),new Blob([buf],{type:'model/gltf-binary'}))}
+    catch(e){toast('รวม GLB ไม่สำเร็จ: '+errMsg(e))}}
+}
+$('#bExport').onclick=()=>{$('#ovExport').hidden=false};
+$('#ovExport').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)exportAs(b.dataset.ex)});
+$('#bHelp').onclick=()=>{$('#ovHelp').hidden=false};
+{const de=document.documentElement,fsOk=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const b=$('#bFull');b.hidden=!fsOk;
+ const upd=()=>{const on=!!fsEl();b.innerHTML=`<svg class="i"><use href="#i-${on?'unfull':'full'}"/></svg>`;b.title=on?'ออกจากเต็มจอ':'เต็มจอ';b.setAttribute('aria-label',b.title)};
+ b.onclick=async()=>{try{if(fsEl())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else await (de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:'hide'})}catch{toast('เบราว์เซอร์นี้ไม่อนุญาตโหมดเต็มจอ')}upd()};
+ document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);upd();}
+let bip=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;instState()});
+window.addEventListener('appinstalled',()=>{bip=null;instState();toast('ติดตั้งแอพแล้ว')});
+function instState(){$('#bPwa').hidden=!bip;$('#pwaNote').textContent=standalone()?'ตอนนี้กำลังเปิดแบบแอพอยู่แล้ว':bip?'':'ถ้าไม่มีปุ่มติดตั้ง ให้ใช้เมนูของเบราว์เซอร์ตามขั้นตอนด้านล่าง'}
+$('#bInstall').onclick=()=>{$('#appLink').value=location.origin+location.pathname;instState();$('#ovInstall').hidden=false};
+$('#bPwa').onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch{}bip=null;instState()};
+$('#bCopyLink').onclick=async()=>{const i=$('#appLink');try{await navigator.clipboard.writeText(i.value);toast('คัดลอกลิงก์แล้ว')}catch{i.select();toast('เลือกลิงก์แล้ว — กดคัดลอก')}};
+$$('.ov').forEach(ov=>ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]'))ov.hidden=true}));
+$('#bCopy').onclick=async()=>{const ta=$('#copyTa');try{await navigator.clipboard.writeText(ta.value);toast('คัดลอกแล้ว')}catch{ta.select();toast('เลือกข้อความแล้ว — กด Ctrl+C')}};
+
+/* ================= refresh & loop ================= */
+function refresh(){renderOutliner();renderLib();const n=[...lib.values()].filter(a=>!a.builtin&&!a.missing).length;$('#stat').textContent=`${objects.size} ชิ้น · คลัง ${n} โมเดล`;$('#bUndo').disabled=!past.length;$('#bRedo').disabled=!future.length}
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);orbit.update();
+  if(sc.on&&sc.pt){applyBrush(dt);placeRing(sc.pt)}
+  const o=objects.get(sel);if(o&&selBox.visible)selBox.setFromObject(o);renderer.render(scene,camera)});
+
+/* ================= Drive connection, sync across devices ================= */
+function setSyncNote(){const n=$('#syncNote');
+  n.innerHTML=authed()?'<svg class="i" style="color:var(--ok)"><use href="#i-cloud"/></svg><span></span>':'<svg class="i"><use href="#i-cloud"/></svg><span></span>';
+  n.querySelector('span').textContent=authed()?`เก็บใน Google Drive ของ ${G.email||'คุณ'} — ซิงก์ทุกเครื่องที่ล็อกอินบัญชีนี้`:'ยังไม่ได้เชื่อม Google Drive — โมเดลที่เคยโหลดยังใช้ได้ แต่ต้องเชื่อมก่อนนำเข้าใหม่'}
+function renderDriveBtn(){const b=$('#bDrive'),on=authed();b.classList.toggle('pri',!on&&!!CLIENT_ID);
+  b.querySelector('span').textContent=on?(G.email?G.email.split('@')[0]:'Drive'):(CLIENT_ID?'เชื่อม Drive':'ตั้งค่า Drive');setSyncNote()}
+function applyIndex(){
+  const ids=new Set(Object.keys(IX.assets));
+  for(const e of Object.values(IX.assets)){const a=lib.get(e.id);
+    if(!a||a.missing){const n=libFromMeta(e);lib.set(e.id,n);if(a)rebuildInstances(e.id);thumbFor(e,true).then(u=>{if(u){n.thumbUrl=u;renderLib()}}).catch(()=>{});continue}
+    if(a.saving)continue;
+    const verCh=a.meta&&a.meta.ver!==e.ver,tCh=a.meta&&a.meta.tver!==e.tver;
+    Object.assign(a,{name:String(e.name||a.name),cat:e.cat||'',tag:e.tag||'prop',bbox:bbFrom(e.bbox),meta:e});
+    if(verCh){a.tpl=null;a.buf=null;a.loading=null;a.failed=false;if(libCount(e.id))rebuildInstances(e.id)}
+    if(tCh||!a.thumbUrl)thumbFor(e,true).then(u=>{if(u){a.thumbUrl=u;renderLib()}}).catch(()=>{});
+  }
+  for(const a of [...lib.values()])if(!a.builtin&&!a.missing&&!a.saving&&!ids.has(a.id)){lib.delete(a.id);if(active===a.id){active=null;setMode('select')}if(libCount(a.id)){missingAsset(a.id,a.name);rebuildInstances(a.id)}}
+  if(IX.cats&&Array.isArray(IX.cats.list)&&$('#ovCats').hidden)cats=IX.cats.list.filter(x=>x&&okId(x.id)).map(x=>({id:x.id,name:String(x.name||'หมวด'),color:okColor(x.color)}));
+  renderLib();renderCtx();
+}
+let syncing=false;
+async function syncNow(manual){
+  if(!authed()||syncing)return;syncing=true;
+  try{
+    if(await pullIndex())applyIndex();
+    if(!IX.cats){IX.cats={list:cats.length?cats:DEFAULT_CATS.map(x=>({...x})),updated:1};ixDirty=true}
+    if(ixDirty)await pushIndex();
+    for(const r of await Store.pendingMaps()){
+      if(r.id===cur.id&&(pending||saving))continue;
+      const res=await Store.mapPut(r.id,JSON.parse(r.json));
+      if(res.id!==r.id&&cur.id===r.id){cur.id=res.id;lsSet('tfp-last',res.id)}
+    }
+    if(cur.id&&!pending&&!saving&&!/^m/.test(cur.id)){const mod=await Store.mapRemoteMod(cur.id);
+      if(mod&&mapMod[cur.id]&&mod!==mapMod[cur.id]){await openMap(cur.id);toast('อัปเดตแมพล่าสุดจากอีกเครื่องแล้ว')}}
+    if(manual)toast('ซิงก์กับ Google Drive แล้ว');
+    flushStatus();
+  }catch(e){if(e.code!=='auth')toast('ซิงก์ไม่สำเร็จ: '+errMsg(e))}
+  finally{syncing=false}
+}
+async function afterConnect(){
+  renderDriveBtn();setStatus('เชื่อม Google Drive แล้ว — กำลังซิงก์…','busy');
+  try{const ab=await api('about?fields=user(emailAddress,displayName),storageQuota(limit,usage)');G.email=ab.user&&ab.user.emailAddress||G.email;G.quota=ab.storageQuota||null;lsSet('fp-email',G.email)}catch{}
+  renderDriveBtn();
+  try{await ensureFolders()}catch(e){toast('สร้างโฟลเดอร์ใน Drive ไม่สำเร็จ: '+errMsg(e));return}
+  await syncNow();
+  if(pending)flush();
+  Store.pruneCache().catch(()=>{});
+}
+async function connect(prompt){
+  if(!CLIENT_ID){openSetup();return}
+  try{if(!G.client)await initAuth();await signIn(prompt);await afterConnect()}
+  catch(e){toast(errMsg(e));renderDriveBtn()}
+}
+function onAuthLost(){renderDriveBtn();setStatus('การเชื่อม Drive หมดอายุ — แตะ “เชื่อม Drive”','busy')}
+/* refresh the 1-hour token on any tap before it runs out (a popup needs a tap) */
+let lastTry=0;
+window.addEventListener('pointerdown',()=>{
+  if(!G.client||authWait||!lsGet('fp-signed')||Date.now()-lastTry<30000)return;lastTry=Date.now();
+  if(!authed()||G.exp-Date.now()<6*60e3){const was=authed();signIn('').then(()=>{if(!was)afterConnect();else renderDriveBtn()}).catch(()=>{})}
+},true);
+setInterval(()=>{if(document.visibilityState==='visible'&&authed())syncNow()},45000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&authed())syncNow();if(document.visibilityState==='hidden'&&pending)flush()});
+/* account & setup dialogs */
+const gb=n=>n>=1e9?(n/1e9).toFixed(1)+' GB':(n/1e6).toFixed(0)+' MB';
+function openAcct(){
+  if(!CLIENT_ID)return openSetup();
+  if(!authed())return connect('');
+  $('#acEmail').textContent=G.email||'-';
+  const q=G.quota;$('#acQuota').textContent=q&&q.limit?`ใช้พื้นที่ Drive ไป ${gb(+q.usage)} จาก ${gb(+q.limit)}`:q?`ใช้พื้นที่ไป ${gb(+q.usage)}`:'';
+  const n=Object.keys(IX.assets).length;$('#acLib').textContent=`คลังมี ${n} โมเดล · เก็บในโฟลเดอร์ “Fallen Planet Map Editor”`;
+  $('#acFolder').href=F.root?'https://drive.google.com/drive/folders/'+F.root:'https://drive.google.com/';
+  $('#ovAcct').hidden=false}
+$('#bDrive').onclick=openAcct;
+$('#acSync').onclick=()=>syncNow(true);
+$('#acOut').onclick=()=>{signOut();$('#ovAcct').hidden=true;renderDriveBtn();setStatus('ออกจากระบบแล้ว — งานยังเก็บในเครื่องนี้','')};
+$('#acSetup').onclick=()=>{$('#ovAcct').hidden=true;openSetup()};
+function openSetup(){$('#suOrigin').textContent=location.origin;$('#suId').value=CLIENT_ID;$('#ovSetup').hidden=false}
+$('#suSave').onclick=()=>{const v=$('#suId').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){toast('Client ID ต้องลงท้ายด้วย .apps.googleusercontent.com');return}lsSet('fp-client-id',v);location.reload()};
+$('#suCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin);toast('คัดลอกแล้ว')}catch{toast(location.origin)}};
+
+/* ================= boot ================= */
+(async()=>{
+  setCw(P.cw||112);mtab('lib');rtab('insp');gz('translate');
+  T.h=new Float32Array(129*129);genCrater();buildTerrain();applySettings();homeCam();setMode('select');renderLib();
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  Store.onProg=(name,p)=>{if(name==null)return flushStatus();setStatus(`กำลังอัปโหลด ${name} ${Math.round(p*100)}%`,'busy')};
+  await Store.init();
+  const cl=await Store.catsGet();cats=(Array.isArray(cl)?cl:DEFAULT_CATS).filter(x=>x&&okId(x.id)).map(x=>({id:x.id,name:String(x.name||'หมวด'),color:okColor(x.color)}));
+  for(const m of await Store.libList())if(m&&okId(m.id))lib.set(m.id,libFromMeta(m));
+  renderLib();renderDriveBtn();
+  let maps=[];try{maps=await Store.mapsList()}catch{}
+  const last=lsGet('tfp-last');const pickM=maps.find(x=>x.id===last)||maps.sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+  if(pickM)await openMap(pickM.id);
+  else{await openMapData(newMapData('crater','หลุมอุกกาบาต — แมพตัวอย่าง'),null);toast('แมพตัวอย่างจากชิ้นส่วนพื้นฐาน — นำเข้า GLB ของเกมเพื่อเริ่ม')}
+  if(!CLIENT_ID){openSetup();setStatus('ยังไม่ได้ตั้งค่า Google Drive','busy');return}
+  try{await initAuth()}catch(e){toast(errMsg(e));setStatus('โหลด Google Sign-In ไม่ได้ — ใช้งานแบบออฟไลน์','busy');return}
+  if(lsGet('fp-signed'))signIn('').then(afterConnect).catch(()=>{setStatus('แตะ “เชื่อม Drive” เพื่อซิงก์','busy');renderDriveBtn()});
+  else setStatus('แตะ “เชื่อม Drive” เพื่อเก็บงานใน Google Drive','busy');
+})();
+}
+</script>
+</body>
+</html>
