@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('studio-theme'))||'dusk'}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Studio — The Fallen Planet</title>
+<title>Outbreak Studio</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15121a">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="alternate icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FP Studio">
+<meta name="apple-mobile-web-app-title" content="Outbreak Studio">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,6 +71,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 512 512"><image width="512" height="512" href="data:image/webp;base64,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"/></symbol>
  <symbol id="i-sel" viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.8L9.5 19z"/></symbol>
  <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9M12 12l8-4.5M12 12L4 7.5"/></symbol>
  <symbol id="i-scat" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="16" cy="5" r="1.5"/><circle cx="12" cy="13" r="2.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="18" cy="17" r="2"/></symbol>
@@ -109,6 +111,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
  <symbol id="i-rotphone" viewBox="0 0 24 24"><rect x="3" y="9" width="14" height="9" rx="2"/><path d="M14 3.5a7 7 0 0 1 6.5 6.5M20.5 10l1.2-2.4M20.5 10l-2.6-.8"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.1-.9-1.5-.9-2.5 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
@@ -134,8 +137,8 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 @media (max-width:860px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){.top{flex-wrap:nowrap;padding:4px 8px}.logo,.brk,#statusTx,#bInstall span{display:none}.status{flex:0 0 auto}.top button{min-height:34px}}
 </style>
 <header class="top">
-  <div class="logo" id="bMenu" role="button" tabindex="0" title="เมนูหลัก"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl" cx="35%" cy="35%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2502c"/><stop offset="1" stop-color="#5a1d18"/></radialGradient></defs><circle cx="20" cy="21" r="12" fill="url(#pl)"/><path d="M14 16l5 4-2 5 6 3" stroke="#2a0d08" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="21" rx="18" ry="5" fill="none" stroke="#a99bff" stroke-width="1.6" stroke-dasharray="20 6" transform="rotate(-18 20 21)"/></svg>
-    <div><small>THE FALLEN PLANET</small><b>Map Editor</b></div></div>
+  <div class="logo" id="bMenu" role="button" tabindex="0" title="เมนูหลัก"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg>
+    <div><small>OUTBREAK STUDIO</small><b>Map Editor</b></div></div>
   <button class="mapbtn" id="bMaps" title="จัดการแมพ"><svg class="i"><use href="#i-map"/></svg><span id="mapName">…</span></button>
   <div class="status" id="status"><span class="dot"></span><span id="statusTx">กำลังเปิด…</span></div>
   <button id="bDrive" title="บัญชี Google Drive"><svg class="i"><use href="#i-cloud"/></svg><span>เชื่อม Drive</span></button>
@@ -289,7 +292,17 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
       <button id="bSnap" data-tip="ยึดตาราง  (G)" aria-label="Snap"><svg class="i"><use href="#i-mag"/></svg></button>
     </nav>
     <div class="ctx"><div class="glass" id="ctx"></div></div>
-    <div class="vbtn glass"><button id="bFocus" title="โฟกัสวัตถุ (F)" aria-label="โฟกัส"><svg class="i"><use href="#i-focus"/></svg></button><button id="bTop" title="มุมบน" aria-label="มุมบน"><svg class="i"><use href="#i-top"/></svg></button><button id="bHome" title="มุมปกติ" aria-label="มุมปกติ"><svg class="i"><use href="#i-home"/></svg></button></div>
+    <div class="vbtn glass"><button id="bView" title="มุมมอง: พื้นหลัง · Solid · ตาราง" aria-label="ตั้งค่ามุมมอง" aria-pressed="false"><svg class="i"><use href="#i-layers"/></svg></button><button id="bFocus" title="โฟกัสวัตถุ (F)" aria-label="โฟกัส"><svg class="i"><use href="#i-focus"/></svg></button><button id="bTop" title="มุมบน" aria-label="มุมบน"><svg class="i"><use href="#i-top"/></svg></button><button id="bHome" title="มุมปกติ" aria-label="มุมปกติ"><svg class="i"><use href="#i-home"/></svg></button></div>
+    <div class="vset glass" id="vset" hidden>
+      <div class="vhead"><b>มุมมอง</b><span class="mu">ตั้งค่าเฉพาะเครื่องนี้</span></div>
+      <span class="lb">พื้นหลัง</span>
+      <div class="vseg" data-k="bg"><button data-v="sky"><i style="background:linear-gradient(#6c5a7a,#2b1e2c)"></i>ท้องฟ้าแมพ</button><button data-v="white"><i style="background:linear-gradient(#fff,#dde2ea)"></i>Studio ขาว</button><button data-v="gray"><i style="background:linear-gradient(#cfd2d8,#8f949e)"></i>Studio เทา</button><button data-v="dark"><i style="background:linear-gradient(#2c2f36,#0d0e11)"></i>Studio มืด</button></div>
+      <span class="lb">การแสดงผลโมเดล</span>
+      <div class="vseg" data-k="shade"><button data-v="tex">พื้นผิว</button><button data-v="solid">Solid</button><button data-v="wire">โครงลวด</button></div>
+      <span class="lb">ตารางบนพื้น</span>
+      <div class="vseg" data-k="gridSub"><button data-v="0">ปิด</button><button data-v="1">หยาบ</button><button data-v="2">ปกติ</button><button data-v="4">ถี่</button><button data-v="8">ถี่มาก</button></div>
+      <label class="vrow">ขนาดช่องใหญ่<select id="vGrid"><option>0.25</option><option>0.5</option><option>1</option><option>2</option><option>4</option><option>5</option><option>10</option></select>ม.</label>
+    </div>
     <div class="hint glass" id="hint"></div>
     <div class="stat glass" id="stat"></div>
     <div class="vpdrop" id="vpdrop" hidden>วางเพื่อเพิ่มเข้าคลัง</div>
@@ -456,10 +469,11 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
   <tr><td>วาง (1)</td><td>เลือกการ์ดแล้วคลิกบนพื้น · [ ] หมุนก่อนวาง · “เอียงตามพื้น” ให้วัตถุนอนตามเนิน</td></tr>
   <tr><td>โปรย (2)</td><td>กดลากเพื่อโรยหิน ต้นไม้ ซาก แบบสุ่มขนาดและทิศ</td></tr>
   <tr><td>ภูมิประเทศ (3)</td><td>กดลากเพื่อปั้น: ยกเนิน · ขุดหลุม · เกลี่ยเรียบ · ปรับระดับ · ขรุขระ · กด Shift ค้าง = กลับด้าน · [ ] ปรับขนาดแปรง</td></tr>
-  <tr><td>Studio</td><td>หน้าแรกของแอพ เลือกเครื่องมือ: สร้างแมพ หรือ ทำไอคอนไอเท็ม · ปุ่ม “ธีม” เปลี่ยนสีทั้งโปรแกรม (มีธีมขาว)</td></tr>
+  <tr><td>Outbreak Studio</td><td>หน้าแรกของแอพ เลือกเครื่องมือ: สร้างแมพ หรือ ทำไอคอนไอเท็ม · ปุ่ม “ธีม” เปลี่ยนสีทั้งโปรแกรม (มีธีมขาว)</td></tr>
   <tr><td>ทำไอคอน</td><td>เลือกโมเดล (นำเข้า GLB = เก็บลงคลังบน Drive) → เลือก Preset/มุมกล้อง → ปรับขอบ → “บันทึกลง Drive” · แท็บ คลังไอคอน: ดาวน์โหลด, แก้ต่อ, ลบ, รวม .zip</td></tr>
   <tr><td>พรีวิว</td><td>ปุ่ม ▶ ด้านบน: ดูแมพเต็มจอ · หมุนรอบ · Isometric (หมุนทีละ 90° ด้วย ⟲ ⟳) · มุมบน · เดินเล่น</td></tr>
   <tr><td>เดินเล่น</td><td>มือถือ: จอยซ้ายล่างเดิน · ลากจอหมุนกล้อง · ปุ่มกระโดด/วิ่ง/มุมมอง · คอม: WASD Space Shift V · เกิดที่ “จุดเกิด” · ตั้งตัวผู้เล่นและขนาดแมพในแท็บ ฉาก</td></tr>
+  <tr><td>มุมมอง</td><td>ปุ่มเลเยอร์มุมขวาบนของจอ: พื้นหลัง (ท้องฟ้าแมพ / Studio ขาว / เทา / มืด) · การแสดงผล พื้นผิว / Solid / โครงลวด · ความถี่ตารางและขนาดช่อง</td></tr>
   <tr><td>W E R</td><td>ย้าย · หมุน · ย่อขยาย ด้วย Gizmo · G เปิด/ปิด Snap</td></tr>
   <tr><td>Ctrl Z / Y</td><td>ย้อนกลับ / ทำซ้ำ (รวมการปั้นพื้น)</td></tr>
   <tr><td>Ctrl D · Del · F</td><td>ทำสำเนา · ลบ · โฟกัส</td></tr>
@@ -506,8 +520,8 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 </div></div>
 <div id="menu"><div class="mn">
   <div class="mnL">
-    <div class="mnTop"><button class="ghost" id="mnStudio"><svg class="i"><use href="#i-back"/></svg>Studio</button><span class="fx"></span><button class="ghost" id="mnTheme"><svg class="i"><use href="#i-palette"/></svg>ธีม</button></div>
-    <div class="mnBrand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl2" cx="35%" cy="35%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2502c"/><stop offset="1" stop-color="#5a1d18"/></radialGradient></defs><circle cx="20" cy="21" r="12" fill="url(#pl2)"/><path d="M14 16l5 4-2 5 6 3" stroke="#2a0d08" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="21" rx="18" ry="5" fill="none" stroke="#a99bff" stroke-width="1.6" stroke-dasharray="20 6" transform="rotate(-18 20 21)"/></svg><div><small>STUDIO · เครื่องมือสร้างแมพ</small><b>Map Editor</b></div></div>
+    <div class="mnTop"><button class="ghost" id="mnStudio"><svg class="i"><use href="#i-back"/></svg>Outbreak Studio</button><span class="fx"></span><button class="ghost" id="mnTheme"><svg class="i"><use href="#i-palette"/></svg>ธีม</button></div>
+    <div class="mnBrand"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg><div><small>OUTBREAK STUDIO · สร้างแมพ</small><b>Map Editor</b></div></div>
     <div class="mnAcct" id="mnAcct"></div>
     <h2>สร้างโปรเจกต์ใหม่</h2>
     <div class="mnNew"><button class="opt" data-mnew="flat"><b><svg class="i"><use href="#i-plus"/></svg>พื้นเรียบ</b><span>เริ่มจากพื้นว่าง</span></button><button class="opt" data-mnew="crater"><b><svg class="i"><use href="#i-plus"/></svg>หลุมอุกกาบาต</b><span>มีพื้นปั้นไว้และชิ้นส่วนตัวอย่าง</span></button></div>
@@ -525,7 +539,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 .mn{max-width:1040px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:center}
 .mnL,.mnR{display:grid;gap:12px;align-content:start}
 .mnBrand{display:flex;align-items:center;gap:14px}
-.mnBrand svg{width:76px;height:76px;flex:none;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--em) 33%,transparent))}
+.mnBrand svg{width:64px;height:64px;flex:none;filter:drop-shadow(0 6px 18px #ff3d5a40)}
 .mnBrand small{display:block;font:600 13px "Chakra Petch",sans-serif;color:var(--em2);letter-spacing:.1em}
 .mnBrand b{display:block;font:700 34px/1.05 "Chakra Petch",sans-serif}
 .mnAcct{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--ln);border-radius:12px;padding:8px 10px 8px 12px;font-size:14px;min-height:52px}
@@ -595,8 +609,8 @@ body.walking .wk{display:block}
 <div id="studio">
  <div class="st">
   <header class="stHead">
-   <svg class="stLogo" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl3" cx="35%" cy="35%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2502c"/><stop offset="1" stop-color="#5a1d18"/></radialGradient></defs><circle cx="20" cy="21" r="12" fill="url(#pl3)"/><path d="M14 16l5 4-2 5 6 3" stroke="#2a0d08" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="21" rx="18" ry="5" fill="none" stroke="var(--li)" stroke-width="1.6" stroke-dasharray="20 6" transform="rotate(-18 20 21)"/></svg>
-   <div class="stName"><small>THE FALLEN PLANET</small><b>Studio</b></div>
+   <svg class="stLogo" viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg>
+   <div class="stName"><small>THE FALLEN PLANET</small><b>Outbreak Studio</b></div>
    <span class="fx"></span>
    <button class="ghost" id="stTheme" title="ธีมสี"><svg class="i"><use href="#i-palette"/></svg><span>ธีม</span></button>
   </header>
@@ -623,7 +637,7 @@ body.walking .wk{display:block}
   <div class="thFx" id="thFx"><button data-fx="auto">อัตโนมัติ<small>เฉพาะธีมหิมะ</small></button><button data-fx="on">เปิด<small>ทุกธีม</small></button><button data-fx="off">ปิด<small>ไม่มีหิมะ</small></button></div>
   <div class="thFx" id="thAmt"><button data-amt="0.5">หิมะน้อย</button><button data-amt="1">ปานกลาง</button><button data-amt="1.8">หิมะหนัก</button></div>
  </div>
- <p class="mu" style="margin:0">ใช้กับทุกเครื่องมือใน Studio · จำไว้ในเครื่องนี้ · ขณะใช้เครื่องมือ หิมะจะเบาลงเพื่อไม่บังงาน</p>
+ <p class="mu" style="margin:0">ใช้กับทุกเครื่องมือใน Outbreak Studio · จำไว้ในเครื่องนี้ · ขณะใช้เครื่องมือ หิมะจะเบาลงเพื่อไม่บังงาน</p>
 </div></div>
 <div class="ov" id="ovPick" hidden><div class="md" role="dialog" aria-label="เลือกโมเดลจากคลัง" style="width:min(760px,100%)">
  <div class="mhead"><h3>เลือกโมเดลจากคลัง</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -633,7 +647,7 @@ body.walking .wk{display:block}
 
 <section id="icon" hidden>
  <header class="ictop">
-  <button class="ghost" id="icBack"><svg class="i"><use href="#i-back"/></svg><span>Studio</span></button>
+  <button class="ghost" id="icBack"><svg class="i"><use href="#i-back"/></svg><span>Outbreak Studio</span></button>
   <div class="ictitle"><b>ทำไอคอนไอเท็ม</b><small id="icName">กำลังโหลด…</small></div>
   <span class="fx"></span>
   <button class="pri" id="icGen2" title="สร้างไอคอนใหม่"><svg class="i"><use href="#i-play"/></svg><span>สร้าง</span></button>
@@ -721,9 +735,9 @@ body.walking .wk{display:block}
 #studio{position:fixed;inset:0;z-index:19;overflow:auto;background:radial-gradient(120% 90% at 10% 0%,var(--mA) 0,var(--mB) 48%,var(--mC) 100%);padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 .st{max-width:1040px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:16px}
 .stHead{display:flex;align-items:center;gap:14px}
-.stLogo{width:64px;height:64px;flex:none;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--em) 40%,transparent))}
+.stLogo{width:68px;height:68px;flex:none;border-radius:16px;filter:drop-shadow(0 8px 22px #ff3d5a4d)}
 .stName small{display:block;font:600 12.5px "Chakra Petch",sans-serif;color:var(--em);letter-spacing:.12em}
-.stName b{display:block;font:700 40px/1 "Chakra Petch",sans-serif;letter-spacing:.01em}
+.stName b{display:block;font:700 clamp(22px,6vw,40px)/1.05 "Chakra Petch",sans-serif;letter-spacing:.01em;white-space:nowrap}
 .stAcct{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--ln);border-radius:12px;padding:8px 10px 8px 12px;font-size:14px;min-height:50px}
 .stH{font-size:13px;color:var(--mu);letter-spacing:.06em;margin-top:4px}
 .stTools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -742,7 +756,7 @@ body.walking .wk{display:block}
 .tool.soon{opacity:.6;box-shadow:none;border-style:dashed;background:transparent}.tool.soon .art{background:transparent!important;color:var(--mu)}.tool.soon .art svg{width:40px;height:40px}
 .stFoot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:8px}
 @media (max-height:520px){#studio{padding-top:max(10px,env(safe-area-inset-top))}.st{gap:10px}.stLogo{width:44px;height:44px}.stName b{font-size:28px}.stTools{grid-template-columns:repeat(3,minmax(0,1fr))}.tool .art{height:84px}.tool .tx{padding:10px 12px}.tool .tx b{font-size:18px}.tool .tx span{font-size:13px}.slotv{width:48px;height:48px;padding:6px}.stAcct{min-height:42px}}
-@media (max-width:560px){.stName b{font-size:32px}.stLogo{width:52px;height:52px}#stTheme span{display:none}}
+@media (max-width:560px){.stName b{font-size:25px}.stLogo{width:52px;height:52px}#stTheme span{display:none}}
 .thGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .thBtn{display:grid;gap:6px;justify-items:start;padding:10px;min-height:0;white-space:normal;text-align:left;border-radius:12px;font-weight:600}
 .thBtn[aria-pressed=true]{background:var(--pn2);color:var(--ink);border-color:var(--em);box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 30%,transparent)}
@@ -756,9 +770,8 @@ body.walking .wk{display:block}
 #snowfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:21}
 :root[data-theme=snow] .stName b{background:linear-gradient(180deg,#5ea8f6,#1d4f96);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-theme=snow] .stName small{color:#3f86d8}
-:root[data-theme=snow] #studio::after{content:'';position:fixed;left:0;right:0;bottom:0;height:56px;pointer-events:none;z-index:0;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30C40 14 80 22 120 26S190 8 240 18 330 34 400 20V56H0z' fill='%23ffffff'/%3E%3Cpath d='M0 30C40 14 80 22 120 26S190 8 240 18 330 34 400 20' fill='none' stroke='%23c4d8ee' stroke-width='2'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
 :root[data-theme=snow] .st{position:relative;z-index:1}
+body.snowing .st{padding-bottom:40px}body.snowing .mn{padding-bottom:36px}body.snowing .dock{padding-bottom:calc(16px + env(safe-area-inset-bottom))}body.snowing .icpanes{padding-bottom:30px}
 :root[data-theme=snow] .tool{box-shadow:0 10px 30px #3a6aa526}
 .fx{flex:1}
 .mnTop{display:flex;align-items:center;gap:6px;margin:-4px 0 -2px}
@@ -841,6 +854,55 @@ body.walking .wk{display:block}
  .icviews{bottom:6px}.icviews button{min-height:32px;padding:2px 9px}
 }
 @media (max-width:420px){#icGen2 span,#icBack span{display:none}}
+</style>
+<style>
+/* ---------- viewport settings popover ---------- */
+.vset{position:absolute;top:58px;right:10px;z-index:3;width:min(312px,calc(100% - 20px));padding:12px 12px 14px;display:grid;gap:7px;max-height:calc(100% - 70px);overflow:auto}
+.vhead{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}.vhead b{font:700 15px "Chakra Petch",Sarabun,sans-serif;flex:1}.vhead .mu{font-size:11.5px}
+.vset .lb{font-size:12px;font-weight:600;margin-top:2px}
+.vseg{display:flex;flex-wrap:wrap;gap:4px}
+.vseg button{flex:1 1 auto;min-height:34px;padding:2px 10px;font-size:13px;background:var(--pn2);gap:6px}
+.vseg button[aria-pressed=true],.vbtn button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));border-color:var(--em);color:var(--onem)}
+.vseg i{width:12px;height:12px;border-radius:50%;border:1px solid #0003;flex:none}
+.vrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);margin-top:2px}.vrow select{width:auto;flex:1;padding:4px 8px;font-size:14px}
+@media (max-width:860px),(max-height:500px){.vset{top:8px;right:54px;max-height:calc(100% - 16px);gap:5px;padding:10px}.vseg button{min-height:31px;padding:2px 8px;font-size:12.5px}}
+
+/* ---------- UI polish: softer shapes, depth and feedback everywhere ---------- */
+:root{--sh1:0 1px 2px #00000014,0 6px 18px #0000001c;--sh2:0 20px 60px #00000052}
+button{border-radius:11px;transition:background .15s,border-color .15s,box-shadow .15s,transform .08s,color .15s}
+button:active:not(:disabled){transform:translateY(1px) scale(.985)}
+button.pri,button[aria-pressed=true]{box-shadow:0 3px 12px color-mix(in srgb,var(--em) 28%,transparent),inset 0 1px 0 #ffffff38}
+input,select,textarea{border-radius:10px;transition:border-color .15s,box-shadow .15s}
+input:not([type=range]):not([type=checkbox]):not([type=color]):focus,select:focus,textarea:focus{outline:none;border-color:var(--em);box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 20%,transparent)}
+.glass{border-radius:16px;box-shadow:var(--sh1)}
+.top{box-shadow:0 1px 0 var(--ln),0 8px 24px #00000012;position:relative;z-index:6}
+.ictop{box-shadow:0 8px 24px #00000012;position:relative;z-index:2}
+.box{border-radius:14px;padding:12px 12px 14px}
+.md{border-radius:22px;box-shadow:var(--sh2);animation:mdIn .2s cubic-bezier(.2,.8,.3,1)}
+@keyframes mdIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.ov{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.toast{border-radius:14px;box-shadow:var(--sh2);padding:10px 18px}
+.card{border-radius:14px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--sh1)}
+.chip{transition:background .15s,border-color .15s}
+.rail{border-radius:18px}.rail button{border-radius:12px}
+.vbtn{border-radius:14px}.vbtn button{border-radius:10px}
+.ctx>div{border-radius:14px}.hint,.stat{border-radius:12px}
+.tabs{gap:4px;padding:8px 10px 0}.tabs button,.ictabs button{border-radius:11px 11px 0 0}
+.tabs button[aria-pressed=true],.ictabs button[aria-pressed=true],.dock button[aria-pressed=true]{box-shadow:none}
+.dock{gap:4px;box-shadow:0 -8px 24px #00000010}.dock button{border-radius:14px}
+.mnItem,.mrow{transition:transform .12s,border-color .15s,background .15s}.mnItem:hover{transform:translateX(2px)}
+.orow{border-radius:10px}
+.icres{background:linear-gradient(180deg,var(--pn),var(--pn2))}
+.icout{border-radius:16px;box-shadow:var(--sh1)}
+.icviews{border-radius:14px}
+.thBtn,.tool{border-radius:16px}
+.stAcct,.mnAcct{border-radius:14px;box-shadow:var(--sh1)}
+.slot{transition:transform .12s}.slot:hover:not(:disabled){transform:translateY(-1px)}
+*{scrollbar-width:thin;scrollbar-color:var(--grip) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--grip);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+@media (prefers-reduced-motion:reduce){.md{animation:none}}
 </style>
 <canvas id="snowfx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status"></div>
@@ -1030,7 +1092,7 @@ const Store={mode:'drive',onProg:null,
 /* ================= settings ================= */
 const DEF={grid:1,rotSnap:15,sky:'#2b1e2c',ground:'#7a5443',fog:0.006,sunI:2.6,amb:0.8,sunAz:35,sunEl:40,showGrid:true,showT:true,playerAsset:'',playerH:1.8};
 let S={...DEF};
-const P={snap:true,space:'world',cw:112,place:{align:false},scatter:{spacing:2.5,smin:0.7,smax:1.4,rot:true,align:true},brush:{tool:'raise',size:8,str:6},...(lsGet('tfp-prefs')||{})};
+const P={snap:true,space:'world',cw:112,place:{align:false},scatter:{spacing:2.5,smin:0.7,smax:1.4,rot:true,align:true},brush:{tool:'raise',size:8,str:6},bg:'sky',shade:'tex',gridSub:4,...(lsGet('tfp-prefs')||{})};
 const savePrefs=()=>lsSet('tfp-prefs',P);
 
 /* ================= three ================= */
@@ -1055,14 +1117,37 @@ new ResizeObserver(()=>{const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)retur
 
 /* ================= terrain ================= */
 const T={size:160,res:128,h:new Float32Array(129*129),mesh:null};
-const gridTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,128,128);g.strokeStyle='rgba(60,40,60,.38)';g.lineWidth=3;g.strokeRect(0,0,128,128);
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
+/* ground grid: a major line every grid cell, finer lines inside it (density is a viewport preference) */
+const gridCv=document.createElement('canvas');gridCv.width=gridCv.height=256;
+const gridTex=new THREE.CanvasTexture(gridCv);gridTex.wrapS=gridTex.wrapT=THREE.RepeatWrapping;gridTex.colorSpace=THREE.SRGBColorSpace;gridTex.anisotropy=8;
+function drawGrid(sub){const g=gridCv.getContext('2d'),N=256;sub=Math.max(1,sub|0);g.fillStyle='#fff';g.fillRect(0,0,N,N);
+  if(sub>1){g.strokeStyle=sub>=8?'rgba(60,40,60,.13)':'rgba(60,40,60,.2)';g.lineWidth=sub>=8?1.4:1.8;g.beginPath();
+    for(let k=1;k<sub;k++){const p=k*N/sub;g.moveTo(p,0);g.lineTo(p,N);g.moveTo(0,p);g.lineTo(N,p)}g.stroke()}
+  g.strokeStyle='rgba(60,40,60,.46)';g.lineWidth=5;g.strokeRect(0,0,N,N);gridTex.needsUpdate=true}
+drawGrid(P.gridSub||4);
+/* viewport shading: textured (as in the game), solid clay, or wireframe */
+const matcapTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(98,82,6,128,128,134);
+  r.addColorStop(0,'#ffffff');r.addColorStop(.32,'#e9e5ec');r.addColorStop(.72,'#a49eab');r.addColorStop(1,'#56515f');g.fillStyle=r;g.fillRect(0,0,256,256);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const solidMat=new THREE.MeshMatcapMaterial({matcap:matcapTex,color:0xf2eff5});
+const wireMat=new THREE.MeshBasicMaterial({color:0x8798b4,wireframe:true});
+const tSolid=new THREE.MeshMatcapMaterial({matcap:matcapTex,color:0xd9d2c7});
+const tWire=new THREE.MeshBasicMaterial({color:0x6c7c96,wireframe:true});
+const MAT0=new WeakMap();
+function shadeObj(o){const mode=P.shade||'tex';o.traverse(m=>{if(!m.isMesh)return;if(!MAT0.has(m))MAT0.set(m,m.material);const orig=MAT0.get(m),see=[].concat(orig).some(x=>x&&x.transparent);
+  m.material=mode==='solid'&&!see?solidMat:mode==='wire'?wireMat:orig})}
+const terrainMat=()=>P.shade==='solid'?tSolid:P.shade==='wire'?tWire:tMat;
+function applyShade(){for(const o of objects.values())shadeObj(o);if(T.mesh)T.mesh.material=terrainMat()}
+/* viewport background: the map's own sky, or a neutral studio backdrop */
+const BG={white:['#ffffff','#dde2ea'],gray:['#cfd2d8','#8f949e'],dark:['#2c2f36','#0d0e11']},bgTexC={};
+function bgTex(k){if(bgTexC[k])return bgTexC[k];const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0,BG[k][0]);gr.addColorStop(1,BG[k][1]);g.fillStyle=gr;g.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return bgTexC[k]=t}
 const tMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0});
 function buildTerrain(){
   if(T.mesh){scene.remove(T.mesh);T.mesh.geometry.dispose()}
   const g=new THREE.PlaneGeometry(T.size,T.size,T.res,T.res).rotateX(-Math.PI/2);
   g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3),3));
-  T.mesh=new THREE.Mesh(g,tMat);T.mesh.receiveShadow=true;T.mesh.name='Terrain';scene.add(T.mesh);syncTerrain();styleTerrain();
+  T.mesh=new THREE.Mesh(g,terrainMat());T.mesh.receiveShadow=true;T.mesh.name='Terrain';scene.add(T.mesh);syncTerrain();styleTerrain();
 }
 const cBase=new THREE.Color(),cRock=new THREE.Color(),cTmp=new THREE.Color();
 function syncTerrain(){
@@ -1074,7 +1159,7 @@ function syncTerrain(){
     cTmp.copy(cBase).multiplyScalar(l).lerp(cRock,m*.75);col.array[i*3]=cTmp.r;col.array[i*3+1]=cTmp.g;col.array[i*3+2]=cTmp.b}
   col.needsUpdate=true;
 }
-function styleTerrain(){tMat.map=S.showGrid?gridTex:null;gridTex.repeat.set(T.size/S.grid,T.size/S.grid);tMat.needsUpdate=true;T.mesh.visible=S.showT}
+function styleTerrain(){tMat.map=S.showGrid?gridTex:null;tSolid.map=tMat.map;tSolid.needsUpdate=true;T.mesh.material=terrainMat();gridTex.repeat.set(T.size/S.grid,T.size/S.grid);tMat.needsUpdate=true;T.mesh.visible=S.showT}
 function heightAt(x,z){const n=T.res+1,cell=T.size/T.res,fx=clamp((x+T.size/2)/cell,0,T.res),fz=clamp((z+T.size/2)/cell,0,T.res);
   const i=Math.min(Math.floor(fx),T.res-1),j=Math.min(Math.floor(fz),T.res-1),u=fx-i,v=fz-j,h=T.h;
   return (h[j*n+i]*(1-u)+h[j*n+i+1]*u)*(1-v)+(h[(j+1)*n+i]*(1-u)+h[(j+1)*n+i+1]*u)*v}
@@ -1164,9 +1249,9 @@ function createObject(rec){
   const root=new THREE.Group();root.add(makeContent(a));root.name=String(rec.name||a.name);
   root.userData={mapId:rec.id,asset:a.id,tag:String(rec.tag||a.tag||'prop'),props:rec.props&&typeof rec.props==='object'?rec.props:{},locked:!!rec.locked};
   root.position.fromArray(rec.p||[0,0,0]);root.rotation.set(...(rec.r||[0,0,0]).map(d=>d*DEG));root.scale.fromArray(rec.s||[1,1,1]);
-  root.visible=rec.visible!==false;world.add(root);objects.set(rec.id,root);return root;
+  root.visible=rec.visible!==false;world.add(root);objects.set(rec.id,root);shadeObj(root);return root;
 }
-function rebuildInstances(aid){for(const o of objects.values())if(o.userData.asset===aid){o.clear();o.add(makeContent(lib.get(aid)))}}
+function rebuildInstances(aid){for(const o of objects.values())if(o.userData.asset===aid){o.clear();o.add(makeContent(lib.get(aid)));shadeObj(o)}}
 const recOf=o=>{const u=o.userData;return{id:u.mapId,name:o.name,asset:u.asset,model:lib.get(u.asset)?.name,tag:u.tag,p:o.position.toArray().map(r3),r:[o.rotation.x,o.rotation.y,o.rotation.z].map(v=>r3(v/DEG)),s:o.scale.toArray().map(r3),visible:o.visible,locked:u.locked,props:u.props}};
 const snapshot=()=>[...objects.values()].map(recOf);
 let tState=null;const tSnap=()=>({res:T.res,size:T.size,h:T.h.slice()});
@@ -1436,7 +1521,7 @@ $('#iLock').onclick=()=>{const o=objects.get(sel);if(o){o.userData.locked=!o.use
 
 /* ================= UI: scene ================= */
 function applySettings(){
-  const sky=new THREE.Color(S.sky);scene.background=sky;scene.fog=S.fog>0?new THREE.FogExp2(sky,S.fog):null;
+  const sky=new THREE.Color(S.sky);if(BG[P.bg]){scene.background=bgTex(P.bg);scene.fog=null}else{scene.background=sky;scene.fog=S.fog>0?new THREE.FogExp2(sky,S.fog):null}
   hemi.intensity=S.amb;sun.intensity=S.sunI;
   const R=T.size*.7,az=S.sunAz*DEG,el=S.sunEl*DEG;sun.position.set(R*Math.cos(el)*Math.sin(az),R*Math.sin(el),R*Math.cos(el)*Math.cos(az));
   const s=sun.shadow.camera,h=T.size/2;s.left=-h;s.right=h;s.top=h;s.bottom=-h;s.far=R*3;s.updateProjectionMatrix();
@@ -1612,10 +1697,12 @@ async function exportAs(kind){
     for(const ref of m.assets){const a=lib.get(ref.id);await ensureLoaded(a);if(a&&a.buf)files[ref.file]=new Uint8Array(a.buf);else miss.push(ref.name)}
     if(miss.length)toast(`ไม่มีไฟล์ของ: ${miss.join(', ')}`);return save(fname('.zip'),zipSync(files,{level:6}))}
   if(kind==='glb'){toast('กำลังรวมฉาก…');await Promise.all([...new Set([...objects.values()].map(o=>o.userData.asset))].map(id=>ensureLoaded(lib.get(id))));
+    const sh=P.shade;if(sh!=='tex'){P.shade='tex';applyShade()}
     try{const t=T.mesh.clone();t.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96});t.userData={tag:'terrain'};
       const buf=await new GLTFExporter().parseAsync(S.showT?[t,world]:[world],{binary:true,onlyVisible:true});
       save(fname('.glb'),new Blob([buf],{type:'model/gltf-binary'}))}
-    catch(e){toast('รวม GLB ไม่สำเร็จ: '+errMsg(e))}}
+    catch(e){toast('รวม GLB ไม่สำเร็จ: '+errMsg(e))}
+    finally{if(sh!=='tex'){P.shade=sh;applyShade()}}}
 }
 $('#bExport').onclick=()=>{$('#ovExport').hidden=false};
 $('#ovExport').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)exportAs(b.dataset.ex)});
@@ -1727,6 +1814,19 @@ $('#suSave').onclick=()=>{const v=$('#suId').value.trim();if(!/\.apps\.googleuse
 $('#suIdCopy').onclick=()=>copyText($('#suId').value.trim(),'คัดลอก Client ID แล้ว');
 $('#suCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin);toast('คัดลอกแล้ว')}catch{toast(location.origin)}};
 
+/* ================= viewport view settings (background, shading, grid) ================= */
+function vsetUI(){$$('#vset [data-k]').forEach(g=>{const k=g.dataset.k,v=k==='gridSub'?(S.showGrid?String(P.gridSub||4):'0'):String(P[k]||(k==='bg'?'sky':'tex'));
+    g.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});
+  const sel=$('#vGrid'),gv=String(S.grid);if(![...sel.options].some(o=>o.value===gv))sel.add(new Option(gv,gv));sel.value=gv}
+function vsetClose(){$('#vset').hidden=true;$('#bView').setAttribute('aria-pressed',false)}
+$('#bView').onclick=()=>{const v=$('#vset');v.hidden=!v.hidden;$('#bView').setAttribute('aria-pressed',!v.hidden);if(!v.hidden)vsetUI()};
+$('#vset').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.parentElement.dataset.k,v=b.dataset.v;
+  if(k==='bg'){P.bg=v;savePrefs();applySettings();toast(v==='sky'?'พื้นหลัง: ท้องฟ้าของแมพ':'พื้นหลัง: '+b.textContent)}
+  else if(k==='shade'){P.shade=v;savePrefs();applyShade()}
+  else if(k==='gridSub'){if(v==='0')S.showGrid=false;else{S.showGrid=true;P.gridSub=+v;savePrefs();drawGrid(+v)}applySettings();fillScene();dirty()}
+  vsetUI()});
+$('#vGrid').onchange=e=>{const v=parseFloat(e.target.value);if(v>0){S.grid=v;applySettings();fillScene();dirty()}};
+cv.addEventListener('pointerdown',()=>{if(!$('#vset').hidden)vsetClose()});
 /* ================= preview (orbit / isometric / top / walk) ================= */
 const PV={on:false,view:'orbit',saved:null,fs:false,spin:false,trig:[],prevMode:'select',tw:null};
 function fitOrtho(){const w=vp.clientWidth||1,h=vp.clientHeight||1,a=w/h,hh=Math.max(T.size*0.32,4);ocam.left=-hh*a;ocam.right=hh*a;ocam.top=hh;ocam.bottom=-hh;ocam.updateProjectionMatrix()}
@@ -2007,14 +2107,42 @@ function snowSync(){
   const t=document.documentElement.dataset.theme,m=snowMode();
   const want=(m==='on'||(m==='auto'&&t==='snow'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   SNOW.light=(THEMES.find(x=>x[0]===t)||[])[2]==='l';
-  if(want===SNOW.on)return;SNOW.on=want;SNOW.cv.hidden=!want;
+  document.body.classList.toggle('snowing',want);if(want===SNOW.on)return;SNOW.on=want;SNOW.cv.hidden=!want;
   if(want){snowSize();SNOW.fl=[];SNOW.seed=true;SNOW.last=performance.now();cancelAnimationFrame(SNOW.raf);SNOW.raf=requestAnimationFrame(snowTick)}
   else{cancelAnimationFrame(SNOW.raf);SNOW.fl=[];if(SNOW.ctx)SNOW.ctx.clearRect(0,0,SNOW.w,SNOW.h)}}
-function snowSize(){const d=Math.min(devicePixelRatio||1,1.5);SNOW.w=innerWidth;SNOW.h=innerHeight;SNOW.cv.width=Math.round(SNOW.w*d);SNOW.cv.height=Math.round(SNOW.h*d);SNOW.ctx=SNOW.cv.getContext('2d');SNOW.ctx.setTransform(d,0,0,d,0,0)}
+function snowSize(){const d=Math.min(devicePixelRatio||1,1.5);SNOW.w=innerWidth;SNOW.h=innerHeight;bankInit();SNOW.cv.width=Math.round(SNOW.w*d);SNOW.cv.height=Math.round(SNOW.h*d);SNOW.ctx=SNOW.cv.getContext('2d');SNOW.ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',()=>{if(SNOW.on)snowSize()});
 function flake(anyY){const z=Math.random(),cr=Math.random()<0.09;
   return{x:Math.random()*SNOW.w,y:anyY?Math.random()*SNOW.h:-12,r:cr?3.5+Math.random()*3:0.8+z*2.6,cr,rot:Math.random()*6.28,vr:(Math.random()-.5)*0.8,
     vy:(cr?26:16)+z*40,sw:Math.random()*6.28,sa:6+Math.random()*20,ss:0.4+Math.random()*1.1,o:0.5+z*0.45}}
+/* snow bank: a height for every 6px column along the bottom of the screen; falling flakes pile onto it */
+const BW=6;
+function bankBase(i){const s=SNOW.bseed||(SNOW.bseed=Math.random()*100);return 19+6*Math.sin(i*0.19+s)+5*Math.sin(i*0.053+s*1.7)+1.8*Math.sin(i*0.71+s*.3)}
+function bankInit(){const n=Math.ceil(SNOW.w/BW)+3,old=SNOW.bank;SNOW.bank=new Float32Array(n);SNOW.base=new Float32Array(n);
+  for(let i=0;i<n;i++){const b=Math.max(3,bankBase(i));SNOW.base[i]=b;SNOW.bank[i]=old&&i<old.length?Math.max(old[i],b*0.6):b}}
+const bankCap=()=>(APP==='home'?46:22)*(SNOW.w<600?0.8:1)*(SNOW.h<460?0.7:1);
+function bankAdd(x,r){const B=SNOW.bank,i=Math.round(x/BW)+1,cap=bankCap(),amt=0.22+r*0.18;
+  for(let k=-2;k<=2;k++){const j=i+k;if(j<0||j>=B.length)continue;const w=k===0?1:Math.abs(k)===1?0.55:0.2;B[j]=Math.min(cap*(0.92+0.08*Math.sin(j*.9)),B[j]+amt*w)}}
+function bankStep(dt){const B=SNOW.bank,b=SNOW.base,n=B.length,cap=bankCap();
+  for(let i=1;i<n-1;i++){const avg=(B[i-1]+B[i+1])/2;B[i]+=(avg-B[i])*Math.min(1,dt*0.9);
+    if(B[i]>cap)B[i]-=(B[i]-cap)*Math.min(1,dt*0.9);if(B[i]<b[i]*0.6)B[i]+=(b[i]*0.6-B[i])*dt}
+  B[0]=B[1];B[n-1]=B[n-2]}
+function bankDraw(c){const B=SNOW.bank,h=SNOW.h,n=B.length,X=i=>(i-1)*BW;
+  let top=0;for(let i=0;i<n;i++)if(B[i]>top)top=B[i];
+  const g=c.createLinearGradient(0,h-top,0,h);
+  if(SNOW.light){g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dde9f7')}else{g.addColorStop(0,'#f6f9ff');g.addColorStop(1,'#bccde4')}
+  c.beginPath();c.moveTo(X(0),h-B[0]);
+  for(let i=1;i<n-1;i++){const mx=(X(i)+X(i+1))/2,my=h-(B[i]+B[i+1])/2;c.quadraticCurveTo(X(i),h-B[i],mx,my)}
+  c.lineTo(X(n-1),h-B[n-1]);
+  c.save();c.lineWidth=SNOW.light?5:6;c.strokeStyle=SNOW.light?'rgba(110,150,200,.16)':'rgba(0,0,0,.28)';c.translate(0,-1.5);c.stroke();c.restore();
+  c.lineTo(X(n-1),h+2);c.lineTo(X(0),h+2);c.closePath();c.fillStyle=g;c.fill();
+  c.beginPath();c.moveTo(X(0),h-B[0]);
+  for(let i=1;i<n-1;i++){const mx=(X(i)+X(i+1))/2,my=h-(B[i]+B[i+1])/2;c.quadraticCurveTo(X(i),h-B[i],mx,my)}
+  c.lineWidth=1.4;c.strokeStyle=SNOW.light?'rgba(120,160,210,.75)':'rgba(255,255,255,.95)';c.stroke();
+  /* a few sparkles on the surface */
+  const t=performance.now()/1000;c.fillStyle=SNOW.light?'#9cc2ef':'#ffffff';
+  for(let i=3;i<n-1;i+=11){const a=0.5+0.5*Math.sin(t*2.2+i*1.7);if(a<0.75)continue;c.globalAlpha=(a-0.75)*3.2;c.beginPath();c.arc(X(i),h-B[i]+3,1.2,0,6.2832);c.fill()}
+  c.globalAlpha=1}
 function snowTick(t){
   if(!SNOW.on)return;SNOW.raf=requestAnimationFrame(snowTick);
   if(document.hidden){SNOW.last=t;return}
@@ -2022,16 +2150,18 @@ function snowTick(t){
   const target=Math.round(Math.min(170,SNOW.w*SNOW.h/8500)*snowAmt()*(APP==='home'?1:0.4));
   while(SNOW.fl.length<target)SNOW.fl.push(flake(SNOW.seed));SNOW.seed=false;
   const c=SNOW.ctx,wind=Math.sin(t/4200)*14+Math.sin(t/1300)*4;c.clearRect(0,0,SNOW.w,SNOW.h);
+  if(!SNOW.bank)bankInit();bankStep(dt);
   c.lineCap='round';
   for(let i=SNOW.fl.length-1;i>=0;i--){const f=SNOW.fl[i];
     f.sw+=f.ss*dt;f.y+=f.vy*dt;f.x+=(Math.sin(f.sw)*f.sa+wind*(0.4+f.r/6))*dt;f.rot+=f.vr*dt;
-    if(f.y>SNOW.h+12){if(SNOW.fl.length>target){SNOW.fl.splice(i,1);continue}Object.assign(f,flake(false))}
     if(f.x<-12)f.x+=SNOW.w+24;else if(f.x>SNOW.w+12)f.x-=SNOW.w+24;
+    const bi=Math.min(SNOW.bank.length-1,Math.max(0,Math.round(f.x/BW)+1));
+    if(f.y>=SNOW.h-SNOW.bank[bi]+1){bankAdd(f.x,f.r);if(SNOW.fl.length>target){SNOW.fl.splice(i,1);continue}Object.assign(f,flake(false));continue}
     c.globalAlpha=f.o;
     if(f.cr){c.save();c.translate(f.x,f.y);c.rotate(f.rot);c.strokeStyle=SNOW.light?'#7fa6d6':'#ffffff';c.lineWidth=1.3;c.beginPath();
       for(let k=0;k<3;k++){const a=k*Math.PI/3,dx=Math.cos(a)*f.r,dy=Math.sin(a)*f.r;c.moveTo(-dx,-dy);c.lineTo(dx,dy)}c.stroke();c.restore()}
     else{c.beginPath();c.arc(f.x,f.y,f.r,0,6.2832);c.fillStyle='#ffffff';c.fill();if(SNOW.light){c.lineWidth=0.9;c.strokeStyle='rgba(95,135,190,.55)';c.stroke()}}}
-  c.globalAlpha=1}
+  c.globalAlpha=1;bankDraw(c)}
 applyTheme(lsGet('studio-theme')||'dusk');
 
 function renderStudio(){

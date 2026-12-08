@@ -1,17 +1,17 @@
 {
-  "name": "The Fallen Planet Map Editor",
-  "short_name": "FP Map",
-  "description": "เครื่องมือสร้างแมพ 3D จากโมเดล GLB เก็บงานใน Google Drive ของคุณ",
+  "name": "Outbreak Studio",
+  "short_name": "Outbreak Studio",
+  "description": "Outbreak Studio — เครื่องมือสร้างแมพ 3D และทำไอคอนไอเท็มจากโมเดล GLB เก็บงานใน Google Drive ของคุณ",
   "lang": "th",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f0d13",
-  "theme_color": "#15121a",
+  "background_color": "#0f0b11",
+  "theme_color": "#160f17",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
