@@ -112,6 +112,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.1-.9-1.5-.9-2.5 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/></symbol>
  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></symbol>
+ <symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16"/><path d="M15.5 9.5l2 2.5-2 2.5"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
@@ -302,8 +303,8 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
       <span class="lb">ตารางบนพื้น</span>
       <div class="vseg" data-k="gridSub"><button data-v="0">ปิด</button><button data-v="1">หยาบ</button><button data-v="2">ปกติ</button><button data-v="4">ถี่</button><button data-v="8">ถี่มาก</button></div>
       <span class="lb">สีเส้นตาราง</span>
-      <div class="vcol" id="vCol"><button data-gc="#2b1d24" style="--c:#2b1d24" title="เข้ม"></button><button data-gc="#ffffff" style="--c:#ffffff" title="ขาว"></button><button data-gc="#49c6ff" style="--c:#49c6ff" title="ฟ้า"></button><button data-gc="#6dff6a" style="--c:#6dff6a" title="เขียว"></button><button data-gc="#ffe14d" style="--c:#ffe14d" title="เหลือง"></button><button data-gc="#ff8a3d" style="--c:#ff8a3d" title="ส้ม"></button><button data-gc="#ff4fd8" style="--c:#ff4fd8" title="ชมพู"></button><label class="vcust" title="เลือกสีเอง"><input type="color" id="vColIn" aria-label="เลือกสีเส้นเอง"></label></div>
-      <label class="vrow">ความเข้มเส้น<input type="range" id="vAlpha" min="0.1" max="1" step="0.05"></label>
+      <div class="vcol gcol" id="vCol"><button data-gc="#2b1d24" style="--c:#2b1d24" title="เข้ม"></button><button data-gc="#ffffff" style="--c:#ffffff" title="ขาว"></button><button data-gc="#49c6ff" style="--c:#49c6ff" title="ฟ้า"></button><button data-gc="#6dff6a" style="--c:#6dff6a" title="เขียว"></button><button data-gc="#ffe14d" style="--c:#ffe14d" title="เหลือง"></button><button data-gc="#ff8a3d" style="--c:#ff8a3d" title="ส้ม"></button><button data-gc="#ff4fd8" style="--c:#ff4fd8" title="ชมพู"></button><label class="vcust" title="เลือกสีเอง"><input type="color" id="vColIn" class="gcIn" aria-label="เลือกสีเส้นเอง"></label></div>
+      <label class="vrow">ความเข้มเส้น<input type="range" id="vAlpha" class="gaIn" min="0.1" max="1" step="0.05"></label>
       <label class="vrow">ขนาดช่องใหญ่<select id="vGrid"><option>0.25</option><option>0.5</option><option>1</option><option>2</option><option>4</option><option>5</option><option>10</option></select>ม.</label>
     </div>
     <div class="hint glass" id="hint"></div>
@@ -388,6 +389,8 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
           <div class="f"><label for="sGrid">ช่องตาราง (ม.)</label><input id="sGrid" type="number" min="0.25" step="0.25"></div>
         </div>
         <label class="chk"><input type="checkbox" id="sShowGrid"> แสดงเส้นตารางบนพื้น</label>
+        <div class="f"><span class="lb">สีเส้นตาราง</span><div class="vcol gcol" id="sCol"><button data-gc="#2b1d24" style="--c:#2b1d24" title="เข้ม"></button><button data-gc="#ffffff" style="--c:#ffffff" title="ขาว"></button><button data-gc="#49c6ff" style="--c:#49c6ff" title="ฟ้า"></button><button data-gc="#6dff6a" style="--c:#6dff6a" title="เขียว"></button><button data-gc="#ffe14d" style="--c:#ffe14d" title="เหลือง"></button><button data-gc="#ff8a3d" style="--c:#ff8a3d" title="ส้ม"></button><button data-gc="#ff4fd8" style="--c:#ff4fd8" title="ชมพู"></button><label class="vcust" title="เลือกสีเอง"><input type="color" class="gcIn" aria-label="เลือกสีเส้นเอง"></label></div></div>
+        <div class="f"><label for="sGAlpha">ความเข้มเส้นตาราง</label><input type="range" id="sGAlpha" class="gaIn" min="0.1" max="1" step="0.05"></div>
         <label class="chk"><input type="checkbox" id="sShowT"> แสดงพื้น (ปิดเมื่อใช้โมเดลภูมิประเทศเอง)</label>
         <div class="row"><button id="tFlat">ทำให้พื้นเรียบ</button><button id="tCrater">สร้างหลุมอุกกาบาต</button></div>
       </div>
@@ -473,7 +476,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
   <tr><td>โปรย (2)</td><td>กดลากเพื่อโรยหิน ต้นไม้ ซาก แบบสุ่มขนาดและทิศ</td></tr>
   <tr><td>ภูมิประเทศ (3)</td><td>กดลากเพื่อปั้น: ยกเนิน · ขุดหลุม · เกลี่ยเรียบ · ปรับระดับ · ขรุขระ · กด Shift ค้าง = กลับด้าน · [ ] ปรับขนาดแปรง</td></tr>
   <tr><td>Outbreak Studio</td><td>หน้าแรกของแอพ เลือกเครื่องมือ: สร้างแมพ หรือ ทำไอคอนไอเท็ม · ปุ่ม “ธีม” เปลี่ยนสีทั้งโปรแกรม (มีธีมขาว)</td></tr>
-  <tr><td>ทำไอคอน</td><td>เลือกโมเดล (นำเข้า GLB = เก็บลงคลังบน Drive) → เลือก Preset/มุมกล้อง → ปรับขอบ → “บันทึกลง Drive” · แท็บ คลังไอคอน: ดาวน์โหลด, แก้ต่อ, ลบ, รวม .zip</td></tr>
+  <tr><td>ทำไอคอน</td><td>ปุ่ม “แบ่งครึ่ง” ใต้จอ: ดูโมเดลกับไอคอนที่ได้คู่กัน ลากเส้นกลางเพื่อปรับขนาด · เลือกโมเดล (นำเข้า GLB = เก็บลงคลังบน Drive) → เลือก Preset/มุมกล้อง → ปรับขอบ → “บันทึกลง Drive” · แท็บ คลังไอคอน: ดาวน์โหลด, แก้ต่อ, ลบ, รวม .zip</td></tr>
   <tr><td>พรีวิว</td><td>ปุ่ม ▶ ด้านบน: ดูแมพเต็มจอ · หมุนรอบ · Isometric (หมุนทีละ 90° ด้วย ⟲ ⟳) · มุมบน · เดินเล่น</td></tr>
   <tr><td>เดินเล่น</td><td>มือถือ: จอยซ้ายล่างเดิน · ลากจอหมุนกล้อง · ปุ่มกระโดด/วิ่ง/มุมมอง · คอม: WASD Space Shift V · เกิดที่ “จุดเกิด” · ตั้งตัวผู้เล่นและขนาดแมพในแท็บ ฉาก</td></tr>
   <tr><td>มุมมอง</td><td>ปุ่มเลเยอร์มุมขวาบนของจอ: พื้นหลัง (ท้องฟ้าแมพ / Studio ขาว / เทา / มืด) · การแสดงผล พื้นผิว / Solid / โครงลวด · ความถี่ตารางและขนาดช่อง</td></tr>
@@ -661,7 +664,9 @@ body.walking .wk{display:block}
   <div class="icvp chkb" id="icVp">
    <img id="icRefOv" alt="">
    <div class="icbusy" id="icBusy"></div>
-   <div class="icviews glass"><button data-icv="f">หน้า</button><button data-icv="q">3/4</button><button data-icv="i">ไอโซ</button><button data-icv="s">ข้าง</button><button data-icv="t">บน</button><button id="icSpin" title="หมุน 45°">⟳ 45°</button></div>
+   <div class="icviews glass"><button id="icSplitBtn" aria-pressed="false" title="แบ่งครึ่ง: โมเดล | ไอคอน"><svg class="i"><use href="#i-split"/></svg>แบ่งครึ่ง</button><span class="icvsep"></span><button data-icv="f">หน้า</button><button data-icv="q">3/4</button><button data-icv="i">ไอโซ</button><button data-icv="s">ข้าง</button><button data-icv="t">บน</button><button id="icSpin" title="หมุน 45°">⟳ 45°</button></div>
+   <div class="icsplit chkb m-fit" id="icSplit"><div class="ictb glass"><button data-icpm="fit" aria-pressed="true">พอดีจอ</button><button data-icpm="real">ขนาดจริง</button><button data-icpm="slot">ในช่องเกม</button></div><div class="icpv"><div class="icpw"><img id="icPrevImg" alt="ตัวอย่างไอคอน"></div></div><span class="ictag glass" id="icPrevTag">ยังไม่ได้สร้างไอคอน</span></div>
+   <div class="icdiv" id="icDiv" role="separator" aria-label="ลากเพื่อปรับขนาด"><i></i></div>
    <div class="icdrop">วางไฟล์ .glb หรือรูป reference ที่นี่</div>
   </div>
   <aside class="icside">
@@ -918,6 +923,43 @@ input:not([type=range]):not([type=checkbox]):not([type=color]):focus,select:focu
 @keyframes pulse{50%{opacity:.6}}
 .armed{position:relative;border-color:var(--em)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 30%,transparent)!important}
 .armed::after{content:'แตะอีกครั้งเพื่อยืนยัน';position:absolute;right:6px;bottom:6px;font:600 11px "Chakra Petch",Sarabun,sans-serif;background:var(--em);color:var(--onem);padding:2px 8px;border-radius:8px;pointer-events:none}
+</style>
+<style>
+/* icon maker: model | icon split view */
+.icvp{--lw:100%;--lh:100%}
+.icvp canvas{width:var(--lw)!important;height:var(--lh)!important;inset:0 auto auto 0!important}
+#icRefOv{width:var(--lw);height:var(--lh)}
+.icvsep{width:1px;align-self:stretch;background:var(--ln);margin:4px 2px;flex:none}
+#icSplitBtn{gap:5px}
+.icsplit{position:absolute;display:none;z-index:2;overflow:hidden}
+.icvp.split .icsplit{display:block}
+.icvp.sx .icsplit{left:var(--lw);top:0;right:0;bottom:0;border-left:1px solid var(--ln)}
+.icvp.sy .icsplit{top:var(--lh);left:0;right:0;bottom:0;border-top:1px solid var(--ln)}
+.icpv{position:absolute;inset:0;display:grid;place-items:center;padding:52px 14px 44px;overflow:auto;container-type:size}
+.icpw{display:grid;place-items:center;width:100cqw;height:100cqh}
+.icpw img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 16px #0003)}
+.icpw img:not([src]){visibility:hidden}
+.m-real .icpw{width:auto;height:auto}.m-real .icpw img{max-width:none;max-height:none;filter:none}
+.m-slot{background:radial-gradient(circle at 50% 40%,#3a2f27,#15110d)!important}
+.m-slot .icpw{width:min(100cqw,100cqh,340px);height:min(100cqw,100cqh,340px);border-radius:12px;padding:9%;background:radial-gradient(circle at 50% 40%,#4a3f35,#2a231d);box-shadow:inset 0 0 0 3px #6b5846,inset 0 5px 14px #0009,0 0 0 4px #ffc85755}
+.m-slot .icpw img{width:100%;height:100%;filter:none}
+.ictb{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:3px;z-index:2;max-width:calc(100% - 12px);overflow-x:auto}
+.ictb button{border:0;background:transparent;min-height:32px;padding:2px 10px;font-size:12.5px;flex:none}
+.ictag{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:3px 10px;font-size:12px;color:var(--mu);white-space:nowrap;z-index:2}
+.icdiv{position:absolute;z-index:4;display:none;touch-action:none}
+.icvp.split .icdiv{display:block}
+.icvp.sx .icdiv{left:calc(var(--lw) - 14px);top:0;bottom:0;width:28px;cursor:ew-resize}
+.icvp.sy .icdiv{top:calc(var(--lh) - 14px);left:0;right:0;height:28px;cursor:ns-resize}
+.icdiv i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--pn);border:2px solid var(--em);box-shadow:var(--sh1)}
+.icdiv i::before,.icdiv i::after{content:'';position:absolute;top:50%;width:0;height:0;border:5px solid transparent;margin-top:-5px}
+.icdiv i::before{left:3px;border-right-color:var(--em)}.icdiv i::after{right:3px;border-left-color:var(--em)}
+.icvp.sy .icdiv i{transform:rotate(90deg)}
+.icvp.split .icviews{left:calc(var(--lw) / 2)}
+.icvp.sy .icviews{bottom:auto;top:calc(var(--lh) - 54px)}
+.icvp.split .icbusy{right:auto;left:12px}
+.ictb button[aria-pressed=true],.icviews button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));color:var(--onem)}
+.icvp.sx .icviews{max-width:calc(var(--lw) - 12px)}
+@media (max-width:860px) and (orientation:portrait){#icon.splitting .icmain{grid-template-rows:minmax(260px,56dvh) minmax(0,1fr)}}
 </style>
 <canvas id="snowfx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status"></div>
@@ -1563,7 +1605,7 @@ function applySettings(){
   $('#bSnap').setAttribute('aria-pressed',!!P.snap);if(T.mesh)styleTerrain();
 }
 const SB=[['#sGrid','grid','n'],['#sRot','rotSnap','n'],['#sFog','fog','n'],['#sSky','sky','t'],['#sSun','sunI','n'],['#sAmb','amb','n'],['#sAz','sunAz','n'],['#sEl','sunEl','n'],['#sShowGrid','showGrid','b'],['#sShowT','showT','b']];
-function fillScene(){for(const[s,k,t]of SB){const el=$(s);t==='b'?el.checked=!!S[k]:el.value=S[k]}$('#sGround').value=S.ground;$('#tSize').value=T.size;$('#tRes').value=T.res;$('#sName').value=cur.name;renderPlayerUI()}
+function fillScene(){if(typeof gridColUI==='function')gridColUI();for(const[s,k,t]of SB){const el=$(s);t==='b'?el.checked=!!S[k]:el.value=S[k]}$('#sGround').value=S.ground;$('#tSize').value=T.size;$('#tRes').value=T.res;$('#sName').value=cur.name;renderPlayerUI()}
 for(const[s,k,t]of SB)$(s).addEventListener('input',e=>{const v=t==='b'?e.target.checked:t==='n'?parseFloat(e.target.value):e.target.value;if(t==='n'&&!(v>=0))return;if((k==='grid'||k==='rotSnap')&&!(v>=.25))return;S[k]=v;applySettings();dirty()});
 let gT;$('#sGround').addEventListener('input',e=>{S.ground=e.target.value;clearTimeout(gT);gT=setTimeout(()=>{syncTerrain();dirty()},60)});
 $('#sName').addEventListener('change',e=>{cur.name=e.target.value.trim()||cur.name;$('#mapName').textContent=cur.name;dirty()});
@@ -1854,7 +1896,7 @@ $('#suCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.
 /* ================= viewport view settings (background, shading, grid) ================= */
 function vsetUI(){$$('#vset [data-k]').forEach(g=>{const k=g.dataset.k,v=k==='gridSub'?(S.showGrid?String(P.gridSub||4):'0'):String(P[k]||(k==='bg'?'sky':'tex'));
     g.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});
-  const gc=(P.gridColor||'').toLowerCase();$$('#vCol [data-gc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gc===gc));$('#vColIn').value=/^#[0-9a-f]{6}$/i.test(gc)?gc:'#2b1d24';$('#vAlpha').value=P.gridAlpha??.55;
+  gridColUI();
   const sel=$('#vGrid'),gv=String(S.grid);if(![...sel.options].some(o=>o.value===gv))sel.add(new Option(gv,gv));sel.value=gv}
 function vsetClose(){$('#vset').hidden=true;$('#bView').setAttribute('aria-pressed',false)}
 $('#bView').onclick=()=>{const v=$('#vset');v.hidden=!v.hidden;$('#bView').setAttribute('aria-pressed',!v.hidden);if(!v.hidden)vsetUI()};
@@ -1863,9 +1905,11 @@ $('#vset').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(
   else if(k==='shade'){P.shade=v;savePrefs();applyShade()}
   else if(k==='gridSub'){if(v==='0')S.showGrid=false;else{S.showGrid=true;P.gridSub=+v;savePrefs();drawGrid(+v)}applySettings();fillScene();dirty()}
   vsetUI()});
-$('#vCol').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;P.gridColor=b.dataset.gc;savePrefs();gridLook();if(!S.showGrid){S.showGrid=true;applySettings();fillScene();dirty()}vsetUI()});
-$('#vColIn').addEventListener('input',e=>{P.gridColor=e.target.value;savePrefs();gridLook();vsetUI()});
-$('#vAlpha').addEventListener('input',e=>{P.gridAlpha=+e.target.value;savePrefs();gridLook()});
+function gridColUI(){const gc=(P.gridColor||'').toLowerCase(),ok=/^#[0-9a-f]{6}$/i.test(gc)?gc:'#2b1d24';
+  $$('.gcol [data-gc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gc===gc));$$('.gcIn').forEach(i=>i.value=ok);$$('.gaIn').forEach(i=>i.value=P.gridAlpha??.55)}
+function setGridColor(c){P.gridColor=c;savePrefs();gridLook();if(!S.showGrid){S.showGrid=true;applySettings();fillScene();dirty()}gridColUI();if(!$('#vset').hidden)vsetUI()}
+document.addEventListener('click',e=>{const b=e.target.closest('.gcol [data-gc]');if(b)setGridColor(b.dataset.gc)});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('gcIn'))setGridColor(t.value);else if(t.classList.contains('gaIn')){P.gridAlpha=+t.value;savePrefs();gridLook();gridColUI()}});
 $('#vGrid').onchange=e=>{const v=parseFloat(e.target.value);if(v>0){S.grid=v;applySettings();fillScene();dirty()}};
 cv.addEventListener('pointerdown',()=>{if(!$('#vset').hidden)vsetClose()});
 /* ================= preview (orbit / isometric / top / walk) ================= */
@@ -2238,7 +2282,14 @@ const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;
 const hemi=new THREE.HemisphereLight(0xffffff,0x4a5468,1),key=new THREE.DirectionalLight(0xffffff,2),rim=new THREE.DirectionalLight(0xffffff,1);scene.add(hemi,key,rim);
 const root=new THREE.Group();scene.add(root);
 const envV=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;scene.environment=envV;
-new ResizeObserver(()=>{const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(vp);
+/* the viewport can be split: 3D model on one side, the finished icon on the other (side by side, or stacked on a tall screen) */
+const SPL={on:false,frac:.5,mode:'fit',...(lsGet('ic-split')||{})};
+function layout(){const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;const vert=h>w*1.05;
+  vp.classList.toggle('split',!!SPL.on);vp.classList.toggle('sx',!!SPL.on&&!vert);vp.classList.toggle('sy',!!SPL.on&&vert);
+  let lw=w,lh=h;if(SPL.on){if(vert)lh=Math.round(h*SPL.frac);else lw=Math.round(w*SPL.frac)}
+  vp.style.setProperty('--lw',lw+'px');vp.style.setProperty('--lh',lh+'px');
+  R.setSize(lw,lh,false);cam.aspect=lw/lh;cam.updateProjectionMatrix()}
+new ResizeObserver(layout).observe(vp);
 function lights(c){const b=+F('bright').value,a=+F('lang').value*Math.PI/180;
   hemi.intensity=0.35;key.intensity=2.2;rim.intensity=1.2;R.toneMappingExposure=IRx.e=b;
   key.position.set(Math.sin(a)*3,2.4,Math.cos(a)*3).applyQuaternion(c.quaternion);
@@ -2372,11 +2423,22 @@ function generate(){
     const r=a+sa*(1-a);for(let k=0;k<3;k++)o[i*4+k]=(o[i*4+k]*a)/r;o[i*4+3]=r*255}}
   const cv=$('icOut');cv.width=cv.height=S;cv.getContext('2d').putImageData(out,0,0);
   icur={url:cv.toDataURL('image/png'),name:$('icFname').value.trim()||'icon',S};
-  $('icResCmp').src=icur.url;$('icMeta').textContent=`${S}×${S} px · พื้นใส · ขอบ ${t}px · ${Math.round(performance.now()-t0)} ms`;
+  $('icResCmp').src=icur.url;$('icPrevImg').src=icur.url;$('icPrevTag').textContent=`${S}×${S} px · ตรงกับไฟล์ PNG ที่ได้`;$('icMeta').textContent=`${S}×${S} px · พื้นใส · ขอบ ${t}px · ${Math.round(performance.now()-t0)} ms`;
   renderInv();
 }
 function schedule(force){clearTimeout(tm);if(force||$('icAuto').checked)tm=setTimeout(()=>{try{generate()}catch(e){toast('สร้างไอคอนไม่สำเร็จ: '+errMsg(e))}},180)}
-$('icGen').onclick=()=>schedule(true);$('icGen2').onclick=()=>schedule(true);
+$('icGen').onclick=()=>schedule(true);
+function splitUI(){$('icSplitBtn').setAttribute('aria-pressed',!!SPL.on);$('icon').classList.toggle('splitting',!!SPL.on);const sp=$('icSplit');['fit','real','slot'].forEach(m=>sp.classList.toggle('m-'+m,SPL.mode===m));
+  $$('[data-icpm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.icpm===SPL.mode))}
+$('icSplitBtn').onclick=()=>{SPL.on=!SPL.on;lsSet('ic-split',SPL);splitUI();layout();if(SPL.on&&!icur)schedule(true)};
+$$('[data-icpm]').forEach(b=>b.onclick=()=>{SPL.mode=b.dataset.icpm;lsSet('ic-split',SPL);splitUI()});
+{const dv=$('icDiv');let drag=null;
+ dv.addEventListener('pointerdown',e=>{e.preventDefault();drag=e.pointerId;try{dv.setPointerCapture(e.pointerId)}catch{}});
+ dv.addEventListener('pointermove',e=>{if(drag!==e.pointerId)return;const r=vp.getBoundingClientRect(),vert=vp.classList.contains('sy');
+   SPL.frac=clamp(vert?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width,.22,.78);layout()});
+ const end=e=>{if(drag!==e.pointerId)return;drag=null;lsSet('ic-split',SPL)};dv.addEventListener('pointerup',end);dv.addEventListener('pointercancel',end);
+ dv.addEventListener('dblclick',()=>{SPL.frac=.5;lsSet('ic-split',SPL);layout()})}
+splitUI();$('icGen2').onclick=()=>schedule(true);
 
 /* presets */
 const FACTORY={
