@@ -476,6 +476,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
   <tr><td>โปรย (2)</td><td>กดลากเพื่อโรยหิน ต้นไม้ ซาก แบบสุ่มขนาดและทิศ</td></tr>
   <tr><td>ภูมิประเทศ (3)</td><td>กดลากเพื่อปั้น: ยกเนิน · ขุดหลุม · เกลี่ยเรียบ · ปรับระดับ · ขรุขระ · กด Shift ค้าง = กลับด้าน · [ ] ปรับขนาดแปรง</td></tr>
   <tr><td>Outbreak Studio</td><td>หน้าแรกของแอพ เลือกเครื่องมือ: สร้างแมพ หรือ ทำไอคอนไอเท็ม · ปุ่ม “ธีม” เปลี่ยนสีทั้งโปรแกรม (มีธีมขาว)</td></tr>
+  <tr><td>แก้ไฟล์ GLB</td><td>นำเข้า GLB → ดูค่า Armature และรายการท่า → เลือกท่าที่จะเก็บ (เดาจากชื่อไฟล์ให้ เช่น Hero_Run) → “แก้ไฟล์ GLB” → ตรวจผล VERIFY / ANIMATION CHECK → ดาวน์โหลดหรือบันทึกลงคลัง</td></tr>
   <tr><td>ทำไอคอน</td><td>ปุ่ม “แบ่งครึ่ง” ใต้จอ: ดูโมเดลกับไอคอนที่ได้คู่กัน ลากเส้นกลางเพื่อปรับขนาด · เลือกโมเดล (นำเข้า GLB = เก็บลงคลังบน Drive) → เลือก Preset/มุมกล้อง → ปรับขอบ → “บันทึกลง Drive” · แท็บ คลังไอคอน: ดาวน์โหลด, แก้ต่อ, ลบ, รวม .zip</td></tr>
   <tr><td>พรีวิว</td><td>ปุ่ม ▶ ด้านบน: ดูแมพเต็มจอ · หมุนรอบ · Isometric (หมุนทีละ 90° ด้วย ⟲ ⟳) · มุมบน · เดินเล่น</td></tr>
   <tr><td>เดินเล่น</td><td>มือถือ: จอยซ้ายล่างเดิน · ลากจอหมุนกล้อง · ปุ่มกระโดด/วิ่ง/มุมมอง · คอม: WASD Space Shift V · เกิดที่ “จุดเกิด” · ตั้งตัวผู้เล่นและขนาดแมพในแท็บ ฉาก</td></tr>
@@ -631,6 +632,13 @@ body.walking .wk{display:block}
    <button class="tool" data-tool="icon">
     <span class="art artIcon"><span class="slotv"><svg viewBox="0 0 40 40"><path d="M12 30l14-14 3-8-8 3-14 14 2 3-3 4 2 2 4-3z" fill="#c9d3dc" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 26l5 5" stroke="#111" stroke-width="2"/></svg></span><span class="slotv on"><svg viewBox="0 0 40 40"><circle cx="20" cy="24" r="10" fill="#d9442f" stroke="#111" stroke-width="1.6"/><rect x="16" y="7" width="8" height="8" rx="1.5" fill="#cfd8dc" stroke="#111" stroke-width="1.6"/><path d="M15 21a6 6 0 0 1 5-4" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/></svg></span><span class="slotv"><svg viewBox="0 0 40 40"><path d="M20 6l12 5v9c0 8-6 12-12 14-6-2-12-6-12-14v-9z" fill="#8a6a45" stroke="#111" stroke-width="1.6"/><path d="M20 10v20M12 18h16" stroke="#c9d3dc" stroke-width="2.4"/></svg></span></span>
     <span class="tx"><b>ทำไอคอนไอเท็ม</b><span>เปลี่ยนโมเดล GLB เป็นไอคอน PNG พื้นใส มีขอบ พร้อมใส่ช่อง inventory</span><small>โมเดลและไอคอนเก็บใน Google Drive</small></span>
+   </button>
+   <button class="tool" data-tool="fix">
+    <span class="art artFix"><svg viewBox="0 0 240 110" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70 92V64M70 64l-16-20M70 64l16-20M54 44l-6-22M86 44l6-22M70 64V40M70 40V26" stroke="var(--mu)" stroke-width="5" opacity=".55"/><circle cx="70" cy="22" r="7" fill="var(--mu)" opacity=".55"/>
+      <path d="M104 56h22" stroke="var(--em)" stroke-width="5"/><path d="M120 48l9 8-9 8" stroke="var(--em)" stroke-width="5"/>
+      <path d="M170 92V64M170 64l-14-22M170 64l14-22M156 42V20M184 42V20M170 64V30" stroke="var(--li)" stroke-width="5"/><circle cx="170" cy="22" r="7" fill="var(--li)"/></g>
+      <rect x="40" y="96" width="60" height="6" rx="3" fill="var(--mu)" opacity=".35"/><rect x="140" y="96" width="60" height="6" rx="3" fill="var(--li)" opacity=".6"/></svg></span>
+    <span class="tx"><b>แก้ไฟล์ GLB</b><span>แก้ Armature ที่ Scale/Rotation ค้างจาก FBX และเลือกเก็บเฉพาะ Animation ที่ต้องการ</span><small>นำเข้า GLB → ส่งออก GLB ที่แก้แล้ว</small></span>
    </button>
    <div class="tool soon"><span class="art artSoon"><svg class="i"><use href="#i-plus"/></svg></span><span class="tx"><b>เครื่องมือถัดไป</b><span>บอก Claude ได้เลยว่าอยากได้อะไรเพิ่ม</span></span></div>
   </div>
@@ -960,6 +968,91 @@ input:not([type=range]):not([type=checkbox]):not([type=color]):focus,select:focu
 .ictb button[aria-pressed=true],.icviews button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));color:var(--onem)}
 .icvp.sx .icviews{max-width:calc(var(--lw) - 12px)}
 @media (max-width:860px) and (orientation:portrait){#icon.splitting .icmain{grid-template-rows:minmax(260px,56dvh) minmax(0,1fr)}}
+</style>
+<section id="fix" hidden>
+ <header class="ictop">
+  <button class="ghost" id="fxBack"><svg class="i"><use href="#i-back"/></svg><span>Outbreak Studio</span></button>
+  <div class="ictitle"><b>แก้ไฟล์ GLB</b><small id="fxName">แก้ Armature + เลือก Animation</small></div>
+  <span class="fx"></span>
+  <button class="ghost" id="fxTheme" aria-label="ธีมสี" title="ธีมสี"><svg class="i"><use href="#i-palette"/></svg></button>
+ </header>
+ <div class="icmain">
+  <div class="icvp fxvp" id="fxVp">
+   <div class="fxempty" id="fxEmpty"><svg class="i"><use href="#i-up"/></svg><b>ลากไฟล์ .glb มาวางที่นี่</b><span>หรือกด “นำเข้า GLB” ด้านขวา · ไฟล์ต้นฉบับจะไม่ถูกแก้</span></div>
+   <div class="fxtop glass" id="fxSrc" hidden><button data-fxv="orig" aria-pressed="true">ต้นฉบับ</button><button data-fxv="fixed" disabled>แก้แล้ว</button></div>
+   <div class="fxbar glass" id="fxBar" hidden><button id="fxPlay" aria-label="เล่น/หยุด">⏸</button><span id="fxClip">—</span><label class="chk"><input type="checkbox" id="fxBones" checked> กระดูก</label></div>
+   <div class="icdrop">วางไฟล์ .glb ที่นี่</div>
+  </div>
+  <aside class="icside">
+   <div class="icpanes fxpanes">
+    <div class="box"><h2>1 · ไฟล์ GLB</h2>
+     <div class="two"><label class="btnf pri"><svg class="i"><use href="#i-up"/></svg>นำเข้า GLB<input type="file" id="fxFile" accept=".glb,model/gltf-binary"></label><button id="fxFromLib"><svg class="i"><use href="#i-grid"/></svg>เลือกจากคลัง</button></div>
+     <p class="mu" id="fxFileInfo" style="margin:0">ยังไม่ได้เลือกไฟล์ · ชื่อไฟล์แบบ ตัวละคร_ท่า เช่น Hero_Run.glb ช่วยให้เลือกท่าให้อัตโนมัติ</p>
+    </div>
+    <div class="box" id="fxArmBox" hidden><h2>2 · Armature <span class="fxchip" id="fxArmChip"></span></h2>
+     <div class="fxkv" id="fxArm"></div>
+     <p class="mu" id="fxArmNote" style="margin:0"></p>
+    </div>
+    <div class="box" id="fxAnimBox" hidden><h2>3 · Animation ที่จะเก็บ</h2>
+     <span class="lb">ท่าที่ต้องการ</span>
+     <div class="fxwant" id="fxWant"></div>
+     <p class="fxreason" id="fxReason"></p>
+     <div class="fxlist" id="fxList"></div>
+     <div class="row"><button class="ghost" id="fxAll">เลือกทั้งหมด</button><button class="ghost" id="fxNoDup">ตัดสำเนาซ้ำ</button></div>
+    </div>
+    <div class="box" id="fxRunBox" hidden><h2>4 · แก้และส่งออก</h2>
+     <button class="pri" id="fxRun" style="width:100%;min-height:46px"><svg class="i"><use href="#i-play"/></svg>แก้ไฟล์ GLB</button>
+     <div id="fxResult"></div>
+     <details class="fxlog"><summary>บันทึกการทำงาน (log)</summary><pre id="fxLog"></pre></details>
+    </div>
+   </div>
+  </aside>
+ </div>
+</section>
+<style>
+/* ---------- GLB fixer ---------- */
+#fix{position:fixed;inset:0;z-index:17;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.fxvp{background:radial-gradient(circle at 50% 30%,var(--pn3),var(--vpbg))}
+.fxempty{position:absolute;inset:16px;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;border:2px dashed var(--bd);border-radius:18px;color:var(--mu);padding:16px;pointer-events:none}
+.fxempty svg{width:40px;height:40px;color:var(--em)}.fxempty b{font:600 18px "Chakra Petch",Sarabun,sans-serif;color:var(--ink)}
+.fxtop{position:absolute;top:10px;left:10px;display:flex;gap:2px;padding:3px;z-index:2}
+.fxtop button{border:0;background:transparent;min-height:34px;padding:2px 12px;font-size:13px}
+.fxtop button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));color:var(--onem)}
+.fxbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px;padding:5px 10px;z-index:2}
+.fxbar #fxPlay{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%}
+.fxbar #fxClip{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.fxbar .chk{font-size:13px;white-space:nowrap}
+.fxpanes{display:grid;gap:12px;align-content:start}
+.fxpanes .box h2{display:flex;align-items:center;gap:8px}
+.fxchip{font:600 11.5px "Chakra Petch",Sarabun,sans-serif;border-radius:8px;padding:2px 8px;letter-spacing:0;text-transform:none}
+.fxchip.bad{background:color-mix(in srgb,var(--em) 18%,transparent);color:var(--em)}
+.fxchip.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.fxkv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.fxkv span{color:var(--mu)}.fxkv b{font:500 13px ui-monospace,monospace;overflow-wrap:anywhere}
+.fxwant{display:flex;flex-wrap:wrap;gap:5px}
+.fxwant button{min-height:32px;padding:2px 10px;font-size:13px;border-radius:999px}
+.fxreason{margin:0;font-size:13px;padding:8px 10px;border-radius:10px;background:var(--pn3);border-left:3px solid var(--em)}
+.fxreason.unsure{border-left-color:#e8a317}
+.fxlist{display:grid;gap:6px}
+.fxrow{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:8px 10px;border:1px solid var(--ln);border-radius:12px;background:var(--pn)}
+.fxrow.on{border-color:var(--em);background:color-mix(in srgb,var(--em) 7%,var(--pn))}
+.fxrow input{width:20px;height:20px;accent-color:var(--em)}
+.fxrow .pl{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;font-size:13px}
+.fxrow .pl[aria-pressed=true]{box-shadow:none}
+.fxrow .nm{display:grid;line-height:1.3}.fxrow .nm b{font:600 14px "Chakra Petch",Sarabun,sans-serif;overflow-wrap:anywhere}
+.fxrow .nm small{color:var(--mu);font-size:12px}
+.fxtags{grid-column:3;display:flex;flex-wrap:wrap;gap:4px}
+.fxtags em{font-style:normal;font-size:11px;border-radius:6px;padding:1px 7px;background:var(--pn3);color:var(--mu)}
+.fxtags em.k{background:color-mix(in srgb,var(--li) 18%,transparent);color:var(--li)}
+.fxtags em.d{background:color-mix(in srgb,#e8a317 20%,transparent);color:#c58a10}
+.fxres{display:grid;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--pn)}
+.fxres.ok{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}.fxres.bad{border-color:var(--em)}
+.fxres h3{margin:0;font:700 15px "Chakra Petch",Sarabun,sans-serif;display:flex;align-items:center;gap:6px}
+.fxres ul{margin:0;padding-left:18px;font-size:13px;display:grid;gap:2px}
+.fxres .row button{flex:1}
+.fxlog summary{cursor:pointer;font-size:13px;color:var(--mu);min-height:30px;display:flex;align-items:center}
+.fxlog pre{margin:6px 0 0;padding:10px;border-radius:10px;background:var(--field);border:1px solid var(--ln);font:11.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.artFix{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--li) 25%,var(--pn3)),var(--pn2))!important}
 </style>
 <canvas id="snowfx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status"></div>
@@ -2259,10 +2352,10 @@ function renderStudio(){
   const n=[...lib.values()].filter(a=>!a.builtin&&!a.missing).length;$('#stMapInfo').textContent=`คลังโมเดล ${n} ชิ้น`+(cur.id?` · เปิดค้างไว้: ${cur.name}`:'');
   $('#stInstall').hidden=standalone();
 }
-function goStudio(){if(PV.on)pvExit();if(pending)flush();APP='home';$('#studio').hidden=false;menuEl.hidden=true;$('#icon').hidden=true;renderStudio()}
-function goMap(){APP='map';$('#studio').hidden=true;$('#icon').hidden=true;menuShow()}
-function goIcon(){APP='icon';$('#studio').hidden=true;menuEl.hidden=true;$('#icon').hidden=false;icOpen()}
-$('#studio').addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){t.dataset.tool==='map'?goMap():goIcon();return}if(e.target.closest('#stDrive'))openAcct();else if(e.target.closest('#stCid'))copyText(CLIENT_ID,'คัดลอก Client ID แล้ว')});
+function goStudio(){if(PV.on)pvExit();if(pending)flush();APP='home';$('#studio').hidden=false;menuEl.hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;renderStudio()}
+function goMap(){APP='map';$('#studio').hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;menuShow()}
+function goIcon(){APP='icon';$('#studio').hidden=true;menuEl.hidden=true;$('#fix').hidden=true;$('#icon').hidden=false;icOpen()}
+$('#studio').addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){const k=t.dataset.tool;k==='map'?goMap():k==='fix'?goFix():goIcon();return}if(e.target.closest('#stDrive'))openAcct();else if(e.target.closest('#stCid'))copyText(CLIENT_ID,'คัดลอก Client ID แล้ว')});
 $('#stInstall').onclick=()=>$('#bInstall').click();
 $('#stHelp').onclick=()=>{$('#ovHelp').hidden=false};
 $('#mnStudio').onclick=goStudio;
@@ -2356,7 +2449,7 @@ function renderPick(){const q=$('pkSearch').value.trim().toLowerCase();
   const list=[...lib.values()].filter(a=>!a.builtin&&!a.missing&&(!q||a.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'th'));
   $('pkGrid').innerHTML=list.map(a=>`<button class="card" data-pk="${esc(a.id)}" title="${esc(a.name)}"><span class="th">${a.thumbUrl?`<img src="${esc(a.thumbUrl)}" alt="">`:'<span class="ph">…</span>'}</span><span class="meta"><b>${esc(a.name)}</b></span></button>`).join('')
     ||`<p class="mu" style="grid-column:1/-1">${lib.size?'ไม่พบโมเดลที่ค้นหา':'คลังยังว่าง — นำเข้า GLB ในเครื่องมือสร้างแมพ หรือกด “นำเข้า GLB” ที่นี่'}</p>`}
-$('icFromLib').onclick=()=>{$('pkSearch').value='';renderPick();$('ovPick').hidden=false};
+$('icFromLib').onclick=()=>{pickFor='icon';$('pkSearch').value='';renderPick();$('ovPick').hidden=false};
 $('pkSearch').oninput=renderPick;
 $('pkGrid').addEventListener('click',async e=>{const b=e.target.closest('[data-pk]');if(!b)return;const a=lib.get(b.dataset.pk);if(!a)return;
   $('ovPick').hidden=true;$('icBusy').textContent='กำลังโหลด '+a.name+'…';
@@ -2564,6 +2657,328 @@ IconStore.load().then(()=>{renderHist();renderInv();icSync()});
 renderHist();applyPreset(preset);
 }
 
+/* ================= GLB fixer: bake Armature scale/rotation into bones, animations and inverse bind matrices =================
+   Port of fix_glb_armature.py (the user's procedure document). Pure functions, no three.js. */
+const GF=(()=>{
+const CNT={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16};
+class GFError extends Error{constructor(m){super(m);this.code='unsupported'}}
+function parse(ab){
+  const dv=new DataView(ab);if(ab.byteLength<20||dv.getUint32(0,true)!==0x46546C67)throw new GFError('ไม่ใช่ไฟล์ .glb (ไฟล์ .gltf แบบแยกไฟล์ยังไม่รองรับ)');
+  let off=12,j=null,bin=null;
+  while(off+8<=ab.byteLength){const len=dv.getUint32(off,true),type=dv.getUint32(off+4,true);const data=new Uint8Array(ab,off+8,len);
+    if(type===0x4E4F534A)j=JSON.parse(new TextDecoder().decode(data));else if(type===0x004E4942&&!bin)bin=data.slice();off+=8+len}
+  if(!j)throw new GFError('ไฟล์ GLB ไม่มีข้อมูล JSON');
+  if(!bin)throw new GFError('ไฟล์ GLB ไม่มีข้อมูล BIN');
+  if((j.buffers||[]).length!==1||j.buffers[0].uri)throw new GFError('ไฟล์อ้างอิง buffer ภายนอก ยังไม่รองรับ');
+  return{j,bin};
+}
+function reader(j,bin){const dv=new DataView(bin.buffer,bin.byteOffset,bin.byteLength);
+  return i=>{const a=j.accessors[i];if(!a)throw new GFError('accessor '+i+' ไม่มีอยู่');if(a.sparse)throw new GFError('sparse accessor ยังไม่รองรับ');
+    if(a.bufferView===undefined)throw new GFError('accessor ที่ไม่มี bufferView ยังไม่รองรับ');
+    const bv=j.bufferViews[a.bufferView],n=CNT[a.type];if(!n)throw new GFError('accessor type '+a.type+' ยังไม่รองรับ');
+    if(a.componentType!==5126)throw new GFError('รองรับเฉพาะ accessor แบบ float');
+    if(bv.byteStride&&bv.byteStride!==n*4)throw new GFError('accessor แบบ byteStride ยังไม่รองรับ');
+    const o=(bv.byteOffset||0)+(a.byteOffset||0),out=new Float32Array(a.count*n);
+    for(let k=0;k<out.length;k++)out[k]=dv.getFloat32(o+k*4,true);
+    return{arr:out,n,count:a.count,a,o}}}
+const qmul=(a,b)=>{const[x1,y1,z1,w1]=a,[x2,y2,z2,w2]=b;return[w1*x2+x1*w2+y1*z2-z1*y2,w1*y2-x1*z2+y1*w2+z1*x2,w1*z2+x1*y2-y1*x2+z1*w2,w1*w2-x1*x2-y1*y2-z1*z2]};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const rotv=(q,v)=>{const qv=[q[0],q[1],q[2]],w=q[3],c1=cross(qv,v),t=[c1[0]+w*v[0],c1[1]+w*v[1],c1[2]+w*v[2]],c2=cross(qv,t);return[v[0]+2*c2[0],v[1]+2*c2[1],v[2]+2*c2[2]]};
+const q2m=q=>{const[x,y,z,w]=q;return[[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]]};
+function m2q(M){const t=M[0][0]+M[1][1]+M[2][2];let q;
+  if(t>0){const s=Math.sqrt(t+1)*2;q=[(M[2][1]-M[1][2])/s,(M[0][2]-M[2][0])/s,(M[1][0]-M[0][1])/s,s/4]}
+  else{const d=[M[0][0],M[1][1],M[2][2]],i=d.indexOf(Math.max(...d)),k=(i+1)%3,l=(i+2)%3,s=Math.sqrt(M[i][i]-M[k][k]-M[l][l]+1)*2;q=[0,0,0,0];
+    q[i]=s/4;q[k]=(M[k][i]+M[i][k])/s;q[l]=(M[l][i]+M[i][l])/s;q[3]=(M[l][k]-M[k][l])/s}
+  const n=Math.hypot(...q);return q.map(v=>v/n)}
+const eye=()=>[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+const mm=(A,B)=>{const C=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];for(let r=0;r<4;r++)for(let c=0;c<4;c++){let s=0;for(let k=0;k<4;k++)s+=A[r][k]*B[k][c];C[r][c]=s}return C};
+/* node local matrix (row-major); TRS overrides win, otherwise a node "matrix" (column-major) is honoured */
+function local(n,T,R,S){
+  if(T===undefined&&R===undefined&&S===undefined&&Array.isArray(n.matrix)){const m=n.matrix,M=eye();for(let c=0;c<4;c++)for(let r=0;r<4;r++)M[r][c]=m[c*4+r];return M}
+  const rq=R||n.rotation||[0,0,0,1],sc=S||n.scale||[1,1,1],tr=T||n.translation||[0,0,0],m3=q2m(rq),M=eye();
+  for(let r=0;r<3;r++){for(let c=0;c<3;c++)M[r][c]=m3[r][c]*sc[c];M[r][3]=tr[c3(r)]}return M}
+const c3=r=>r;
+const ptp=a=>Math.max(...a)-Math.min(...a);
+function fnv(h,u8){for(let i=0;i<u8.length;i++){h^=u8[i];h=Math.imul(h,16777619)>>>0}return h}
+
+/* inspect: armature chain + animation list (like --list) */
+function open(ab){
+  const{j,bin}=parse(ab),N=j.nodes||[],read=reader(j,bin);
+  const parent={};N.forEach((n,i)=>(n.children||[]).forEach(c=>parent[c]=i));
+  const skins=j.skins||[];if(!skins.length)throw new GFError('ไฟล์นี้ไม่มี Skin / Armature');
+  const joints=new Set(skins.flatMap(s=>s.joints));
+  const roots=[...joints].filter(g=>!joints.has(parent[g]));
+  const anc=new Set();for(const r of roots){let p=parent[r];while(p!==undefined){anc.add(p);p=parent[p]}}for(const g of joints)anc.delete(g);
+  const world=i=>{let m=local(N[i]);while(parent[i]!==undefined){i=parent[i];m=mm(local(N[i]),m)}return m};
+  let P=null;
+  for(const r of roots){const p=parent[r],Pr=p!==undefined?world(p):eye();if(!P)P=Pr;
+    for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(Math.abs(P[a][b]-Pr[a][b])>1e-6)throw new GFError('Skeleton root อยู่ใต้ Transform คนละชุด ยังไม่รองรับ')}
+  const col=c=>Math.hypot(P[0][c],P[1][c],P[2][c]),s=col(0);
+  if(!(s>0))throw new GFError('Armature มี Scale เป็น 0');
+  for(let c=0;c<3;c++)if(Math.abs(col(c)-s)>1e-5*s)throw new GFError('Armature มี Scale ไม่เท่ากันทุกแกน ยังไม่รองรับ');
+  const R=[0,1,2].map(r=>[0,1,2].map(c=>P[r][c]/s));
+  for(let a=0;a<3;a++)for(let b=0;b<3;b++){let d=0;for(let k=0;k<3;k++)d+=R[k][a]*R[k][b];if(Math.abs(d-(a===b?1:0))>1e-4)throw new GFError('Armature มี Shear ยังไม่รองรับ')}
+  const det=R[0][0]*(R[1][1]*R[2][2]-R[1][2]*R[2][1])-R[0][1]*(R[1][0]*R[2][2]-R[1][2]*R[2][0])+R[0][2]*(R[1][0]*R[2][1]-R[1][1]*R[2][0]);
+  if(det<0)throw new GFError('Armature มี Scale ติดลบ (กลับด้าน) ยังไม่รองรับ');
+  const Pq=m2q(R),Pt=[P[0][3],P[1][3],P[2][3]];
+  const identity=Math.abs(s-1)<1e-6&&R.every((row,a)=>row.every((v,b)=>Math.abs(v-(a===b?1:0))<1e-6))&&Pt.every(v=>Math.abs(v)<1e-6);
+  const warnings=[];for(const n of anc)if(N[n].mesh!==undefined&&N[n].skin===undefined)warnings.push(`มี Mesh ที่ไม่ผูกกระดูกอยู่ในสาย Armature: node ${n} ${N[n].name||''}`);
+  const anims=[],seen={};
+  (j.animations||[]).forEach((a,ai)=>{
+    let d=0;for(const sm of a.samplers){const t=read(sm.input).arr;for(const v of t)if(v>d)d=v}
+    let h=2166136261;
+    for(const c of [...a.channels].sort((x,y)=>(x.target.node-y.target.node)||(x.target.path<y.target.path?-1:x.target.path>y.target.path?1:0))){
+      const sm=a.samplers[c.sampler];h=fnv(h,new TextEncoder().encode(c.target.node+'|'+c.target.path));
+      h=fnv(h,new Uint8Array(read(sm.input).arr.buffer));h=fnv(h,new Uint8Array(read(sm.output).arr.buffer))}
+    const key=String(h),dupOf=key in seen?seen[key]:null;if(!(key in seen))seen[key]=ai;
+    let stats=null;
+    for(const c of a.channels){if(roots.includes(c.target.node)&&c.target.path==='translation'){
+      const r=read(a.samplers[c.sampler].output),xs=[],ys=[],zs=[];
+      for(let k=0;k<r.count;k++){const v=rotv(Pq,[r.arr[k*3],r.arr[k*3+1],r.arr[k*3+2]]);xs.push(s*v[0]+Pt[0]);ys.push(s*v[1]+Pt[1]);zs.push(s*v[2]+Pt[2])}
+      const tr=Math.max(ptp(xs),ptp(zs));stats={hmin:Math.min(...ys),hmax:Math.max(...ys),travel:tr,speed:d?tr/d:0};break}}
+    anims.push({i:ai,name:a.name??null,channels:a.channels.length,dur:d,stats,dupOf});
+  });
+  return{j,bin,N,parent,joints,roots,anc,s,R,Pq,Pt,identity,warnings,anims};
+}
+
+/* fix: same steps and checks as the script; keep = array of animation indices, or null to keep all */
+function fix(ab,keep){
+  const ctx=open(ab),{N,parent,joints,roots,anc,s,Pq,Pt}=ctx,j=ctx.j,log=[];
+  const fmt=v=>+v.toPrecision(6);
+  log.push(`Armature chain: scale=${fmt(s)} rot_quat=[${Pq.map(v=>+v.toFixed(5)).join(', ')}] trans=[${Pt.map(v=>+v.toFixed(5)).join(', ')}]`);
+  log.push('INPUT ANIMATIONS (found in the GLB you sent):');for(const a of ctx.anims)log.push(animLine(a));if(!ctx.anims.length)log.push('  (none)');
+  if(keep&&keep.length===ctx.anims.length&&keep.every((v,i)=>v===i))keep=null;
+  if(!keep&&ctx.identity)return{nothing:true,ctx,log:[...log,'Armature already identity - nothing to do']};
+  const binParts=[ctx.bin];let binLen=ctx.bin.length;const extra=[];
+  const append=f32=>{const pad=(4-binLen%4)%4;if(pad){extra.push(new Uint8Array(pad));binLen+=pad}const o=binLen;const u=new Uint8Array(f32.buffer.slice(0));extra.push(u);binLen+=u.length;return o};
+  if(keep){for(const i of keep)if(!(i>=0&&i<(j.animations||[]).length))throw new GFError('เลขท่าไม่ถูกต้อง');
+    const ks=[...new Set(keep)].sort((a,b)=>a-b);j.animations=ks.map(i=>j.animations[i]);log.push(`KEEPING only animations [${ks.join(', ')}] (as the user asked)`)}
+  const old=JSON.parse(JSON.stringify(j)),oldBin=ctx.bin.slice(),read=reader(j,ctx.bin);
+  /* 1) rest pose */
+  for(const g of joints){const n=N[g];if(Array.isArray(n.matrix))throw new GFError('กระดูกที่ใช้ matrix แทน TRS ยังไม่รองรับ');const t=n.translation||[0,0,0];
+    if(roots.includes(g)){const v=rotv(Pq,t);n.translation=[s*v[0]+Pt[0],s*v[1]+Pt[1],s*v[2]+Pt[2]];n.rotation=qmul(Pq,n.rotation||[0,0,0,1])}
+    else n.translation=[s*t[0],s*t[1],s*t[2]]}
+  const ancRest={};for(const a of anc)ancRest[a]={translation:N[a].translation||[0,0,0],rotation:N[a].rotation||[0,0,0,1],scale:N[a].scale||[1,1,1]};
+  for(const a of anc)for(const k of['translation','rotation','scale','matrix'])delete N[a][k];
+  /* 2) animations */
+  let cnt=0,dropped=0;
+  for(const an of j.animations||[]){
+    const keepCh=[];
+    for(const c of an.channels){const node=c.target.node,path=c.target.path;
+      if(anc.has(node)){const vals=read(an.samplers[c.sampler].output),rest=ancRest[node][path];let same=!!rest;
+        if(same)for(let k=0;k<vals.count&&same;k++)for(let q=0;q<vals.n;q++)if(Math.abs(vals.arr[k*vals.n+q]-rest[q])>1e-5){same=false;break}
+        if(same){dropped++;continue}
+        throw new GFError(`Armature node ${node} มี Animation ${path} ที่เปลี่ยนตามเวลา ยังไม่รองรับ`)}
+      keepCh.push(c)}
+    an.channels=keepCh;
+    for(const c of an.channels){const node=c.target.node,path=c.target.path;
+      if(path==='scale'||!joints.has(node))continue;
+      const smp={...an.samplers[c.sampler]};if((smp.interpolation||'LINEAR')==='CUBICSPLINE')throw new GFError('Animation แบบ CUBICSPLINE ยังไม่รองรับ');
+      const r=read(smp.output),neu=new Float32Array(r.arr.length),n=r.n;
+      for(let k=0;k<r.count;k++){const v=Array.from(r.arr.subarray(k*n,k*n+n));let o;
+        if(path==='translation')o=roots.includes(node)?(w=>[s*w[0]+Pt[0],s*w[1]+Pt[1],s*w[2]+Pt[2]])(rotv(Pq,v)):v.map(x=>x*s);
+        else o=roots.includes(node)&&path==='rotation'?qmul(Pq,v):v;
+        neu.set(o,k*n)}
+      const off=append(neu);j.bufferViews.push({buffer:0,byteOffset:off,byteLength:neu.byteLength});
+      const na={...r.a,bufferView:j.bufferViews.length-1};delete na.byteOffset;
+      const mn=[],mx=[];for(let q=0;q<n;q++){let lo=Infinity,hi=-Infinity;for(let k=0;k<r.count;k++){const v=neu[k*n+q];if(v<lo)lo=v;if(v>hi)hi=v}mn.push(lo);mx.push(hi)}
+      na.min=mn;na.max=mx;j.accessors.push(na);smp.output=j.accessors.length-1;an.samplers.push(smp);c.sampler=an.samplers.length-1;cnt++}
+  }
+  /* 3) inverse bind matrices: IBM' = diag(s,s,s,1)·IBM */
+  const done=new Set(),bin=ctx.bin;
+  for(const sk of j.skins){
+    if(sk.inverseBindMatrices===undefined){const m=new Float32Array(sk.joints.length*16);for(let k=0;k<sk.joints.length;k++){m[k*16]=s;m[k*16+5]=s;m[k*16+10]=s;m[k*16+15]=1}
+      const off=append(m);j.bufferViews.push({buffer:0,byteOffset:off,byteLength:m.byteLength});j.accessors.push({bufferView:j.bufferViews.length-1,componentType:5126,count:sk.joints.length,type:'MAT4'});
+      sk.inverseBindMatrices=j.accessors.length-1;done.add(sk.inverseBindMatrices);continue}
+    const ai=sk.inverseBindMatrices;if(done.has(ai))continue;done.add(ai);
+    const r=read(ai),dv=new DataView(bin.buffer,bin.byteOffset,bin.byteLength);
+    for(let k=0;k<r.count;k++)for(let cI=0;cI<4;cI++)for(let row=0;row<3;row++){const p=r.o+(k*16+cI*4+row)*4;dv.setFloat32(p,dv.getFloat32(p,true)*s,true)}}
+  /* write */
+  const out=new Uint8Array(binLen);out.set(bin,0);let p=bin.length;for(const u of extra){out.set(u,p);p+=u.length}
+  const binPad=(4-binLen%4)%4,binFinal=new Uint8Array(binLen+binPad);binFinal.set(out);
+  j.buffers[0].byteLength=binFinal.length;
+  let jb=new TextEncoder().encode(JSON.stringify(j));const jp=(4-jb.length%4)%4;if(jp){const t=new Uint8Array(jb.length+jp);t.set(jb);t.fill(32,jb.length);jb=t}
+  const total=12+8+jb.length+8+binFinal.length,glb=new Uint8Array(total),gv=new DataView(glb.buffer);
+  gv.setUint32(0,0x46546C67,true);gv.setUint32(4,2,true);gv.setUint32(8,total,true);
+  gv.setUint32(12,jb.length,true);gv.setUint32(16,0x4E4F534A,true);glb.set(jb,20);
+  const b0=20+jb.length;gv.setUint32(b0,binFinal.length,true);gv.setUint32(b0+4,0x004E4942,true);glb.set(binFinal,b0+8);
+  log.push(`written: ${cnt} animation channels rewritten, ${dropped} redundant constant Armature channels dropped`);
+  /* 4) verify skinning matrices, rest pose + animation frames 0/7/25 */
+  const verify=checkSkin(old,oldBin,j,binFinal);
+  log.push(`VERIFY max skinning-matrix difference vs original: ${verify.toExponential(2)} ${verify<1e-4?'(OK)':'(PROBLEM!)'}`);
+  /* 5) animation integrity */
+  const bad=[],rO=reader(old,oldBin),rN=reader(j,binFinal),outAnims=[];
+  if((old.animations||[]).length!==(j.animations||[]).length)bad.push('animation count changed');
+  log.push('OUTPUT ANIMATIONS (must equal INPUT ANIMATIONS above):');
+  (old.animations||[]).forEach((a0,ai)=>{const a1=j.animations[ai];if(!a1)return;
+    if((a0.name??null)!==(a1.name??null))bad.push(`animation ${ai} name changed`);
+    const exp=a0.channels.filter(c=>!anc.has(c.target.node));if(exp.length!==a1.channels.length)bad.push(`animation ${ai} channel count changed`);
+    let dur=0,keys=0;
+    exp.forEach((c0,k)=>{const c1=a1.channels[k];if(!c1)return;
+      if(JSON.stringify(c0.target)!==JSON.stringify(c1.target))bad.push(`animation ${ai} target changed`);
+      const s0=a0.samplers[c0.sampler],s1=a1.samplers[c1.sampler];
+      if((s0.interpolation||'LINEAR')!==(s1.interpolation||'LINEAR'))bad.push(`animation ${ai} interpolation changed`);
+      const t0=rO(s0.input).arr,t1=rN(s1.input).arr;if(t0.length!==t1.length||t0.some((v,q)=>v!==t1[q]))bad.push(`animation ${ai} keyframe times changed`);
+      for(const v of t0)if(v>dur)dur=v;keys=Math.max(keys,t0.length)});
+    outAnims.push({i:ai,name:a0.name??null,channels:a1.channels.length,keys,dur});
+    log.push(`  [${ai}] ${py(a0.name)}: ${a1.channels.length} channels, ${keys} keyframes, ${dur.toFixed(3)} s`)});
+  const animOk=!bad.length;
+  log.push('ANIMATION CHECK: '+(animOk?'OK - identical names/timing/targets to input':'PROBLEM! '+[...new Set(bad)].sort().join('; ')));
+  if(!(j.animations||[]).length)log.push('  (no animations in this file - only rest pose/IBM were fixed)');
+  return{glb:glb.buffer,ctx,log,verify,verifyOk:verify<1e-4,animOk,problems:[...new Set(bad)],outAnims,rewritten:cnt,droppedConst:dropped,kept:keep?[...new Set(keep)].sort((a,b)=>a-b):ctx.anims.map(a=>a.i)};
+}
+function checkSkin(oj,ob,nj,nb){
+  const worlds=(jj,b,anim,k)=>{const get=reader(jj,b),NN=jj.nodes,T=NN.map(n=>n.translation),Rr=NN.map(n=>n.rotation),S=NN.map(n=>n.scale);
+    const over=new Set();
+    if(anim!==null){const an=jj.animations[anim];for(const c of an.channels){const r=get(an.samplers[c.sampler].output),i=Math.min(k,r.count-1),v=Array.from(r.arr.subarray(i*r.n,i*r.n+r.n));
+      ({translation:T,rotation:Rr,scale:S})[c.target.path]&&(({translation:T,rotation:Rr,scale:S})[c.target.path][c.target.node]=v,over.add(c.target.node))}}
+    const par={};NN.forEach((n,i)=>(n.children||[]).forEach(c=>par[c]=i));const W={};
+    const w=i=>{if(!W[i]){const n=NN[i];const m=(over.has(i)||!Array.isArray(n.matrix))?local({},T[i]||[0,0,0],Rr[i]||[0,0,0,1],S[i]||[1,1,1]):local(n);W[i]=par[i]!==undefined?mm(w(par[i]),m):m}return W[i]};
+    return{w,get}};
+  let worst=0;const nA=(nj.animations||[]).length,cases=[[null,0]];for(let a=0;a<nA;a++)for(const k of[0,7,25])cases.push([a,k]);
+  for(const[anim,k]of cases){const A=worlds(oj,ob,anim,k),B=worlds(nj,nb,anim,k);
+    oj.skins.forEach((sk0,si)=>{const sk1=nj.skins[si];
+      const ibm=(get,ai,cnt)=>{if(ai===undefined){const m=[];for(let q=0;q<cnt;q++)m.push(eye());return m}const r=get(ai),out=[];for(let q=0;q<r.count;q++){const M=eye();for(let c=0;c<4;c++)for(let rr=0;rr<4;rr++)M[rr][c]=r.arr[q*16+c*4+rr];out.push(M)}return out};
+      const i0=ibm(A.get,sk0.inverseBindMatrices,sk0.joints.length),i1=ibm(B.get,sk1.inverseBindMatrices,sk1.joints.length);
+      sk0.joints.forEach((g,n)=>{const m0=mm(A.w(g),i0[n]),m1=mm(B.w(g),i1[n]);for(let a=0;a<4;a++)for(let b=0;b<4;b++)worst=Math.max(worst,Math.abs(m0[a][b]-m1[a][b]))})})}
+  return worst}
+const py=v=>v==null?'None':"'"+String(v)+"'";
+function animLine(a){return `  [${a.i}] ${py(a.name)}: ${a.channels} channels, ${a.dur.toFixed(3)} s`+(a.stats?`  | root height ${a.stats.hmin.toFixed(2)}-${a.stats.hmax.toFixed(2)} m, horizontal travel ${a.stats.travel.toFixed(2)} m, avg speed ${a.stats.speed.toFixed(2)} m/s`:'')+(a.dupOf!=null?`  | IDENTICAL to [${a.dupOf}]`:'')}
+
+/* choose the target animation following the document's priority: user's word > file name > numbers */
+const MOVES=[
+  {k:'run',th:'วิ่ง',re:/run|sprint|jog|วิ่ง/i},{k:'walk',th:'เดิน',re:/walk|เดิน/i},{k:'idle',th:'ยืนนิ่ง',re:/idle|stand|breath|ยืน|นิ่ง/i},
+  {k:'jump',th:'กระโดด',re:/jump|กระโดด/i},{k:'attack',th:'โจมตี',re:/attack|slash|punch|kick|hit|shoot|fire|โจมตี|ตี|ฟัน|ยิง/i},
+  {k:'pick',th:'ก้ม/หยิบของ',re:/pick|grab|loot|crouch|sit|kneel|หยิบ|ก้ม|นั่ง/i},{k:'die',th:'ตาย',re:/die|death|dead|ตาย/i}];
+function moveOfText(t){t=String(t||'');for(const m of MOVES)if(m.re.test(t))return m;return null}
+function guessKind(a){const st=a.stats;if(!st)return null;const range=st.hmax-st.hmin,h=Math.max(Math.abs(st.hmax),1e-6);
+  if(st.speed>=2.5)return'run';if(st.speed>=0.8&&st.speed<=2.2)return'walk';
+  if(st.speed<0.8&&range/h>0.25)return'pick';if(st.speed<0.3&&range/h<0.1)return'idle';return null}
+function suggest(ctx,fileName,want){
+  const anims=ctx.anims;if(!anims.length)return{keep:[],reason:'ไฟล์นี้ไม่มี Animation — จะแก้เฉพาะ Armature',target:null};
+  if(anims.length===1)return{keep:[0],reason:'ไฟล์มี Animation เดียวอยู่แล้ว ไม่ต้องตัด',target:null};
+  const uniq=anims.filter(a=>a.dupOf==null);
+  const byWant=want?moveOfText(want):null,byFile=!byWant?moveOfText(String(fileName||'').replace(/\.glb$/i,'')):null,target=byWant||byFile;
+  const src=byWant?'จากท่าที่เลือก':'จากชื่อไฟล์';
+  if(target){
+    const named=uniq.filter(a=>target.re.test(a.name||''));
+    if(named.length===1)return{keep:[named[0].i],target,reason:`${src} “${target.th}” และชื่อท่าในไฟล์ “${named[0].name}” ตรงกัน`};
+    const pool=named.length?named:uniq,num=pool.filter(a=>guessKind(a)===target.k);
+    if(num.length===1)return{keep:[num[0].i],target,reason:`${src} “${target.th}” และตัวเลขการเคลื่อนที่ของท่า [${num[0].i}] เข้าเกณฑ์${target.th}`};
+    if(num.length>1&&target.k==='run'){const b=num.reduce((x,y)=>y.stats.speed>x.stats.speed?y:x);return{keep:[b.i],target,reason:`${src} “วิ่ง” และท่า [${b.i}] เร็วที่สุด (${b.stats.speed.toFixed(2)} m/s)`}}
+    return{keep:uniq.map(a=>a.i),target,unsure:true,reason:`${src} “${target.th}” แต่จับคู่กับท่าในไฟล์ได้ไม่ชัดเจน — เก็บทุกท่าไว้ก่อน (ตัดสำเนาซ้ำ) เลือกเองได้`}}
+  return{keep:anims.map(a=>a.i),target:null,unsure:true,reason:'ชื่อไฟล์ไม่ได้บอกท่า — เก็บทุกท่าไว้ก่อน เลือกท่าที่ต้องการได้เลย'}}
+return{open,fix,suggest,guessKind,animLine,MOVES,GFError};
+})();
+/* shared "pick from library" dialog for tools other than the icon maker */
+let pickFor='icon',fxPickHook=null;
+function renderPickList(){const q=$('#pkSearch').value.trim().toLowerCase();
+  const list=[...lib.values()].filter(a=>!a.builtin&&!a.missing&&(!q||a.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'th'));
+  $('#pkGrid').innerHTML=list.map(a=>`<button class="card" data-pk="${esc(a.id)}" title="${esc(a.name)}"><span class="th">${a.thumbUrl?`<img src="${esc(a.thumbUrl)}" alt="">`:'<span class="ph">…</span>'}</span><span class="meta"><b>${esc(a.name)}</b></span></button>`).join('')
+    ||`<p class="mu" style="grid-column:1/-1">${lib.size?'ไม่พบโมเดลที่ค้นหา':'คลังยังว่าง'}</p>`}
+$('#pkGrid').addEventListener('click',e=>{if(pickFor!=='fix')return;const b=e.target.closest('[data-pk]');if(!b)return;e.stopImmediatePropagation();
+  const a=lib.get(b.dataset.pk);$('#ovPick').hidden=true;pickFor='icon';if(a&&fxPickHook)fxPickHook(a)},true);
+$('#pkSearch').addEventListener('input',()=>{if(pickFor==='fix')renderPickList()});
+/* ================= GLB fixer tool (UI) ================= */
+let fxReady=false;
+function goFix(){APP='fix';$('#studio').hidden=true;menuEl.hidden=true;$('#icon').hidden=true;$('#fix').hidden=false;if(!fxReady){fxReady=true;try{fxInit()}catch(e){fxReady=false;toast('เปิดเครื่องมือไม่สำเร็จ: '+errMsg(e))}}}
+function fxInit(){
+const $=id=>document.getElementById(id),vp=$('fxVp');
+const KIND={run:'วิ่ง',walk:'เดิน',idle:'ยืนนิ่ง',pick:'ก้ม/หยิบ'};
+const F={name:'',ab:null,ctx:null,sel:new Set(),want:null,res:null,view:'orig',clip:-1,model:null,mixer:null,clips:[],bones:null,playing:true,token:0};
+/* preview */
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;
+vp.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.01,2000),ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x40384a,1.5));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(3,6,4);scene.add(sun);
+const grid=new THREE.GridHelper(10,20,0x888888,0x555555);grid.material.transparent=true;grid.material.opacity=.45;scene.add(grid);
+cam.position.set(2.5,1.8,3.5);ctl.target.set(0,0.9,0);
+new ResizeObserver(()=>{const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(vp);
+const clock=new THREE.Clock();
+R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);if(APP!=='fix')return;if(F.mixer&&F.playing)F.mixer.update(dt);ctl.update();R.render(scene,cam)});
+async function preview(ab,play){const tk=++F.token;
+  try{const g=await parseGLB(ab.slice(0));if(tk!==F.token)return;
+    if(F.model){scene.remove(F.model);if(F.bones)scene.remove(F.bones)}if(F.mixer)F.mixer.stopAllAction();
+    F.model=g.scene;F.clips=g.animations||[];scene.add(F.model);F.model.updateMatrixWorld(true);
+    F.bones=new THREE.SkeletonHelper(F.model);F.bones.visible=$('fxBones').checked;scene.add(F.bones);
+    const bb=new THREE.Box3().setFromObject(F.model);if(!bb.isEmpty()){const c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length()||1;
+      ctl.target.copy(c);cam.position.copy(c).add(new THREE.Vector3(.7,.45,1).normalize().multiplyScalar(sz*1.25));cam.near=sz/200;cam.far=sz*60;cam.updateProjectionMatrix();
+      grid.scale.setScalar(Math.max(sz/6,0.2));grid.position.y=bb.min.y}
+    F.mixer=new THREE.AnimationMixer(F.model);$('fxBar').hidden=false;$('fxEmpty').hidden=true;playClip(play??0)}
+  catch(e){if(tk===F.token)toast('แสดงตัวอย่างไม่ได้: '+errMsg(e))}}
+function playClip(i){if(!F.mixer)return;F.mixer.stopAllAction();const c=F.clips[i];F.clip=c?i:-1;
+  if(c){F.mixer.clipAction(c).play();F.playing=true}
+  $('fxClip').textContent=c?`▶ [${i}] ${c.name||'(ไม่มีชื่อ)'} · ${c.duration.toFixed(2)} วิ`:(F.clips.length?'—':'ไม่มี Animation');$('fxPlay').textContent=F.playing?'⏸':'▶';renderList()}
+$('fxPlay').onclick=()=>{F.playing=!F.playing;$('fxPlay').textContent=F.playing?'⏸':'▶'};
+$('fxBones').onchange=e=>{if(F.bones)F.bones.visible=e.target.checked};
+$$('[data-fxv]').forEach(b=>b.onclick=()=>{if(b.disabled)return;F.view=b.dataset.fxv;$$('[data-fxv]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(F.view==='fixed'&&F.res)preview(F.res.glb,0);else if(F.ab)preview(F.ab,[...F.sel][0]??0)});
+/* load a file */
+async function openFile(name,ab){
+  F.name=name;F.ab=ab;F.res=null;F.view='orig';$('fxResult').innerHTML='';$('fxLog').textContent='';
+  $$('[data-fxv]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.fxv==='orig');if(x.dataset.fxv==='fixed')x.disabled=true});
+  $('fxName').textContent=name;$('fxFileInfo').textContent=`${name} · ${(ab.byteLength/1048576).toFixed(2)} MB`;
+  try{F.ctx=GF.open(ab)}catch(e){F.ctx=null;['fxArmBox','fxAnimBox','fxRunBox'].forEach(id=>$(id).hidden=true);
+    $('fxFileInfo').innerHTML=`<b style="color:var(--em)">แก้ไฟล์นี้ไม่ได้:</b> ${esc(errMsg(e))}`;$('fxSrc').hidden=false;preview(ab,0);return}
+  const c=F.ctx,eu=new THREE.Euler().setFromQuaternion(new THREE.Quaternion(...c.Pq)),deg=v=>(v*180/Math.PI).toFixed(1).replace(/\.0$/,'')+'°';
+  $('fxArmBox').hidden=false;$('fxAnimBox').hidden=false;$('fxRunBox').hidden=false;$('fxSrc').hidden=false;
+  $('fxArmChip').textContent=c.identity?'ปกติอยู่แล้ว':'ต้องแก้';$('fxArmChip').className='fxchip '+(c.identity?'ok':'bad');
+  $('fxArm').innerHTML=`<span>Scale</span><b>${+c.s.toPrecision(6)}</b><span>Rotation</span><b>X ${deg(eu.x)} · Y ${deg(eu.y)} · Z ${deg(eu.z)}</b><span>Translation</span><b>${c.Pt.map(v=>+v.toFixed(4)).join(', ')}</b><span>กระดูก</span><b>${c.joints.size} ชิ้น · Animation ${c.anims.length} ท่า</b>`;
+  $('fxArmNote').innerHTML=(c.identity?'Armature เป็น Scale 1, Rotation 0 อยู่แล้ว — ไม่ต้องอบค่า ถ้าจะตัดท่าที่ไม่ต้องการออก เลือกท่าแล้วกดแก้ไฟล์ได้':'จะอบค่าเหล่านี้ลงใน Bone, Animation และ Inverse Bind Matrix แล้วตั้ง Armature เป็นค่าเริ่มต้น (Scale 1, Rotation 0) โดยไม่แตะ Mesh')+(c.warnings.length?'<br><b style="color:var(--em)">คำเตือน:</b> '+c.warnings.map(esc).join(' · '):'');
+  F.want=null;applySuggest();preview(ab,[...F.sel][0]??0)}
+function applySuggest(){const sg=GF.suggest(F.ctx,F.name,F.want);F.sel=new Set(sg.keep);
+  $('fxReason').textContent=sg.reason;$('fxReason').className='fxreason'+(sg.unsure?' unsure':'');F.sug=sg;renderWant();renderList()}
+function renderWant(){$('fxWant').innerHTML=`<button data-want="" aria-pressed="${!F.want}">อัตโนมัติ (ชื่อไฟล์)</button>`+GF.MOVES.map(m=>`<button data-want="${esc(m.th)}" aria-pressed="${F.want===m.th}">${esc(m.th)}</button>`).join('')}
+function viewOrig(){if(F.view==='orig')return false;F.view='orig';$$('[data-fxv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fxv==='orig'));preview(F.ab,[...F.sel][0]??0);return true}
+$('fxWant').addEventListener('click',e=>{const b=e.target.closest('[data-want]');if(!b||!F.ctx)return;F.want=b.dataset.want||null;applySuggest();const f=[...F.sel][0];if(!viewOrig()&&f!=null)playClip(f)});
+function renderList(){if(!F.ctx){$('fxList').innerHTML='';return}const fixedView=F.view==='fixed'&&F.res;
+  const rows=fixedView?F.res.outAnims.map(a=>({...a,src:F.res.kept[a.i]})):F.ctx.anims;
+  if(!rows.length){$('fxList').innerHTML='<p class="mu" style="margin:0">ไฟล์นี้ไม่มี Animation — จะแก้เฉพาะ Armature</p>';return}
+  $('fxList').innerHTML=rows.map(a=>{const orig=fixedView?F.ctx.anims[a.src]:a,st=orig.stats,kind=GF.guessKind(orig),byName=(GF.MOVES.find(m=>m.re.test(orig.name||''))||{}).th;
+    const on=fixedView||F.sel.has(a.i);
+    return `<div class="fxrow${on?' on':''}" data-ai="${a.i}">${fixedView?'<span></span>':`<input type="checkbox" ${on?'checked':''} aria-label="เก็บท่า ${a.i}">`}<button class="pl" aria-pressed="${F.clip===a.i}" title="ดูท่านี้">${F.clip===a.i&&F.playing?'⏸':'▶'}</button>
+      <span class="nm"><b>[${fixedView?a.i:a.i}] ${esc(orig.name||'(ไม่มีชื่อ)')}</b><small>${orig.dur.toFixed(2)} วิ${st?` · ความสูง root ${st.hmin.toFixed(2)}–${st.hmax.toFixed(2)} ม. · เคลื่อนที่ ${st.travel.toFixed(2)} ม. · ${st.speed.toFixed(2)} ม./วิ`:''}</small></span>
+      <span class="fxtags">${byName?`<em class="k">ชื่อ: ${esc(byName)}</em>`:''}${kind?`<em class="k">≈ ${KIND[kind]}</em>`:''}${!fixedView&&orig.dupOf!=null?`<em class="d">ซ้ำกับ [${orig.dupOf}]</em>`:''}${fixedView?`<em>จากท่า [${a.src}] เดิม</em>`:''}</span></div>`}).join('')}
+$('fxList').addEventListener('click',e=>{const row=e.target.closest('[data-ai]');if(!row)return;const i=+row.dataset.ai;
+  if(e.target.closest('.pl')){if(F.clip===i){F.playing=!F.playing;$('fxPlay').textContent=F.playing?'⏸':'▶';renderList()}else playClip(i);return}
+  if(F.view==='fixed')return;
+  if(e.target.matches('input[type=checkbox]')){e.target.checked?F.sel.add(i):F.sel.delete(i);row.classList.toggle('on',e.target.checked)}});
+$('fxAll').onclick=()=>{if(!F.ctx)return;F.sel=new Set(F.ctx.anims.map(a=>a.i));viewOrig();renderList()};
+$('fxNoDup').onclick=()=>{if(!F.ctx)return;for(const a of F.ctx.anims)if(a.dupOf!=null)F.sel.delete(a.i);viewOrig();renderList()};
+/* run the fix */
+$('fxRun').onclick=()=>{if(!F.ctx)return;const c=F.ctx;
+  if(c.anims.length&&!F.sel.size){toast('เลือกอย่างน้อย 1 ท่า');return}
+  const keep=c.anims.length?[...F.sel].sort((a,b)=>a-b):null;let r;
+  try{r=GF.fix(F.ab.slice(0),keep&&keep.length===c.anims.length?null:keep)}
+  catch(e){$('fxResult').innerHTML=`<div class="fxres bad"><h3>⛔ หยุด — แก้ไฟล์นี้ไม่ได้</h3><p style="margin:0">${esc(errMsg(e))}</p><p class="mu" style="margin:0">ไม่ได้สร้างไฟล์ใหม่ ไฟล์ต้นฉบับไม่ถูกแก้</p></div>`;return}
+  $('fxLog').textContent=r.log.join('\n');
+  if(r.nothing){F.res=null;$('fxResult').innerHTML=`<div class="fxres ok"><h3>✅ Armature ปกติอยู่แล้ว</h3><p style="margin:0">ไม่ต้องแก้ และไม่ได้สร้างไฟล์ใหม่ (เก็บทุกท่าเหมือนเดิม) — ถ้าต้องการตัดท่าที่ไม่ใช้ออก ให้เอาเครื่องหมายถูกท่านั้นออกแล้วกดอีกครั้ง</p></div>`;return}
+  const ok=r.verifyOk&&r.animOk,dropped=c.anims.filter(a=>!r.kept.includes(a.i));
+  F.res=ok?r:null;
+  $('fxResult').innerHTML=`<div class="fxres ${ok?'ok':'bad'}"><h3>${ok?'✅ แก้สำเร็จ':'⛔ ตรวจไม่ผ่าน — ไม่ส่งไฟล์'}</h3><ul>
+    <li>อบค่า Armature: Scale ${+c.s.toPrecision(6)} · Rotation ${esc($('fxArm').children[3].textContent)}</li>
+    <li>VERIFY: ต่างจากต้นฉบับสูงสุด ${r.verify.toExponential(2)} ${r.verifyOk?'(OK)':'(PROBLEM!)'}</li>
+    <li>ANIMATION CHECK: ${r.animOk?'OK — ชื่อ เวลา Keyframe และกระดูกเป้าหมายตรงกับต้นฉบับ':'PROBLEM! '+esc(r.problems.join('; '))}</li>
+    <li>เก็บ: ${r.kept.length?r.kept.map(i=>`[${i}] ${esc(c.anims[i].name||'-')}`).join(', '):'(ไม่มี Animation)'}</li>
+    ${dropped.length?`<li>ตัดออก: ${dropped.map(a=>`[${a.i}] ${esc(a.name||'-')}`).join(', ')}</li>`:''}
+    ${r.droppedConst?`<li>ตัด channel คงที่บน Armature ที่ซ้ำซ้อน ${r.droppedConst} อัน</li>`:''}</ul>
+    ${ok?`<div class="row"><button class="pri" id="fxDl"><svg class="i"><use href="#i-down"/></svg>ดาวน์โหลด GLB</button><button id="fxSave"><svg class="i"><use href="#i-cloud"/></svg>บันทึกลงคลัง</button></div>
+    <p class="mu" style="margin:0">ทดสอบใน Blender: ซีนเปล่า → File → Import → glTF 2.0 → Armature ควรได้ Scale 1, Rotation 0 และเล่นท่าที่เลือก · ยังไม่ได้ทดสอบใน Blender จริง และการเดาท่าจากตัวเลขเป็นการประมาณ</p>`:''}</div>`;
+  if(ok){$$('[data-fxv]').forEach(x=>{if(x.dataset.fxv==='fixed')x.disabled=false});$('fxDl').onclick=()=>save(outName(),new Blob([r.glb],{type:'model/gltf-binary'}));
+    $('fxSave').onclick=async()=>{if(!authed()){toast('เชื่อม Google Drive ก่อน');return}const b=$('fxSave');b.disabled=true;
+      try{const x=await importGLB(outName().replace(/\.glb$/i,''),r.glb.slice(0),{});if(x)toast(`บันทึก “${x.a.name}” ลงคลังแล้ว ใช้ในสร้างแมพและทำไอคอนได้`)}finally{b.disabled=false}};
+    $$('[data-fxv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fxv==='fixed'));F.view='fixed';preview(r.glb,0);toast('แก้ไฟล์สำเร็จ — กำลังแสดงไฟล์ที่แก้แล้ว')}
+  renderList()};
+const outName=()=>F.name.replace(/\.glb$/i,'')+'_fixed.glb';
+/* inputs */
+$('fxFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)openFile(f.name,await f.arrayBuffer())};
+['dragenter','dragover'].forEach(ev=>vp.addEventListener(ev,e=>{e.preventDefault();vp.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>vp.addEventListener(ev,e=>{e.preventDefault();vp.classList.remove('over')}));
+vp.addEventListener('drop',async e=>{const f=[...e.dataTransfer.files].find(x=>/\.glb$/i.test(x.name));if(f)openFile(f.name,await f.arrayBuffer());else toast('รองรับเฉพาะไฟล์ .glb')});
+$('fxFromLib').onclick=()=>{pickFor='fix';$('pkSearch').value='';renderPickList();$('ovPick').hidden=false};
+$('fxBack').onclick=goStudio;$('fxTheme').onclick=openTheme;
+fxPickHook=async a=>{try{toast('กำลังโหลด '+a.name+'…');await ensureLoaded(a);if(!a.buf)throw new Error('โหลดไฟล์ไม่ได้');openFile(a.name+'.glb',a.buf.slice(0))}catch(e){toast(errMsg(e))}};
+}
 /* ================= boot ================= */
 (async()=>{
   setCw(P.cw||112);mtab('lib');rtab('insp');gz('translate');
