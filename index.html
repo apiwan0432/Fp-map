@@ -301,6 +301,9 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
       <div class="vseg" data-k="shade"><button data-v="tex">พื้นผิว</button><button data-v="solid">Solid</button><button data-v="wire">โครงลวด</button></div>
       <span class="lb">ตารางบนพื้น</span>
       <div class="vseg" data-k="gridSub"><button data-v="0">ปิด</button><button data-v="1">หยาบ</button><button data-v="2">ปกติ</button><button data-v="4">ถี่</button><button data-v="8">ถี่มาก</button></div>
+      <span class="lb">สีเส้นตาราง</span>
+      <div class="vcol" id="vCol"><button data-gc="#2b1d24" style="--c:#2b1d24" title="เข้ม"></button><button data-gc="#ffffff" style="--c:#ffffff" title="ขาว"></button><button data-gc="#49c6ff" style="--c:#49c6ff" title="ฟ้า"></button><button data-gc="#6dff6a" style="--c:#6dff6a" title="เขียว"></button><button data-gc="#ffe14d" style="--c:#ffe14d" title="เหลือง"></button><button data-gc="#ff8a3d" style="--c:#ff8a3d" title="ส้ม"></button><button data-gc="#ff4fd8" style="--c:#ff4fd8" title="ชมพู"></button><label class="vcust" title="เลือกสีเอง"><input type="color" id="vColIn" aria-label="เลือกสีเส้นเอง"></label></div>
+      <label class="vrow">ความเข้มเส้น<input type="range" id="vAlpha" min="0.1" max="1" step="0.05"></label>
       <label class="vrow">ขนาดช่องใหญ่<select id="vGrid"><option>0.25</option><option>0.5</option><option>1</option><option>2</option><option>4</option><option>5</option><option>10</option></select>ม.</label>
     </div>
     <div class="hint glass" id="hint"></div>
@@ -474,6 +477,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
   <tr><td>พรีวิว</td><td>ปุ่ม ▶ ด้านบน: ดูแมพเต็มจอ · หมุนรอบ · Isometric (หมุนทีละ 90° ด้วย ⟲ ⟳) · มุมบน · เดินเล่น</td></tr>
   <tr><td>เดินเล่น</td><td>มือถือ: จอยซ้ายล่างเดิน · ลากจอหมุนกล้อง · ปุ่มกระโดด/วิ่ง/มุมมอง · คอม: WASD Space Shift V · เกิดที่ “จุดเกิด” · ตั้งตัวผู้เล่นและขนาดแมพในแท็บ ฉาก</td></tr>
   <tr><td>มุมมอง</td><td>ปุ่มเลเยอร์มุมขวาบนของจอ: พื้นหลัง (ท้องฟ้าแมพ / Studio ขาว / เทา / มืด) · การแสดงผล พื้นผิว / Solid / โครงลวด · ความถี่ตารางและขนาดช่อง</td></tr>
+  <tr><td>วางโมเดล</td><td>แตะจุดที่จะวาง 1 ครั้งเพื่อดูตัวอย่าง แล้วแตะจุดเดิมอีกครั้งเพื่อยืนยัน (ปิดได้ที่ปุ่ม “แตะ 2 ครั้งเพื่อวาง”) · สร้างโปรเจกต์ใหม่ก็ต้องแตะ 2 ครั้ง</td></tr>
   <tr><td>W E R</td><td>ย้าย · หมุน · ย่อขยาย ด้วย Gizmo · G เปิด/ปิด Snap</td></tr>
   <tr><td>Ctrl Z / Y</td><td>ย้อนกลับ / ทำซ้ำ (รวมการปั้นพื้น)</td></tr>
   <tr><td>Ctrl D · Del · F</td><td>ทำสำเนา · ลบ · โฟกัส</td></tr>
@@ -904,6 +908,17 @@ input:not([type=range]):not([type=checkbox]):not([type=color]):focus,select:focu
 ::-webkit-scrollbar-thumb{background:var(--grip);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
 @media (prefers-reduced-motion:reduce){.md{animation:none}}
 </style>
+<style>
+.vcol{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vcol button{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:var(--c)!important;border:2px solid var(--ln);box-shadow:none!important}
+.vcol button[aria-pressed=true]{outline:2px solid var(--em);outline-offset:2px}
+.vcust{display:grid}.vcust input{width:36px;height:28px;padding:1px;border-radius:8px;cursor:pointer}
+.vrow input[type=range]{flex:1}
+.pendtag{font:600 12.5px "Chakra Petch",Sarabun,sans-serif;color:var(--onem);background:var(--em);border-radius:8px;padding:3px 9px;white-space:nowrap;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.armed{position:relative;border-color:var(--em)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 30%,transparent)!important}
+.armed::after{content:'แตะอีกครั้งเพื่อยืนยัน';position:absolute;right:6px;bottom:6px;font:600 11px "Chakra Petch",Sarabun,sans-serif;background:var(--em);color:var(--onem);padding:2px 8px;border-radius:8px;pointer-events:none}
+</style>
 <canvas id="snowfx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1092,7 +1107,8 @@ const Store={mode:'drive',onProg:null,
 /* ================= settings ================= */
 const DEF={grid:1,rotSnap:15,sky:'#2b1e2c',ground:'#7a5443',fog:0.006,sunI:2.6,amb:0.8,sunAz:35,sunEl:40,showGrid:true,showT:true,playerAsset:'',playerH:1.8};
 let S={...DEF};
-const P={snap:true,space:'world',cw:112,place:{align:false},scatter:{spacing:2.5,smin:0.7,smax:1.4,rot:true,align:true},brush:{tool:'raise',size:8,str:6},bg:'sky',shade:'tex',gridSub:4,...(lsGet('tfp-prefs')||{})};
+const P={snap:true,space:'world',cw:112,place:{align:false},scatter:{spacing:2.5,smin:0.7,smax:1.4,rot:true,align:true},brush:{tool:'raise',size:8,str:6},bg:'sky',shade:'tex',gridSub:4,gridColor:'#2b1d24',gridAlpha:.55,...(lsGet('tfp-prefs')||{})};
+if(P.place.confirm===undefined)P.place.confirm=true;
 const savePrefs=()=>lsSet('tfp-prefs',P);
 
 /* ================= three ================= */
@@ -1118,13 +1134,20 @@ new ResizeObserver(()=>{const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)retur
 /* ================= terrain ================= */
 const T={size:160,res:128,h:new Float32Array(129*129),mesh:null};
 /* ground grid: a major line every grid cell, finer lines inside it (density is a viewport preference) */
-const gridCv=document.createElement('canvas');gridCv.width=gridCv.height=256;
-const gridTex=new THREE.CanvasTexture(gridCv);gridTex.wrapS=gridTex.wrapT=THREE.RepeatWrapping;gridTex.colorSpace=THREE.SRGBColorSpace;gridTex.anisotropy=8;
-function drawGrid(sub){const g=gridCv.getContext('2d'),N=256;sub=Math.max(1,sub|0);g.fillStyle='#fff';g.fillRect(0,0,N,N);
-  if(sub>1){g.strokeStyle=sub>=8?'rgba(60,40,60,.13)':'rgba(60,40,60,.2)';g.lineWidth=sub>=8?1.4:1.8;g.beginPath();
-    for(let k=1;k<sub;k++){const p=k*N/sub;g.moveTo(p,0);g.lineTo(p,N);g.moveTo(0,p);g.lineTo(N,p)}g.stroke()}
-  g.strokeStyle='rgba(60,40,60,.46)';g.lineWidth=5;g.strokeRect(0,0,N,N);gridTex.needsUpdate=true}
-drawGrid(P.gridSub||4);
+const gridCv=document.createElement('canvas');gridCv.width=gridCv.height=512;
+const gridTex=new THREE.CanvasTexture(gridCv);gridTex.wrapS=gridTex.wrapT=THREE.RepeatWrapping;gridTex.colorSpace=THREE.SRGBColorSpace;gridTex.anisotropy=16;
+/* 3 fine lines for every step of the chosen density; every 3rd line is a little stronger so the cell structure stays readable */
+/* the grid is drawn white on transparent and tinted by the material, so any line colour works on any ground */
+function drawGrid(sub){const g=gridCv.getContext('2d'),N=512,base=Math.max(1,sub|0),n=base*3;g.clearRect(0,0,N,N);
+  const fine=n>=12?.38:.5,mid=n>=12?.7:.85;
+  g.lineWidth=n>=24?1.4:1.8;g.strokeStyle=`rgba(255,255,255,${fine})`;g.beginPath();
+  for(let k=1;k<n;k++){if(k%3===0)continue;const p=k*N/n;g.moveTo(p,0);g.lineTo(p,N);g.moveTo(0,p);g.lineTo(N,p)}g.stroke();
+  if(base>1){g.lineWidth=n>=24?2:2.6;g.strokeStyle=`rgba(255,255,255,${mid})`;g.beginPath();
+    for(let k=3;k<n;k+=3){const p=k*N/n;g.moveTo(p,0);g.lineTo(p,N);g.moveTo(0,p);g.lineTo(N,p)}g.stroke()}
+  g.strokeStyle='#ffffff';g.lineWidth=9;g.strokeRect(0,0,N,N);gridTex.needsUpdate=true}
+const gridMat=new THREE.MeshBasicMaterial({map:gridTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4,toneMapped:false});
+function gridLook(){gridMat.color.set(/^#[0-9a-f]{6}$/i.test(P.gridColor)?P.gridColor:'#2b1d24');gridMat.opacity=clamp(+P.gridAlpha||.55,.05,1)}
+drawGrid(P.gridSub||4);gridLook();
 /* viewport shading: textured (as in the game), solid clay, or wireframe */
 const matcapTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(98,82,6,128,128,134);
   r.addColorStop(0,'#ffffff');r.addColorStop(.32,'#e9e5ec');r.addColorStop(.72,'#a49eab');r.addColorStop(1,'#56515f');g.fillStyle=r;g.fillRect(0,0,256,256);
@@ -1134,10 +1157,10 @@ const wireMat=new THREE.MeshBasicMaterial({color:0x8798b4,wireframe:true});
 const tSolid=new THREE.MeshMatcapMaterial({matcap:matcapTex,color:0xd9d2c7});
 const tWire=new THREE.MeshBasicMaterial({color:0x6c7c96,wireframe:true});
 const MAT0=new WeakMap();
-function shadeObj(o){const mode=P.shade||'tex';o.traverse(m=>{if(!m.isMesh)return;if(!MAT0.has(m))MAT0.set(m,m.material);const orig=MAT0.get(m),see=[].concat(orig).some(x=>x&&x.transparent);
+function shadeObj(o){const mode=P.shade||'tex';o.traverse(m=>{if(!m.isMesh)return;if(!MAT0.has(m))MAT0.set(m,m.material);const orig=MAT0.get(m),see=[].concat(orig).some(x=>x&&(x.transparent||x.wireframe));
   m.material=mode==='solid'&&!see?solidMat:mode==='wire'?wireMat:orig})}
 const terrainMat=()=>P.shade==='solid'?tSolid:P.shade==='wire'?tWire:tMat;
-function applyShade(){for(const o of objects.values())shadeObj(o);if(T.mesh)T.mesh.material=terrainMat()}
+function applyShade(){for(const o of objects.values())shadeObj(o);if(T.mesh){T.mesh.material=terrainMat();if(T.grid)T.grid.visible=!!S.showGrid&&P.shade!=='wire'}}
 /* viewport background: the map's own sky, or a neutral studio backdrop */
 const BG={white:['#ffffff','#dde2ea'],gray:['#cfd2d8','#8f949e'],dark:['#2c2f36','#0d0e11']},bgTexC={};
 function bgTex(k){if(bgTexC[k])return bgTexC[k];const c=document.createElement('canvas');c.width=4;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
@@ -1147,7 +1170,9 @@ function buildTerrain(){
   if(T.mesh){scene.remove(T.mesh);T.mesh.geometry.dispose()}
   const g=new THREE.PlaneGeometry(T.size,T.size,T.res,T.res).rotateX(-Math.PI/2);
   g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3),3));
-  T.mesh=new THREE.Mesh(g,terrainMat());T.mesh.receiveShadow=true;T.mesh.name='Terrain';scene.add(T.mesh);syncTerrain();styleTerrain();
+  T.mesh=new THREE.Mesh(g,terrainMat());T.mesh.receiveShadow=true;T.mesh.name='Terrain';
+  T.grid=new THREE.Mesh(g,gridMat);T.grid.raycast=()=>{};T.grid.renderOrder=1;T.grid.name='Grid';T.mesh.add(T.grid);
+  scene.add(T.mesh);syncTerrain();styleTerrain();
 }
 const cBase=new THREE.Color(),cRock=new THREE.Color(),cTmp=new THREE.Color();
 function syncTerrain(){
@@ -1159,7 +1184,7 @@ function syncTerrain(){
     cTmp.copy(cBase).multiplyScalar(l).lerp(cRock,m*.75);col.array[i*3]=cTmp.r;col.array[i*3+1]=cTmp.g;col.array[i*3+2]=cTmp.b}
   col.needsUpdate=true;
 }
-function styleTerrain(){tMat.map=S.showGrid?gridTex:null;tSolid.map=tMat.map;tSolid.needsUpdate=true;T.mesh.material=terrainMat();gridTex.repeat.set(T.size/S.grid,T.size/S.grid);tMat.needsUpdate=true;T.mesh.visible=S.showT}
+function styleTerrain(){T.mesh.material=terrainMat();gridTex.repeat.set(T.size/S.grid,T.size/S.grid);if(T.grid)T.grid.visible=!!S.showGrid&&P.shade!=='wire';T.mesh.visible=S.showT}
 function heightAt(x,z){const n=T.res+1,cell=T.size/T.res,fx=clamp((x+T.size/2)/cell,0,T.res),fz=clamp((z+T.size/2)/cell,0,T.res);
   const i=Math.min(Math.floor(fx),T.res-1),j=Math.min(Math.floor(fz),T.res-1),u=fx-i,v=fz-j,h=T.h;
   return (h[j*n+i]*(1-u)+h[j*n+i+1]*u)*(1-v)+(h[(j+1)*n+i]*(1-u)+h[(j+1)*n+i+1]*u)*v}
@@ -1266,8 +1291,8 @@ function applyHist(s){
     o.name=r.name;o.position.fromArray(r.p);o.rotation.set(...r.r.map(d=>d*DEG));o.scale.fromArray(r.s);o.visible=r.visible!==false;Object.assign(o.userData,{tag:r.tag,props:r.props||{},locked:!!r.locked})}
   select(objects.has(sel)?sel:null);refresh();dirty();
 }
-function undo(){if(!past.length)return toast('ไม่มีอะไรให้ย้อน');future.push(last);last=past.pop();applyHist(last)}
-function redo(){if(!future.length)return;past.push(last);last=future.pop();applyHist(last)}
+function undo(){if(!past.length)return toast('ไม่มีอะไรให้ย้อน');future.push(last);last=past.pop();applyHist(last);toast(`ย้อนกลับแล้ว · ย้อนได้อีก ${past.length} ครั้ง`)}
+function redo(){if(!future.length)return toast('ไม่มีอะไรให้ทำซ้ำ');past.push(last);last=future.pop();applyHist(last);toast(`ทำซ้ำแล้ว · เหลืออีก ${future.length} ครั้ง`)}
 
 /* ================= selection, modes, ghost ================= */
 function select(id){
@@ -1278,6 +1303,7 @@ function select(id){
 }
 const HINT={select:'คลิกเพื่อเลือก · ลากลูกศรเพื่อย้าย · ดับเบิลคลิกในรายการเพื่อโฟกัส',place:'คลิกบนพื้นหรือบนโมเดลเพื่อวาง · [ ] หมุน · Esc กลับโหมดเลือก',scatter:'กดลากเพื่อโปรย · คลิกขวาลากเพื่อเลื่อนกล้อง',terrain:'กดลากเพื่อปั้น · Shift ค้าง = กลับด้าน · [ ] ขนาดแปรง · คลิกขวาลากเพื่อเลื่อนกล้อง'};
 function setMode(m){
+  pend=null;
   if((m==='place'||m==='scatter')&&!active){toast('เลือกโมเดลจากคลังก่อน');m='select'}
   mode=m;$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   $('#hint').textContent=HINT[m];ring.visible=false;
@@ -1303,7 +1329,7 @@ const rootOf=o=>{while(o&&o.parent!==world)o=o.parent;return o};
 function shown(o){for(;o;o=o.parent)if(!o.visible)return false;return true}
 function hitSurface(skip,terrainOnly){
   const t=terrainOnly?[T.mesh]:[world,T.mesh];
-  for(const h of ray.intersectObjects(t,true)){if(!h.object.isMesh||h.object.material.wireframe||!shown(h.object))continue;if(skip&&h.object!==T.mesh&&skip.has(rootOf(h.object)))continue;
+  for(const h of ray.intersectObjects(t,true)){const om=h.object===T.mesh?tMat:(MAT0.get(h.object)||h.object.material);if(!h.object.isMesh||[].concat(om).some(x=>x&&x.wireframe)||!shown(h.object))continue;if(skip&&h.object!==T.mesh&&skip.has(rootOf(h.object)))continue;
     const n=h.face?h.face.normal.clone().transformDirection(h.object.matrixWorld):UP.clone();if(n.y<0)n.negate();return{point:h.point,normal:n,terrain:h.object===T.mesh}}
   if(terrainOnly)return null;const p=new THREE.Vector3();return ray.ray.intersectPlane(UPP,p)?{point:p,normal:UP.clone()}:null;
 }
@@ -1315,6 +1341,13 @@ function poseFor(h,a,s,yawDeg,align,snap){
   const e=new THREE.Euler().setFromQuaternion(q);return{p:p.toArray().map(r3),r:[e.x,e.y,e.z].map(v=>r3(v/DEG))}
 }
 function uniqueName(base){const names=new Set([...objects.values()].map(o=>o.name));let i=1;while(names.has(`${base}_${i}`))i++;return `${base}_${i}`}
+let pend=null;
+function cancelPend(){pend=null;if(ghost)ghost.visible=false;renderCtx()}
+function tryPlace(h,e){if(!h)return;
+  if(!P.place.confirm){place(h);return}
+  const near=pend&&Math.hypot(e.clientX-pend.x,e.clientY-pend.y)<(e.pointerType==='touch'?40:24);
+  if(near){const ph=pend.h;pend=null;place(ph);if(ghost)ghost.visible=e.pointerType!=='touch';renderCtx();return}
+  const first=!pend;pend={h,x:e.clientX,y:e.clientY};moveGhost(h);renderCtx();if(first)toast('แตะอีกครั้งที่จุดเดิมเพื่อยืนยันการวาง')}
 function place(h){
   const a=lib.get(active);if(!a||!h)return;const pose=poseFor(h,a,1,yaw,P.place.align,true);const id=rid('o');
   createObject({id,name:uniqueName(a.name),asset:a.id,tag:a.tag||'prop',...pose,s:[1,1,1]});commit();select(id);
@@ -1361,17 +1394,17 @@ cv.addEventListener('pointermove',e=>{
   if(PV.on)return;
   if(painting)return paintAt(e);
   if(mode==='terrain'&&(sc.on||e.pointerType!=='touch')){setRay(e);const h=hitSurface(null,true);if(h){if(sc.on)sc.pt=h.point.clone();else sc.pt=null;placeRing(h.point)}else if(!sc.on)ring.visible=false;return}
-  if(mode==='place'&&ghost&&e.pointerType!=='touch'){setRay(e);const h=hitSurface();moveGhost(h)}
+  if(mode==='place'&&ghost&&e.pointerType!=='touch'&&!pend){setRay(e);const h=hitSurface();moveGhost(h)}
 });
 function moveGhost(h){if(!h||!ghost)return;const pose=poseFor(h,lib.get(active),1,yaw,P.place.align,true);ghost.position.fromArray(pose.p);ghost.rotation.set(...pose.r.map(d=>d*DEG));ghost.visible=true}
-cv.addEventListener('pointerleave',()=>{if(ghost)ghost.visible=false;if(!sc.on)ring.visible=false});
+cv.addEventListener('pointerleave',()=>{if(ghost&&!pend)ghost.visible=false;if(!sc.on)ring.visible=false});
 function endStroke(){if(painting){painting=false;orbit.enabled=true;if(stroke.size)commit();return true}if(sc.on){sc.on=false;orbit.enabled=true;sc.pt=null;commit(true);return true}return false}
 window.addEventListener('pointerup',e=>{
   if(PV.on)return;
   if(endStroke()){down=null;if(e.pointerType==='touch')ring.visible=false;return}
   if(!down)return;const d=down;down=null;
   if(e.target!==cv||d.axis||Math.hypot(e.clientX-d.x,e.clientY-d.y)>6||e.button!==0)return;
-  setRay(e);if(mode==='place')place(hitSurface());else if(mode==='select'){const o=pick();select(o?o.userData.mapId:null)}
+  setRay(e);if(mode==='place')tryPlace(hitSurface(),e);else if(mode==='select'){const o=pick();select(o?o.userData.mapId:null)}
 });
 tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value)commit()});
 tc.addEventListener('objectChange',()=>fillInspector());
@@ -1465,7 +1498,7 @@ function renderCtx(){
   const tog=(k,label)=>{const v=k.split('.').reduce((o,x)=>o[x],P);return `<button class="tog" data-tog="${k}" aria-pressed="${!!v}">${label}</button>`};
   let h='';
   if(mode==='select')h=`<span class="mu">${sel?'':'เลือกวัตถุเพื่อแก้ไข · '}Gizmo</span><button class="tog" id="cSpace">${P.space==='world'?'แกน World':'แกน Local'}</button><button class="tog" id="cDrop"${sel?'':' disabled'}>วางลงพื้น</button>`;
-  else if(mode==='place')h=`${ast}<span class="seg"><button data-yaw="-1" aria-label="หมุนซ้าย">⟲</button><button disabled style="opacity:1;min-width:48px">${yaw}°</button><button data-yaw="1" aria-label="หมุนขวา">⟳</button></span>${tog('place.align','เอียงตามพื้น')}`;
+  else if(mode==='place')h=`${ast}<span class="seg"><button data-yaw="-1" aria-label="หมุนซ้าย">⟲</button><button disabled style="opacity:1;min-width:48px">${yaw}°</button><button data-yaw="1" aria-label="หมุนขวา">⟳</button></span>${tog('place.align','เอียงตามพื้น')}${tog('place.confirm','แตะ 2 ครั้งเพื่อวาง')}${pend?'<span class="pendtag">แตะจุดเดิมอีกครั้งเพื่อวาง</span><button class="tog" id="cPendX">ยกเลิก</button>':''}`;
   else if(mode==='scatter')h=`${ast}<label>ห่าง<input type="number" min="0.2" step="0.5" data-pref="scatter.spacing" value="${P.scatter.spacing}"></label><label>สเกล<input type="number" min="0.05" step="0.1" data-pref="scatter.smin" value="${P.scatter.smin}">–<input type="number" min="0.05" step="0.1" data-pref="scatter.smax" value="${P.scatter.smax}"></label>${tog('scatter.rot','สุ่มทิศ')}${tog('scatter.align','เอียงตามพื้น')}`;
   else h=`<span class="seg">${BRUSH.map(([k,l])=>`<button data-brush="${k}" aria-pressed="${P.brush.tool===k}">${l}</button>`).join('')}</span><label>ขนาด<input type="range" min="1" max="40" step="0.5" data-pref="brush.size" value="${P.brush.size}"></label><label>แรง<input type="range" min="0.5" max="20" step="0.5" data-pref="brush.str" value="${P.brush.str}"></label>`;
   $('#ctx').innerHTML=h;
@@ -1474,11 +1507,12 @@ const setPath=(o,k,v)=>{const ks=k.split('.');let t=o;while(ks.length>1)t=t[ks.s
 $('#ctx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='cSpace'){P.space=P.space==='world'?'local':'world';tc.setSpace(P.space);savePrefs();renderCtx()}
   else if(b.id==='cDrop')dropToGround();
+  else if(b.id==='cPendX')cancelPend();
   else if(b.dataset.yaw)spinYaw(+b.dataset.yaw*(P.snap?S.rotSnap:15));
-  else if(b.dataset.tog){const k=b.dataset.tog;setPath(P,k,!k.split('.').reduce((o,x)=>o[x],P));savePrefs();renderCtx()}
+  else if(b.dataset.tog){const k=b.dataset.tog;setPath(P,k,!k.split('.').reduce((o,x)=>o[x],P));savePrefs();if(k==='place.confirm')pend=null;renderCtx()}
   else if(b.dataset.brush){P.brush.tool=b.dataset.brush;savePrefs();renderCtx()}});
 $('#ctx').addEventListener('input',e=>{const k=e.target.dataset.pref;if(!k)return;const v=parseFloat(e.target.value);if(!(v>0))return;setPath(P,k,v);savePrefs()});
-function spinYaw(d){yaw=((yaw+d)%360+360)%360;if(mode==='place')renderCtx()}
+function spinYaw(d){yaw=((yaw+d)%360+360)%360;if(pend)moveGhost(pend.h);if(mode==='place')renderCtx()}
 
 /* ================= UI: outliner ================= */
 function renderOutliner(){
@@ -1563,15 +1597,18 @@ function toggleSnap(){P.snap=!P.snap;savePrefs();applySettings();toast(P.snap?`S
 $('#bSnap').onclick=toggleSnap;$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
 $('#bFocus').onclick=focus;$('#bHome').onclick=homeCam;
 $('#bTop').onclick=()=>{const c=orbit.target.clone();camera.position.set(c.x,c.y+T.size*.6,c.z+0.01)};
+/* the physical key (e.code), so Ctrl+Z / Q / W … still work while the keyboard is set to Thai */
+function keyOf(e){const c=e.code||'';if(c.startsWith('Key'))return c.slice(3).toLowerCase();if(c.startsWith('Digit'))return c.slice(5);if(c==='BracketLeft')return '[';if(c==='BracketRight')return ']';if(c==='Space')return ' ';return(e.key||'').toLowerCase()}
 window.addEventListener('keydown',e=>{
   if(PV.on){if(e.key==='Escape'){if($('.ov:not([hidden])'))return;W.on?pvView('orbit'):pvExit()}return}
   if((APP!=='map'||!$('#menu').hidden)&&!$('.ov:not([hidden])'))return;
   if(e.key==='Shift')shiftDown=true;
-  if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  const fld=e.target.closest&&e.target.closest('input,textarea,select');
+  if(fld){const typing=fld.tagName==='TEXTAREA'||(fld.tagName==='INPUT'&&/^(text|search|email|url|password)$/.test(fld.type||'text'));if(typing||!(e.ctrlKey||e.metaKey))return}
   if($('.ov:not([hidden])')&&e.key!=='Escape')return;
-  const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
-  if(k==='escape'){const ov=$('.ov:not([hidden])');if(ov){ov.hidden=true;return}if(mode!=='select')setMode('select');else select(null);return}
-  if(c&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(c&&k==='y'){e.preventDefault();redo()}
+  const k=keyOf(e),c=e.ctrlKey||e.metaKey;
+  if(k==='escape'){const ov=$('.ov:not([hidden])');if(ov){ov.hidden=true;return}if(pend){cancelPend();return}if(mode!=='select')setMode('select');else select(null);return}
+  if(c&&k==='z'){e.preventDefault();if(e.repeat)return;e.shiftKey?redo():undo()}else if(c&&k==='y'){e.preventDefault();if(e.repeat)return;redo()}
   else if(c&&k==='d'){e.preventDefault();duplicate()}
   else if(c)return;
   else if(k==='delete'||k==='backspace')del();
@@ -1674,7 +1711,7 @@ async function renderMaps(){
 }
 
 $('#ovMaps').addEventListener('click',async e=>{
-  const nb=e.target.closest('[data-new]');if(nb){$('#ovMaps').hidden=true;if(pending)await flush();const kind=nb.dataset.new;await openMapData(newMapData(kind,kind==='crater'?'หลุมอุกกาบาตใหม่':'แมพใหม่'),null);toast('สร้างแมพใหม่แล้ว');return}
+  const nb=e.target.closest('[data-new]');if(nb){if(!confirmTap(nb,'แตะอีกครั้งเพื่อยืนยันสร้างแมพใหม่'))return;$('#ovMaps').hidden=true;if(pending)await flush();const kind=nb.dataset.new;await openMapData(newMapData(kind,kind==='crater'?'หลุมอุกกาบาตใหม่':'แมพใหม่'),null);toast('สร้างแมพใหม่แล้ว');return}
   const row=e.target.closest('[data-m]');if(!row)return;const id=row.dataset.m;
   if(e.target.closest('[data-mo]')){$('#ovMaps').hidden=true;openMap(id)}
   else if(e.target.closest('[data-mr]')){const b=row.querySelector('.nm b');const inp=document.createElement('input');inp.value=b.textContent;b.replaceWith(inp);inp.focus();inp.select();
@@ -1698,7 +1735,7 @@ async function exportAs(kind){
     if(miss.length)toast(`ไม่มีไฟล์ของ: ${miss.join(', ')}`);return save(fname('.zip'),zipSync(files,{level:6}))}
   if(kind==='glb'){toast('กำลังรวมฉาก…');await Promise.all([...new Set([...objects.values()].map(o=>o.userData.asset))].map(id=>ensureLoaded(lib.get(id))));
     const sh=P.shade;if(sh!=='tex'){P.shade='tex';applyShade()}
-    try{const t=T.mesh.clone();t.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96});t.userData={tag:'terrain'};
+    try{const t=T.mesh.clone();t.clear();t.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96});t.userData={tag:'terrain'};
       const buf=await new GLTFExporter().parseAsync(S.showT?[t,world]:[world],{binary:true,onlyVisible:true});
       save(fname('.glb'),new Blob([buf],{type:'model/gltf-binary'}))}
     catch(e){toast('รวม GLB ไม่สำเร็จ: '+errMsg(e))}
@@ -1817,6 +1854,7 @@ $('#suCopy').onclick=async()=>{try{await navigator.clipboard.writeText(location.
 /* ================= viewport view settings (background, shading, grid) ================= */
 function vsetUI(){$$('#vset [data-k]').forEach(g=>{const k=g.dataset.k,v=k==='gridSub'?(S.showGrid?String(P.gridSub||4):'0'):String(P[k]||(k==='bg'?'sky':'tex'));
     g.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});
+  const gc=(P.gridColor||'').toLowerCase();$$('#vCol [data-gc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gc===gc));$('#vColIn').value=/^#[0-9a-f]{6}$/i.test(gc)?gc:'#2b1d24';$('#vAlpha').value=P.gridAlpha??.55;
   const sel=$('#vGrid'),gv=String(S.grid);if(![...sel.options].some(o=>o.value===gv))sel.add(new Option(gv,gv));sel.value=gv}
 function vsetClose(){$('#vset').hidden=true;$('#bView').setAttribute('aria-pressed',false)}
 $('#bView').onclick=()=>{const v=$('#vset');v.hidden=!v.hidden;$('#bView').setAttribute('aria-pressed',!v.hidden);if(!v.hidden)vsetUI()};
@@ -1825,6 +1863,9 @@ $('#vset').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(
   else if(k==='shade'){P.shade=v;savePrefs();applyShade()}
   else if(k==='gridSub'){if(v==='0')S.showGrid=false;else{S.showGrid=true;P.gridSub=+v;savePrefs();drawGrid(+v)}applySettings();fillScene();dirty()}
   vsetUI()});
+$('#vCol').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(!b)return;P.gridColor=b.dataset.gc;savePrefs();gridLook();if(!S.showGrid){S.showGrid=true;applySettings();fillScene();dirty()}vsetUI()});
+$('#vColIn').addEventListener('input',e=>{P.gridColor=e.target.value;savePrefs();gridLook();vsetUI()});
+$('#vAlpha').addEventListener('input',e=>{P.gridAlpha=+e.target.value;savePrefs();gridLook()});
 $('#vGrid').onchange=e=>{const v=parseFloat(e.target.value);if(v>0){S.grid=v;applySettings();fillScene();dirty()}};
 cv.addEventListener('pointerdown',()=>{if(!$('#vset').hidden)vsetClose()});
 /* ================= preview (orbit / isometric / top / walk) ================= */
@@ -1978,10 +2019,10 @@ cv.addEventListener('wheel',e=>{if(!W.on)return;W.dist=clamp(W.dist*(e.deltaY>0?
 $('#wJump').addEventListener('pointerdown',e=>{e.preventDefault();W.jump=true});
 $('#wRun').onclick=e=>{W.run=!W.run;e.currentTarget.setAttribute('aria-pressed',W.run)};
 $('#wCam').onclick=e=>{W.fp=!W.fp;e.currentTarget.setAttribute('aria-pressed',W.fp)};
-window.addEventListener('keydown',e=>{if(!W.on)return;const k=e.key.toLowerCase();
+window.addEventListener('keydown',e=>{if(!W.on)return;const k=keyOf(e);
   if(k===' '){W.jump=true;e.preventDefault()}else if(k==='v'){W.fp=!W.fp;$('#wCam').setAttribute('aria-pressed',W.fp)}
   if(k.startsWith('arrow'))e.preventDefault();W.keys[k]=true});
-window.addEventListener('keyup',e=>{W.keys[e.key.toLowerCase()]=false;if(e.key==='Shift')W.keys.shift=false});
+window.addEventListener('keyup',e=>{W.keys[keyOf(e)]=false;if(e.key==='Shift')W.keys.shift=false});
 window.addEventListener('blur',()=>{W.keys={}});
 
 /* player settings (Scene tab) */
@@ -2013,6 +2054,9 @@ $$('[data-msc]').forEach(b=>b.onclick=()=>scaleMap(+b.dataset.msc));
 $('#mscGo').onclick=()=>{const v=parseFloat($('#mscV').value);if(!(v>0)){toast('ใส่เปอร์เซ็นต์ เช่น 150');return}scaleMap(v/100);$('#mscV').value=100};
 
 /* ================= main menu ================= */
+function confirmTap(b,msg){if(b.dataset.arm==='1'){delete b.dataset.arm;b.classList.remove('armed');return true}
+  $$('.armed').forEach(x=>{x.classList.remove('armed');delete x.dataset.arm});b.dataset.arm='1';b.classList.add('armed');clearTimeout(b._armT);
+  b._armT=setTimeout(()=>{delete b.dataset.arm;b.classList.remove('armed')},4000);toast(msg||'แตะอีกครั้งเพื่อยืนยันการสร้าง');return false}
 function menuShow(){if(PV.on)pvExit();if(pending)flush();$('#menu').hidden=false;renderMenu()}
 function menuHide(){$('#menu').hidden=true}
 async function renderMenu(){
@@ -2031,7 +2075,7 @@ $('#menu').addEventListener('click',async e=>{
   const it=e.target.closest('[data-mid]');
   if(it){const id=it.dataset.mid;if(id===cur.id){menuHide();return}it.disabled=true;await openMap(id);it.disabled=false;return}
   const nb=e.target.closest('[data-mnew]');
-  if(nb){const kind=nb.dataset.mnew;await openMapData(newMapData(kind,kind==='crater'?'หลุมอุกกาบาตใหม่':'แมพใหม่'),null);toast('สร้างโปรเจกต์ใหม่แล้ว — เปลี่ยนชื่อได้ที่ปุ่มชื่อแมพด้านบน');return}
+  if(nb){if(!confirmTap(nb,'แตะอีกครั้งเพื่อยืนยันสร้างโปรเจกต์ใหม่'))return;const kind=nb.dataset.mnew;await openMapData(newMapData(kind,kind==='crater'?'หลุมอุกกาบาตใหม่':'แมพใหม่'),null);toast('สร้างโปรเจกต์ใหม่แล้ว — เปลี่ยนชื่อได้ที่ปุ่มชื่อแมพด้านบน');return}
   if(e.target.closest('#mnDrive'))openAcct();
 });
 $('#mnImport').onclick=()=>$('#fileIn').click();
