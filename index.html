@@ -2,15 +2,16 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('studio-theme'))||'dusk'}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Fallen Planet Map Editor</title>
+<title>Studio — The Fallen Planet</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15121a">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FP Map">
+<meta name="apple-mobile-web-app-title" content="FP Studio">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,20 +22,31 @@
    PICTURE: the live 3D viewport with sculpted crater terrain, framed by a floating tool rail
    COLOUR and TYPE: one dusk-violet night palette in both themes; ember for action, lilac for selection; Chakra Petch (Thai-capable) for UI labels, Sarabun for text
    LAYOUT: top bar; asset browser left, viewport centre, tabs right; under 860px viewport, then tabs and one panel */
-:root{color-scheme:dark;--bg:#0f0d13;--pn:#17141c;--pn2:#1f1b26;--pn3:#2a2533;--ln:#322c3b;--ink:#efeaf4;--mu:#a39bb0;--em:#ff6a3d;--em2:#ff9466;--li:#a99bff;--ok:#6fd3a0;--r:12px}
+:root,:root[data-theme=dusk]{color-scheme:dark;--bg:#0f0d13;--pn:#17141c;--pn2:#1f1b26;--pn3:#2a2533;--ln:#322c3b;--ink:#efeaf4;--mu:#a39bb0;--em:#ff6a3d;--em2:#ff9466;--li:#a99bff;--ok:#6fd3a0;--r:12px;
+ --field:#110f15;--glass:#16131bdd;--dock:#141119;--topA:#1b1721;--topB:#15121a;--th1:#4a3f55;--th2:#2a2432;--th3:#18141d;--bd:#3b3446;--bdh:#5d5469;--hov:#322c3c;--onem:#200c05;--vpbg:#0b0a0e;--shade:#07060acc;--grip:#4b4457;--soft:#2a2432;--mA:#43211f;--mB:#1a1320;--mC:#0d0b11;--chkA:#2b2e35;--chkB:#22252b}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f1f5;--pn:#ffffff;--pn2:#f5f3f8;--pn3:#e9e6ef;--ln:#dcd7e3;--ink:#1d1a22;--mu:#6b6475;--em:#f0532a;--em2:#ff7d52;--li:#6a58ee;--ok:#1d9a60;
+ --field:#ffffff;--glass:#ffffffe6;--dock:#ffffff;--topA:#ffffff;--topB:#f8f7fa;--th1:#ffffff;--th2:#efebf4;--th3:#dcd5e6;--bd:#d3cddb;--bdh:#aca2ba;--hov:#efecf4;--onem:#ffffff;--vpbg:#dedae4;--shade:#1d1a2273;--grip:#c6bfd0;--soft:#f0ecf6;--mA:#ffe3d6;--mB:#f6f3f9;--mC:#ece8f2;--chkA:#dcd9d3;--chkB:#f4f2ee}
+:root[data-theme=sand]{color-scheme:light;--bg:#f4eee5;--pn:#fffdf9;--pn2:#f9f3ea;--pn3:#efe5d6;--ln:#e0d3c0;--ink:#2a2118;--mu:#7a6a56;--em:#d9480f;--em2:#f26f2e;--li:#3a78d4;--ok:#2c9b58;
+ --field:#fffdf9;--glass:#fffdf9e6;--dock:#fffdf9;--topA:#fffdf9;--topB:#f7f0e6;--th1:#fffdf9;--th2:#f2e9dc;--th3:#e3d5c1;--bd:#ddcfba;--bdh:#bba78c;--hov:#f3ebdf;--onem:#ffffff;--vpbg:#e6dccd;--shade:#2a211873;--grip:#d4c5ae;--soft:#f3eadc;--mA:#ffdcc4;--mB:#f8f1e7;--mC:#efe6d8;--chkA:#e2d8c8;--chkB:#f8f3ec}
+:root[data-theme=graphite]{color-scheme:dark;--bg:#111214;--pn:#191a1d;--pn2:#212226;--pn3:#2b2c31;--ln:#34363c;--ink:#ececee;--mu:#9c9ea5;--em:#ff6a3d;--em2:#ff9466;--li:#8ab4ff;--ok:#6fd3a0;
+ --field:#0f1012;--glass:#191a1ddd;--dock:#16171a;--topA:#1c1d20;--topB:#17181b;--th1:#3e4047;--th2:#26272c;--th3:#16171a;--bd:#3a3c43;--bdh:#5a5d66;--hov:#303238;--onem:#200c05;--vpbg:#0b0b0c;--shade:#050506cc;--grip:#4a4c54;--soft:#2a2b30;--mA:#2c2f36;--mB:#16171a;--mC:#0c0c0e;--chkA:#2b2d32;--chkB:#222428}
+:root[data-theme=ocean]{color-scheme:dark;--bg:#0a111d;--pn:#101a2a;--pn2:#162236;--pn3:#1e2c44;--ln:#283951;--ink:#e6eefa;--mu:#92a4be;--em:#2fb4ff;--em2:#74d0ff;--li:#ffb36b;--ok:#5fd8a6;
+ --field:#08101b;--glass:#101a2add;--dock:#0d1625;--topA:#13203a;--topB:#0f1a2c;--th1:#2d4366;--th2:#18253b;--th3:#0b1322;--bd:#2c3f5c;--bdh:#46628a;--hov:#22334e;--onem:#04131f;--vpbg:#060b14;--shade:#03070dcc;--grip:#3a5070;--soft:#1a2840;--mA:#0f3352;--mB:#0d1828;--mC:#070c15;--chkA:#1d2a3d;--chkB:#152030}
+:root[data-theme=forest]{color-scheme:dark;--bg:#0d120f;--pn:#141b16;--pn2:#1a231d;--pn3:#232e26;--ln:#2d3a31;--ink:#e9f1ea;--mu:#97a89b;--em:#7ed957;--em2:#a6ec86;--li:#f2c14e;--ok:#6fd3a0;
+ --field:#0b0f0c;--glass:#141b16dd;--dock:#111813;--topA:#18211b;--topB:#131a15;--th1:#36473a;--th2:#1f2922;--th3:#111713;--bd:#34433a;--bdh:#52675a;--hov:#2a362e;--onem:#0d1a06;--vpbg:#070a08;--shade:#040605cc;--grip:#45574a;--soft:#223026;--mA:#1f3a22;--mB:#111a13;--mC:#080b09;--chkA:#243028;--chkB:#1b241e}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:15px/1.5 Sarabun,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
 button,input,select,textarea{font:inherit;color:inherit}
-button{font-family:"Chakra Petch",Sarabun,sans-serif;font-weight:500;background:var(--pn3);border:1px solid #3b3446;border-radius:9px;min-height:36px;padding:4px 12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s}
-button:hover{border-color:#5d5469;background:#322c3c}
-button.pri{background:linear-gradient(180deg,var(--em2),var(--em));border-color:var(--em);color:#200c05;font-weight:600}
+button{font-family:"Chakra Petch",Sarabun,sans-serif;font-weight:500;background:var(--pn3);border:1px solid var(--bd);border-radius:9px;min-height:36px;padding:4px 12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--bdh);background:var(--hov)}
+button.pri{background:linear-gradient(180deg,var(--em2),var(--em));border-color:var(--em);color:var(--onem);font-weight:600}
 button.ghost{background:transparent;border-color:transparent}button.ghost:hover{background:var(--pn3)}
-button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));border-color:var(--em);color:#200c05}
+button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));border-color:var(--em);color:var(--onem)}
 button:disabled{opacity:.45;cursor:default}
 svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:2px solid var(--li);outline-offset:2px}
-input,select,textarea{background:#110f15;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font-size:16px;width:100%}
+input,select,textarea{background:var(--field);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font-size:16px;width:100%}
 input[type=range]{padding:0;accent-color:var(--em);background:transparent;border:0;height:28px}
 input[type=color]{height:38px;padding:3px}
 h2{font:600 14px/1.2 "Chakra Petch",sans-serif;margin:0;color:var(--ink)}
@@ -83,11 +95,13 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
  <symbol id="i-iso" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6 2.5 2.5V21M9 11l3-3 3 2 3 1M12 8l-1 5 1.5 2M8.5 15.5L10 12"/></symbol>
  <symbol id="i-rotphone" viewBox="0 0 24 24"><rect x="3" y="9" width="14" height="9" rx="2"/><path d="M14 3.5a7 7 0 0 1 6.5 6.5M20.5 10l1.2-2.4M20.5 10l-2.6-.8"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.1-.9-1.5-.9-2.5 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="14.5" cy="7" r="1.2"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
 <style>
-.top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(180deg,#1b1721,#15121a);border-bottom:1px solid var(--ln)}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(180deg,var(--topA),var(--topB));border-bottom:1px solid var(--ln)}
 .logo{display:flex;align-items:center;gap:10px;margin-right:4px}
 .logo svg{width:34px;height:34px;flex:none}
 .logo div{display:flex;flex-direction:column;line-height:1.05}
@@ -145,15 +159,15 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
  .big .pane{height:74dvh}
  .pane:not(.mon),.shut .pane{display:none!important}
  .right .tabs{display:none}
- .dock{grid-area:dock;display:flex;gap:2px;background:#141119;border-top:1px solid var(--ln);padding:3px 6px calc(3px + env(safe-area-inset-bottom))}
+ .dock{grid-area:dock;display:flex;gap:2px;background:var(--dock);border-top:1px solid var(--ln);padding:3px 6px calc(3px + env(safe-area-inset-bottom))}
  .dock button{flex:1;flex-direction:column;gap:1px;border:0;background:transparent;color:var(--mu);min-height:50px;font-size:12px;padding:4px 2px;position:relative;border-radius:10px}
  .dock button svg.i{width:22px;height:22px}
- .dock button[aria-pressed=true]{background:#ff6a3d1f;color:var(--em2)}
+ .dock button[aria-pressed=true]{background:color-mix(in srgb,var(--em) 12%,transparent);color:var(--em2)}
  .shut .dock button[aria-pressed=true]{background:transparent;color:var(--mu)}
  .dock button.dot::after{content:'';position:absolute;top:6px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--li)}
  .grab{display:flex;position:sticky;top:0;z-index:3;align-items:center;gap:6px;margin:0 -12px;padding:10px 4px 6px 14px;background:var(--pn);border:0;border-bottom:1px solid var(--ln);border-radius:0;min-height:46px;justify-content:flex-start;flex:none}
  .grab:hover{background:var(--pn)}
- .grab::before{content:'';position:absolute;top:4px;left:50%;width:38px;height:4px;border-radius:2px;background:#4b4457;transform:translateX(-50%)}
+ .grab::before{content:'';position:absolute;top:4px;left:50%;width:38px;height:4px;border-radius:2px;background:var(--grip);transform:translateX(-50%)}
  .grab b{flex:1;text-align:left;font-size:14.5px}
  .grab span{display:grid;place-items:center;width:38px;height:34px;border-radius:8px;color:var(--mu)}
 }
@@ -171,31 +185,31 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
       <style>
       .lhead{display:flex;align-items:center;gap:8px}
       .lhead h2{flex:1}
-      .sz{display:flex;background:#110f15;border:1px solid var(--ln);border-radius:8px;padding:2px}
+      .sz{display:flex;background:var(--field);border:1px solid var(--ln);border-radius:8px;padding:2px}
       .sz button{min-height:28px;padding:0 8px;border:0;background:transparent;font-size:12px}
       .chips{display:flex;flex-wrap:wrap;gap:6px}
       .chip{min-height:32px;padding:2px 11px;border-radius:99px;font-size:13px;background:var(--pn2);gap:7px}
       .chip i{width:9px;height:9px;border-radius:50%;flex:none}
       .chip em{font-style:normal;color:var(--mu);font-size:11.5px}
-      .chip[aria-pressed=true] em{color:#4a1a0c}
+      .chip[aria-pressed=true] em{color:var(--onem)}
       .chip.drop-on{outline:2px dashed var(--li)}
       .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,112px),1fr));gap:10px;align-content:start}
-      .card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:var(--r);overflow:hidden;background:var(--pn2);border:1.5px solid #2e2836;text-align:left;white-space:normal;min-height:0;font-family:Sarabun,sans-serif;font-weight:400}
-      .card:hover{border-color:#5d5469;background:var(--pn2)}
-      .card[aria-pressed=true]{border-color:var(--em);background:var(--pn2);color:var(--ink);box-shadow:0 0 0 3px #ff6a3d33}
-      .card .th{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 38%,#4a3f55 0,#2a2432 48%,#18141d 100%)}
+      .card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:var(--r);overflow:hidden;background:var(--pn2);border:1.5px solid var(--ln);text-align:left;white-space:normal;min-height:0;font-family:Sarabun,sans-serif;font-weight:400}
+      .card:hover{border-color:var(--bdh);background:var(--pn2)}
+      .card[aria-pressed=true]{border-color:var(--em);background:var(--pn2);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 20%,transparent)}
+      .card .th{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 38%,var(--th1) 0,var(--th2) 48%,var(--th3) 100%)}
       .card .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6%}
       .card .th .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-size:12px;color:var(--em2)}
       .card .meta{display:flex;align-items:center;gap:6px;padding:6px 8px 8px}
       .card .meta b{flex:1;font-weight:600;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-      .card .cnt{position:absolute;left:7px;top:7px;font:600 11px "Chakra Petch",sans-serif;background:#0f0d13cc;border-radius:6px;padding:1px 6px;color:var(--ink)}
+      .card .cnt{position:absolute;left:7px;top:7px;font:600 11px "Chakra Petch",sans-serif;background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:6px;padding:1px 6px;color:var(--ink)}
       .card .dotc{width:8px;height:8px;border-radius:50%;flex:none}
-      .card .mo{position:absolute;right:5px;top:5px;width:30px;height:30px;min-height:30px;padding:0;border-radius:8px;background:#0f0d13cc;border:0;opacity:.85}
-      .card .spin{position:absolute;inset:auto 8px 8px auto;width:16px;height:16px;border-radius:50%;border:2px solid #ffffff33;border-top-color:var(--em2);animation:sp .8s linear infinite}
+      .card .mo{position:absolute;right:5px;top:5px;width:30px;height:30px;min-height:30px;padding:0;border-radius:8px;background:color-mix(in srgb,var(--bg) 80%,transparent);border:0;opacity:.85}
+      .card .spin{position:absolute;inset:auto 8px 8px auto;width:16px;height:16px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);border-top-color:var(--em2);animation:sp .8s linear infinite}
       @keyframes sp{to{transform:rotate(360deg)}}
-      .drop{border:1.5px dashed #4b4457;border-radius:var(--r);padding:16px 12px;text-align:center;color:var(--mu);font-size:13.5px;cursor:pointer;display:grid;gap:4px;place-items:center}
+      .drop{border:1.5px dashed var(--grip);border-radius:var(--r);padding:16px 12px;text-align:center;color:var(--mu);font-size:13.5px;cursor:pointer;display:grid;gap:4px;place-items:center}
       .drop svg{width:26px;height:26px;color:var(--em2)}
-      #libPane.hot{background:linear-gradient(#ff6a3d12,#ff6a3d12),var(--pn);outline:2px dashed var(--em);outline-offset:-6px}
+      #libPane.hot{background:linear-gradient(color-mix(in srgb,var(--em) 7%,transparent),color-mix(in srgb,var(--em) 7%,transparent)),var(--pn);outline:2px dashed var(--em);outline-offset:-6px}
       .sec{font:600 12px "Chakra Petch",sans-serif;color:var(--mu);margin:4px 0 -2px}
       </style>
       <div class="lhead"><h2>คลังโมเดล</h2>
@@ -211,34 +225,34 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 
   <div class="vp" id="vp">
     <style>
-    .vp{position:relative;min-height:0;background:#0b0a0e;touch-action:none;overflow:hidden}
+    .vp{position:relative;min-height:0;background:var(--vpbg);touch-action:none;overflow:hidden}
     .vp canvas{display:block;width:100%;height:100%;outline:none}
     .boot{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);font:600 15px "Chakra Petch",sans-serif}
-    .glass{background:#16131bdd;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #3a3345;border-radius:14px;box-shadow:0 8px 24px #0006}
+    .glass{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:14px;box-shadow:0 8px 24px #0006}
     .rail{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:6px;z-index:2}
     .rail button{width:42px;height:42px;min-height:42px;padding:0;border:0;background:transparent;border-radius:10px;position:relative}
     .rail button:hover{background:var(--pn3)}
-    .rail button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));color:#200c05}
+    .rail button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));color:var(--onem)}
     .rail button svg.i{width:21px;height:21px}
     .rail hr{border:0;border-top:1px solid var(--ln);margin:3px 4px;width:auto}
-    .rail button::after{content:attr(data-tip);position:absolute;left:52px;top:50%;transform:translateY(-50%);background:var(--ink);color:#16131b;font:600 12px "Chakra Petch",Sarabun,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+    .rail button::after{content:attr(data-tip);position:absolute;left:52px;top:50%;transform:translateY(-50%);background:var(--ink);color:var(--bg);font:600 12px "Chakra Petch",Sarabun,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
     .rail button:hover::after{opacity:1}
     .ctx{position:absolute;top:10px;left:70px;right:150px;display:flex;justify-content:center;pointer-events:none;z-index:2}
     .ctx>div{pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:7px 12px;max-width:100%}
     .ctx label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);white-space:nowrap}
     .ctx input[type=range]{width:96px}
     .ctx input[type=number]{width:64px;padding:4px 6px;font-size:14px}
-    .ctx .seg{display:flex;gap:2px;background:#110f15;border-radius:9px;padding:2px}
+    .ctx .seg{display:flex;gap:2px;background:var(--field);border-radius:9px;padding:2px}
     .ctx .seg button{border:0;background:transparent;min-height:32px;padding:2px 10px;font-size:13px}
     .ctx .seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em))}
     .ctx .ast{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
-    .ctx .ast img{width:30px;height:30px;object-fit:contain;background:#2a2432;border-radius:7px}
+    .ctx .ast img{width:30px;height:30px;object-fit:contain;background:var(--soft);border-radius:7px}
     .ctx .tog{min-height:32px;font-size:13px;padding:2px 10px}
     .vbtn{position:absolute;top:10px;right:10px;display:flex;gap:2px;padding:4px;z-index:2}
     .vbtn button{width:36px;height:36px;min-height:36px;padding:0;border:0;background:transparent}
     .hint{position:absolute;left:70px;bottom:10px;padding:6px 11px;font-size:13px;color:var(--mu);max-width:calc(100% - 200px)}
     .stat{position:absolute;right:10px;bottom:10px;padding:5px 10px;font:600 12px "Chakra Petch",sans-serif;color:var(--mu)}
-    .vpdrop{position:absolute;inset:0;border:3px dashed var(--em);background:#ff6a3d14;display:grid;place-items:center;font:600 18px "Chakra Petch",sans-serif;pointer-events:none;z-index:4}
+    .vpdrop{position:absolute;inset:0;border:3px dashed var(--em);background:color-mix(in srgb,var(--em) 8%,transparent);display:grid;place-items:center;font:600 18px "Chakra Petch",sans-serif;pointer-events:none;z-index:4}
     @media (max-width:860px),(max-height:500px){
       .rail{top:auto;bottom:8px;left:50%;transform:translateX(-50%);flex-direction:row;padding:4px;gap:2px}
       .rail hr{border-top:0;border-left:1px solid var(--ln);margin:4px 2px}
@@ -298,11 +312,11 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
       .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
       .row{display:flex;flex-wrap:wrap;gap:6px}.row>button{flex:1}
       .empty{display:grid;gap:10px;place-items:center;text-align:center;color:var(--mu);font-size:14px;padding:28px 8px}
-      .empty svg{width:40px;height:40px;color:#4b4457}
+      .empty svg{width:40px;height:40px;color:var(--grip)}
       .err{color:var(--em2);font-size:12.5px}
       .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mu);cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--em)}
       .ihead{display:flex;gap:10px;align-items:center}
-      .ihead img,.ihead .ph{width:56px;height:56px;border-radius:10px;object-fit:contain;background:radial-gradient(circle at 50% 38%,#4a3f55,#18141d);flex:none}
+      .ihead img,.ihead .ph{width:56px;height:56px;border-radius:10px;object-fit:contain;background:radial-gradient(circle at 50% 38%,var(--th1),var(--th3));flex:none}
       .box{background:var(--pn2);border:1px solid var(--ln);border-radius:var(--r);padding:10px;display:grid;gap:10px}
       </style>
       <div class="empty" id="iEmpty"><svg class="i"><use href="#i-sel"/></svg>ยังไม่ได้เลือกวัตถุ<br>คลิกโมเดลในฉาก หรือเลือกจากแท็บ “วัตถุ”</div>
@@ -325,7 +339,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
       <style>
       .orow{display:flex;align-items:center;gap:2px;border-radius:8px}
       .orow:hover{background:var(--pn2)}
-      .orow.sel{background:#a99bff26}
+      .orow.sel{background:color-mix(in srgb,var(--li) 15%,transparent)}
       .orow .n{flex:1;justify-content:flex-start;text-align:left;border:0;background:transparent;min-height:34px;padding:3px 8px;font-family:Sarabun,sans-serif;font-weight:500;gap:8px}
       .orow .n span{overflow:hidden;text-overflow:ellipsis}
       .orow .n small{color:var(--mu);font-weight:400;flex:none}
@@ -384,7 +398,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 </main>
 
 <style>
-.ov{position:fixed;inset:0;background:#07060acc;display:grid;place-items:center;padding:16px;z-index:20}
+.ov{position:fixed;inset:0;background:var(--shade);display:grid;place-items:center;padding:16px;z-index:20}
 .md{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:20px;width:min(560px,100%);max-height:90dvh;overflow:auto;display:grid;gap:12px;box-shadow:0 20px 60px #000a}
 .md h3{font:700 22px/1.1 "Chakra Petch",sans-serif;margin:0}
 .mhead{display:flex;align-items:center;gap:8px}.mhead h3{flex:1}
@@ -395,7 +409,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 .mrow.cur{outline:1.5px solid var(--em)}
 .mrow .nm{flex:1;display:grid}.mrow .nm b{font-weight:600}.mrow .nm small{color:var(--mu);font-size:12.5px}
 .mrow input[type=color]{width:42px;flex:none}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);background:var(--ink);color:#16131b;padding:9px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:30;max-width:90vw;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:30;max-width:90vw;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="ov" id="ovExport" hidden><div class="md" role="dialog" aria-label="ส่งออก">
@@ -430,6 +444,8 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
   <tr><td>วาง (1)</td><td>เลือกการ์ดแล้วคลิกบนพื้น · [ ] หมุนก่อนวาง · “เอียงตามพื้น” ให้วัตถุนอนตามเนิน</td></tr>
   <tr><td>โปรย (2)</td><td>กดลากเพื่อโรยหิน ต้นไม้ ซาก แบบสุ่มขนาดและทิศ</td></tr>
   <tr><td>ภูมิประเทศ (3)</td><td>กดลากเพื่อปั้น: ยกเนิน · ขุดหลุม · เกลี่ยเรียบ · ปรับระดับ · ขรุขระ · กด Shift ค้าง = กลับด้าน · [ ] ปรับขนาดแปรง</td></tr>
+  <tr><td>Studio</td><td>หน้าแรกของแอพ เลือกเครื่องมือ: สร้างแมพ หรือ ทำไอคอนไอเท็ม · ปุ่ม “ธีม” เปลี่ยนสีทั้งโปรแกรม (มีธีมขาว)</td></tr>
+  <tr><td>ทำไอคอน</td><td>เลือกโมเดล (นำเข้า GLB หรือจากคลัง) → เลือก Preset/มุมกล้อง → ปรับขอบ → ดาวน์โหลด PNG พื้นใส · “เก็บเข้าชุด” แล้วดาวน์โหลดรวม .zip</td></tr>
   <tr><td>พรีวิว</td><td>ปุ่ม ▶ ด้านบน: ดูแมพเต็มจอ · หมุนรอบ · Isometric (หมุนทีละ 90° ด้วย ⟲ ⟳) · มุมบน · เดินเล่น</td></tr>
   <tr><td>เดินเล่น</td><td>มือถือ: จอยซ้ายล่างเดิน · ลากจอหมุนกล้อง · ปุ่มกระโดด/วิ่ง/มุมมอง · คอม: WASD Space Shift V · เกิดที่ “จุดเกิด” · ตั้งตัวผู้เล่นและขนาดแมพในแท็บ ฉาก</td></tr>
   <tr><td>W E R</td><td>ย้าย · หมุน · ย่อขยาย ด้วย Gizmo · G เปิด/ปิด Snap</td></tr>
@@ -463,7 +479,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
     <li>สร้างโปรเจกต์ใหม่ (ชื่ออะไรก็ได้)</li>
     <li>APIs &amp; Services → Library → ค้น <b>Google Drive API</b> → Enable</li>
     <li>Google Auth Platform (OAuth consent screen) → Get started → ใส่ชื่อแอพและอีเมล → Audience: <b>External</b> → ในหัวข้อ Test users เพิ่ม <b>Gmail ของคุณ</b></li>
-    <li>Clients → Create client → <b>Web application</b> → Authorized JavaScript origins ใส่:<div class="row" style="margin:4px 0"><code id="suOrigin" style="flex:1;background:#110f15;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;overflow-wrap:anywhere"></code><button id="suCopy">คัดลอก</button></div></li>
+    <li>Clients → Create client → <b>Web application</b> → Authorized JavaScript origins ใส่:<div class="row" style="margin:4px 0"><code id="suOrigin" style="flex:1;background:var(--field);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;overflow-wrap:anywhere"></code><button id="suCopy">คัดลอก</button></div></li>
     <li>Create → คัดลอก <b>Client ID</b> มาวางด้านล่าง</li>
   </ol>
   <div class="f"><label for="suId">Client ID</label><input id="suId" placeholder="xxxxxxxx.apps.googleusercontent.com" spellcheck="false" autocomplete="off"></div>
@@ -477,7 +493,8 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 </div></div>
 <div id="menu"><div class="mn">
   <div class="mnL">
-    <div class="mnBrand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl2" cx="35%" cy="35%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2502c"/><stop offset="1" stop-color="#5a1d18"/></radialGradient></defs><circle cx="20" cy="21" r="12" fill="url(#pl2)"/><path d="M14 16l5 4-2 5 6 3" stroke="#2a0d08" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="21" rx="18" ry="5" fill="none" stroke="#a99bff" stroke-width="1.6" stroke-dasharray="20 6" transform="rotate(-18 20 21)"/></svg><div><small>THE FALLEN PLANET</small><b>Map Editor</b></div></div>
+    <div class="mnTop"><button class="ghost" id="mnStudio"><svg class="i"><use href="#i-back"/></svg>Studio</button><span class="fx"></span><button class="ghost" id="mnTheme"><svg class="i"><use href="#i-palette"/></svg>ธีม</button></div>
+    <div class="mnBrand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl2" cx="35%" cy="35%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2502c"/><stop offset="1" stop-color="#5a1d18"/></radialGradient></defs><circle cx="20" cy="21" r="12" fill="url(#pl2)"/><path d="M14 16l5 4-2 5 6 3" stroke="#2a0d08" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="21" rx="18" ry="5" fill="none" stroke="#a99bff" stroke-width="1.6" stroke-dasharray="20 6" transform="rotate(-18 20 21)"/></svg><div><small>STUDIO · เครื่องมือสร้างแมพ</small><b>Map Editor</b></div></div>
     <div class="mnAcct" id="mnAcct"></div>
     <h2>สร้างโปรเจกต์ใหม่</h2>
     <div class="mnNew"><button class="opt" data-mnew="flat"><b><svg class="i"><use href="#i-plus"/></svg>พื้นเรียบ</b><span>เริ่มจากพื้นว่าง</span></button><button class="opt" data-mnew="crater"><b><svg class="i"><use href="#i-plus"/></svg>หลุมอุกกาบาต</b><span>มีพื้นปั้นไว้และชิ้นส่วนตัวอย่าง</span></button></div>
@@ -491,29 +508,29 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
 </div></div>
 <style>
 /* ---------- main menu ---------- */
-#menu{position:fixed;inset:0;z-index:18;overflow:auto;background:radial-gradient(120% 90% at 15% 0%,#43211f 0,#1a1320 46%,#0d0b11 100%);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#menu{position:fixed;inset:0;z-index:18;overflow:auto;background:radial-gradient(120% 90% at 15% 0%,var(--mA) 0,var(--mB) 46%,var(--mC) 100%);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .mn{max-width:1040px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:center}
 .mnL,.mnR{display:grid;gap:12px;align-content:start}
 .mnBrand{display:flex;align-items:center;gap:14px}
-.mnBrand svg{width:76px;height:76px;flex:none;filter:drop-shadow(0 6px 18px #ff6a3d55)}
+.mnBrand svg{width:76px;height:76px;flex:none;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--em) 33%,transparent))}
 .mnBrand small{display:block;font:600 13px "Chakra Petch",sans-serif;color:var(--em2);letter-spacing:.1em}
 .mnBrand b{display:block;font:700 34px/1.05 "Chakra Petch",sans-serif}
-.mnAcct{display:flex;align-items:center;gap:10px;background:#17141ccc;border:1px solid var(--ln);border-radius:12px;padding:8px 10px 8px 12px;font-size:14px;min-height:52px}
+.mnAcct{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--ln);border-radius:12px;padding:8px 10px 8px 12px;font-size:14px;min-height:52px}
 .mnL h2,.mnR h2{font-size:13px;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
 .mnNew{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mnNew .opt{min-height:86px;background:#1f1b26e6;align-content:center}
+.mnNew .opt{min-height:86px;background:color-mix(in srgb,var(--pn2) 92%,transparent);align-content:center}
 .mnNew .opt b{display:flex;align-items:center;gap:6px}
-.mnNew .opt:first-child{border-color:var(--em);background:linear-gradient(180deg,#ff6a3d26,#1f1b26e6)}
+.mnNew .opt:first-child{border-color:var(--em);background:linear-gradient(180deg,color-mix(in srgb,var(--em) 15%,transparent),color-mix(in srgb,var(--pn2) 92%,transparent))}
 .mnSmall{display:flex;gap:6px;flex-wrap:wrap}.mnSmall button{flex:1}
-.mnR{background:#16131bd9;border:1px solid var(--ln);border-radius:18px;padding:14px;max-height:calc(100dvh - 40px);overflow:auto;align-self:stretch}
+.mnR{background:var(--glass);border:1px solid var(--ln);border-radius:18px;padding:14px;max-height:calc(100dvh - 40px);overflow:auto;align-self:stretch}
 .mnHead{display:flex;align-items:center;gap:6px}.mnHead h2{flex:1}
 .mnList{display:grid;gap:8px}
 .mnItem{display:flex;justify-content:flex-start;gap:12px;padding:10px 12px;min-height:64px;background:var(--pn2);text-align:left;white-space:normal;font-family:Sarabun,sans-serif;font-weight:400;border-radius:12px}
-.mnItem.last{border-color:var(--em);box-shadow:0 0 0 3px #ff6a3d22}
+.mnItem.last{border-color:var(--em);box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 13%,transparent)}
 .mnItem .nm{flex:1;display:grid}.mnItem .nm b{font:600 16px/1.25 "Chakra Petch",Sarabun,sans-serif}.mnItem small{color:var(--mu);font-size:12.5px}
-.mnItem em{font:600 11px "Chakra Petch",sans-serif;color:#200c05;background:var(--em2);border-radius:6px;padding:2px 7px;flex:none}
+.mnItem em{font:600 11px "Chakra Petch",sans-serif;color:var(--onem);background:var(--em2);border-radius:6px;padding:2px 7px;flex:none}
 .mnItem>svg:last-child{color:var(--em2)}
-.mnIc{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#2a2432;color:var(--em2);flex:none}
+.mnIc{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--soft);color:var(--em2);flex:none}
 @media (max-width:720px) and (orientation:portrait){.mn{grid-template-columns:1fr;align-items:start;align-content:start;min-height:0}.mnBrand svg{width:58px;height:58px}.mnBrand b{font-size:27px}.mnR{max-height:none}}
 @media (max-height:520px){.mn{gap:14px;align-items:start}.mnL{gap:8px}.mnBrand svg{width:46px;height:46px}.mnBrand b{font-size:23px}.mnNew .opt{min-height:62px;padding:8px 12px}.mnAcct{min-height:44px}.mnItem{min-height:54px;padding:7px 10px}.mnR{max-height:calc(100dvh - 32px)}}
 .logo{cursor:pointer;border-radius:10px}.logo:hover{background:var(--pn3)}
@@ -527,7 +544,7 @@ body.pv .vp>:not(canvas):not(#pv){display:none!important}
 .pvTop{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:5px;z-index:3;max-width:calc(100% - 16px);overflow-x:auto}
 .pvTop button{min-height:42px;padding:4px 12px;border:0;background:transparent;border-radius:10px;flex:none}
 .pvTop button:hover{background:var(--pn3)}
-.pvTop button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));color:#200c05}
+.pvTop button[aria-pressed=true]{background:linear-gradient(180deg,var(--em2),var(--em));color:var(--onem)}
 .pvTop .sepv{width:1px;align-self:stretch;background:var(--ln);margin:4px 3px;flex:none}
 #pvIso{display:flex;gap:2px}#pvIso button{font-size:20px;padding:4px 10px}
 #pvExit{background:var(--pn3)}
@@ -539,7 +556,7 @@ body.walking .wk{display:block}
 .wkBtns{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto auto;gap:10px;align-items:center;z-index:3}
 .wkBtns button{width:60px;height:60px;min-height:60px;border-radius:50%;padding:0;background:#16131bcc;border:2px solid #ffffff2a;font-size:12.5px;touch-action:manipulation}
 #wRun{grid-column:1;grid-row:1}#wCam{grid-column:1;grid-row:2}
-#wJump{grid-column:2;grid-row:1/3;width:84px;height:84px;font-size:14px;background:linear-gradient(180deg,var(--em2),var(--em));color:#200c05;border-color:var(--em)}
+#wJump{grid-column:2;grid-row:1/3;width:84px;height:84px;font-size:14px;background:linear-gradient(180deg,var(--em2),var(--em));color:var(--onem);border-color:var(--em)}
 .wkHint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:6px 12px;font-size:13px;color:var(--mu);white-space:nowrap}
 @media (pointer:coarse){.wkHint{display:none}}
 @media (pointer:fine){.joy{display:none}}
@@ -562,6 +579,232 @@ body.walking .wk{display:block}
 @media (max-width:860px),(max-height:500px){#bPrev{order:4}#bRot{order:8}}
 @media (display-mode:standalone),(display-mode:fullscreen){#bInstall,#mnInstall{display:none!important}}
 </style>
+<div id="studio">
+ <div class="st">
+  <header class="stHead">
+   <svg class="stLogo" viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="pl3" cx="35%" cy="35%"><stop offset="0" stop-color="#ffb08a"/><stop offset=".55" stop-color="#e2502c"/><stop offset="1" stop-color="#5a1d18"/></radialGradient></defs><circle cx="20" cy="21" r="12" fill="url(#pl3)"/><path d="M14 16l5 4-2 5 6 3" stroke="#2a0d08" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="21" rx="18" ry="5" fill="none" stroke="var(--li)" stroke-width="1.6" stroke-dasharray="20 6" transform="rotate(-18 20 21)"/></svg>
+   <div class="stName"><small>THE FALLEN PLANET</small><b>Studio</b></div>
+   <span class="fx"></span>
+   <button class="ghost" id="stTheme" title="ธีมสี"><svg class="i"><use href="#i-palette"/></svg><span>ธีม</span></button>
+  </header>
+  <div class="stAcct" id="stAcct"></div>
+  <h2 class="stH">เลือกเครื่องมือ</h2>
+  <div class="stTools">
+   <button class="tool" data-tool="map">
+    <span class="art artMap"><svg viewBox="0 0 240 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".22"><path d="M0 92h240M0 74h240M0 56h240M30 110l40-70M90 110l20-70M150 110l0-70M210 110l-20-70"/></g><path d="M0 98l48-40 30 22 40-46 36 30 26-18 60 52z" fill="var(--em)" fill-opacity=".85"/><path d="M118 34l14 12-10-2-8 8z" fill="var(--em2)"/><circle cx="182" cy="26" r="9" fill="var(--li)" fill-opacity=".8"/></svg></span>
+    <span class="tx"><b>สร้างแมพ</b><span>ปั้นพื้น วางโมเดล GLB พรีวิว Isometric และลองเดินในแมพ</span><small id="stMapInfo"></small></span>
+   </button>
+   <button class="tool" data-tool="icon">
+    <span class="art artIcon"><span class="slotv"><svg viewBox="0 0 40 40"><path d="M12 30l14-14 3-8-8 3-14 14 2 3-3 4 2 2 4-3z" fill="#c9d3dc" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 26l5 5" stroke="#111" stroke-width="2"/></svg></span><span class="slotv on"><svg viewBox="0 0 40 40"><circle cx="20" cy="24" r="10" fill="#d9442f" stroke="#111" stroke-width="1.6"/><rect x="16" y="7" width="8" height="8" rx="1.5" fill="#cfd8dc" stroke="#111" stroke-width="1.6"/><path d="M15 21a6 6 0 0 1 5-4" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/></svg></span><span class="slotv"><svg viewBox="0 0 40 40"><path d="M20 6l12 5v9c0 8-6 12-12 14-6-2-12-6-12-14v-9z" fill="#8a6a45" stroke="#111" stroke-width="1.6"/><path d="M20 10v20M12 18h16" stroke="#c9d3dc" stroke-width="2.4"/></svg></span></span>
+    <span class="tx"><b>ทำไอคอนไอเท็ม</b><span>เปลี่ยนโมเดล GLB เป็นไอคอน PNG พื้นใส มีขอบ พร้อมใส่ช่อง inventory</span><small>ใช้โมเดลจากคลังแมพได้เลย</small></span>
+   </button>
+   <div class="tool soon"><span class="art artSoon"><svg class="i"><use href="#i-plus"/></svg></span><span class="tx"><b>เครื่องมือถัดไป</b><span>บอก Claude ได้เลยว่าอยากได้อะไรเพิ่ม</span></span></div>
+  </div>
+  <footer class="stFoot"><button class="ghost" id="stInstall"><svg class="i"><use href="#i-phone"/></svg>ติดตั้งแอพ</button><button class="ghost" id="stHelp">วิธีใช้</button><span class="mu" style="margin-left:auto">งานทั้งหมดเก็บใน Google Drive ของคุณ</span></footer>
+ </div>
+</div>
+<div class="ov" id="ovTheme" hidden><div class="md" role="dialog" aria-label="ธีมสี">
+ <div class="mhead"><h3>ธีมสี</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <div class="thGrid" id="thGrid"></div>
+ <p class="mu" style="margin:0">ใช้กับทุกเครื่องมือใน Studio · จำไว้ในเครื่องนี้</p>
+</div></div>
+<div class="ov" id="ovPick" hidden><div class="md" role="dialog" aria-label="เลือกโมเดลจากคลัง" style="width:min(760px,100%)">
+ <div class="mhead"><h3>เลือกโมเดลจากคลัง</h3><button class="ghost" data-close aria-label="ปิด"><svg class="i"><use href="#i-x"/></svg></button></div>
+ <input id="pkSearch" type="search" placeholder="ค้นหาโมเดล…">
+ <div class="grid" id="pkGrid" style="--cw:104px"></div>
+</div></div>
+
+<section id="icon" hidden>
+ <header class="ictop">
+  <button class="ghost" id="icBack"><svg class="i"><use href="#i-back"/></svg><span>Studio</span></button>
+  <div class="ictitle"><b>ทำไอคอนไอเท็ม</b><small id="icName">กำลังโหลด…</small></div>
+  <span class="fx"></span>
+  <button class="pri" id="icGen2" title="สร้างไอคอนใหม่"><svg class="i"><use href="#i-play"/></svg><span>สร้าง</span></button>
+  <button class="ghost" id="icTheme" aria-label="ธีมสี" title="ธีมสี"><svg class="i"><use href="#i-palette"/></svg></button>
+ </header>
+ <div class="icmain">
+  <div class="icvp chkb" id="icVp">
+   <img id="icRefOv" alt="">
+   <div class="icbusy" id="icBusy"></div>
+   <div class="icviews glass"><button data-icv="f">หน้า</button><button data-icv="q">3/4</button><button data-icv="i">ไอโซ</button><button data-icv="s">ข้าง</button><button data-icv="t">บน</button><button id="icSpin" title="หมุน 45°">⟳ 45°</button></div>
+   <div class="icdrop">วางไฟล์ .glb หรือรูป reference ที่นี่</div>
+  </div>
+  <aside class="icside">
+   <div class="icres">
+    <div class="icout chkb"><canvas id="icOut" width="256" height="256"></canvas></div>
+    <div class="icresR">
+     <div class="icinv" id="icInv"></div>
+     <p class="mu" id="icMeta">—</p>
+     <div class="row"><button class="pri" id="icDl"><svg class="i"><use href="#i-down"/></svg>ดาวน์โหลด PNG</button><button id="icKeep"><svg class="i"><use href="#i-plus"/></svg>เก็บเข้าชุด</button></div>
+    </div>
+   </div>
+   <nav class="ictabs"><button data-ict="model">1 โมเดล</button><button data-ict="cam">2 มุม·แสง</button><button data-ict="line">3 ขอบ</button><button data-ict="file">4 ไฟล์</button><button data-ict="ref">อ้างอิง</button><button data-ict="set">ชุด <em id="icSetN"></em></button></nav>
+   <div class="icpanes">
+    <section data-icp="model">
+     <div class="two">
+      <label class="btnf pri"><svg class="i"><use href="#i-up"/></svg>นำเข้า GLB<input type="file" id="icGlb" accept=".glb,.gltf,model/gltf-binary"></label>
+      <button id="icFromLib"><svg class="i"><use href="#i-grid"/></svg>เลือกจากคลัง</button>
+     </div>
+     <span class="lb">โมเดลตัวอย่าง</span>
+     <div class="three"><button data-ics="gun">ปืน</button><button data-ics="item">ยา</button><button data-ics="equip">โล่</button></div>
+     <span class="lb">หมุนโมเดล 90°</span>
+     <div class="three"><button data-icr="x">แกน X</button><button data-icr="y">แกน Y</button><button data-icr="z">แกน Z</button></div>
+     <p class="mu" style="margin:0">ลากในจอเพื่อหมุนมุมกล้อง · 2 นิ้ว/ล้อเมาส์ซูม · ลากไฟล์ .glb มาวางบนจอได้</p>
+    </section>
+    <section data-icp="cam">
+     <span class="lb">Preset</span>
+     <div class="three" id="icPresets"></div>
+     <p class="mu" id="icPdesc" style="margin:0"></p>
+     <div class="irow"><label for="ic_fov">มุมเลนส์</label><input type="range" id="ic_fov" min="5" max="60" value="20"><output>20°</output></div>
+     <div class="irow"><label for="ic_bright">ความสว่าง</label><input type="range" id="ic_bright" min="0.3" max="2.5" step="0.05" value="1"><output>1</output></div>
+     <div class="irow"><label for="ic_lang">ทิศแสง</label><input type="range" id="ic_lang" min="-180" max="180" value="-40"><output>-40°</output></div>
+     <label class="chk"><input type="checkbox" id="ic_toon"> เงาแบบการ์ตูน (Toon)</label>
+     <div class="irow"><label for="ic_steps">ระดับเงา Toon</label><input type="range" id="ic_steps" min="2" max="6" value="3"><output>3</output></div>
+     <details class="pset"><summary>จัดการ Preset <span class="mu" id="icPstat"></span></summary>
+      <div class="two"><button id="icPsave">บันทึกทับ Preset นี้</button><button id="icPnew">บันทึกเป็นใหม่</button><button id="icPlock">ล็อค Preset</button><button id="icPdef">ตั้งเป็นค่าเริ่มต้น</button></div>
+      <div class="row" id="icPnewrow" hidden><input id="icPname" placeholder="ชื่อ Preset เช่น ดาบ, หมวก" maxlength="24" style="flex:2"><button class="pri" id="icPnewok">บันทึก</button></div>
+      <button id="icPdel" style="width:100%">รีเซ็ตค่าเดิม</button>
+      <p class="mu" style="margin:0">Preset ที่ล็อคจะบันทึกทับหรือลบไม่ได้ · ค่าเริ่มต้นใช้ทุกครั้งที่เปิด · เก็บไว้ในเครื่องนี้</p>
+     </details>
+    </section>
+    <section data-icp="line">
+     <div class="irow"><label for="ic_ow">ความหนาขอบ</label><input type="range" id="ic_ow" min="0" max="16" step="0.5" value="2"><output>2px</output></div>
+     <div class="irow"><label for="ic_oc">สีขอบ</label><input type="color" id="ic_oc" value="#000000"><output></output></div>
+     <label class="chk"><input type="checkbox" id="ic_inner"> เส้นด้านใน (ตามรอยพับ/ขอบชิ้นส่วน)</label>
+     <div class="irow"><label for="ic_it">ความไวเส้นใน</label><input type="range" id="ic_it" min="0" max="1" step="0.05" value="0.5"><output>0.5</output></div>
+     <div class="irow"><label for="ic_lw">หนาเส้นใน</label><input type="range" id="ic_lw" min="1" max="4" value="2"><output>2</output></div>
+     <label class="chk"><input type="checkbox" id="ic_shadow" checked> เงาตกกระทบใต้ไอคอน</label>
+    </section>
+    <section data-icp="file">
+     <div class="irow"><label for="ic_size">ขนาด</label><select id="ic_size"><option>64</option><option>128</option><option selected>256</option><option>512</option></select><output>px</output></div>
+     <div class="irow"><label for="ic_mg">ระยะขอบภาพ</label><input type="range" id="ic_mg" min="0" max="20" value="4"><output>4%</output></div>
+     <div class="irow"><label for="icFname">ชื่อไฟล์</label><input id="icFname" value="icon_item"><output>.png</output></div>
+     <label class="chk"><input type="checkbox" id="icAuto" checked> สร้างใหม่อัตโนมัติเมื่อปรับค่า</label>
+     <button class="pri" id="icGen" style="width:100%">สร้างไอคอน</button>
+    </section>
+    <section data-icp="ref">
+     <div class="two"><label class="btnf"><svg class="i"><use href="#i-up"/></svg>ใส่รูป Reference<input type="file" id="icRef" accept="image/*"></label><button id="icRefClear">ลบรูป</button></div>
+     <div class="irow"><label for="icRo">ซ้อนบนจอ</label><input type="range" id="icRo" min="0" max="100" value="35"><output>35%</output></div>
+     <div class="cmp"><figure><div class="box chkb"><img id="icRefCmp" alt="รูป reference"></div><figcaption>Reference</figcaption></figure><figure><div class="box chkb"><img id="icResCmp" alt="ไอคอนที่สร้าง"></div><figcaption>ผลลัพธ์</figcaption></figure></div>
+     <button id="icPick" style="width:100%">ดูดสีขอบจาก Reference</button>
+     <p class="mu" id="icRefEmpty" style="margin:0">ซ้อนรูปเพื่อเทียบมุมกล้อง · กด “ดูดสี” แล้วแตะรูป reference เพื่อเอาสีมาเป็นสีขอบ</p>
+    </section>
+    <section data-icp="set">
+     <div class="icHist" id="icHist"></div>
+     <div class="row"><button class="pri" id="icZip"><svg class="i"><use href="#i-down"/></svg>ดาวน์โหลดทั้งชุด (.zip)</button><button id="icClear">ล้างชุด</button></div>
+    </section>
+   </div>
+  </aside>
+ </div>
+</section>
+<style>
+/* ---------- Studio home ---------- */
+#studio{position:fixed;inset:0;z-index:19;overflow:auto;background:radial-gradient(120% 90% at 10% 0%,var(--mA) 0,var(--mB) 48%,var(--mC) 100%);padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.st{max-width:1040px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:16px}
+.stHead{display:flex;align-items:center;gap:14px}
+.stLogo{width:64px;height:64px;flex:none;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--em) 40%,transparent))}
+.stName small{display:block;font:600 12.5px "Chakra Petch",sans-serif;color:var(--em);letter-spacing:.12em}
+.stName b{display:block;font:700 40px/1 "Chakra Petch",sans-serif;letter-spacing:.01em}
+.stAcct{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--ln);border-radius:12px;padding:8px 10px 8px 12px;font-size:14px;min-height:50px}
+.stH{font-size:13px;color:var(--mu);letter-spacing:.06em;margin-top:4px}
+.stTools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tool{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;text-align:left;white-space:normal;border-radius:18px;overflow:hidden;background:var(--pn);border:1px solid var(--ln);min-height:0;font-family:Sarabun,sans-serif;font-weight:400;box-shadow:0 10px 30px #0000001f;transition:transform .15s,border-color .15s}
+.tool:hover{border-color:var(--em);background:var(--pn);transform:translateY(-2px)}
+.tool .art{height:128px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink);background:linear-gradient(160deg,var(--pn3),var(--pn2));border-bottom:1px solid var(--ln)}
+.tool .art svg{width:100%;height:100%}
+.artIcon{background:radial-gradient(circle at 50% 40%,#5a4a3c,#2a231d)!important}
+.slotv{width:64px;height:64px;border-radius:9px;background:radial-gradient(circle at 50% 40%,#4a3f35,#2a231d);box-shadow:inset 0 0 0 2px #6b5846,inset 0 3px 8px #0008;display:grid;place-items:center;padding:8px}
+.slotv.on{box-shadow:inset 0 0 0 2px #ffc857,0 0 0 3px #ffc85755,inset 0 3px 8px #0008;transform:scale(1.08)}
+.slotv svg{width:100%;height:100%}
+.tool .tx{padding:14px 16px 16px;display:grid;gap:4px}
+.tool .tx b{font:700 21px/1.15 "Chakra Petch",Sarabun,sans-serif}
+.tool .tx span{color:var(--mu);font-size:14px;line-height:1.45}
+.tool .tx small{color:var(--em);font:600 12.5px "Chakra Petch",Sarabun,sans-serif}
+.tool.soon{opacity:.6;box-shadow:none;border-style:dashed;background:transparent}.tool.soon .art{background:transparent!important;color:var(--mu)}.tool.soon .art svg{width:40px;height:40px}
+.stFoot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:8px}
+@media (max-height:520px){#studio{padding-top:max(10px,env(safe-area-inset-top))}.st{gap:10px}.stLogo{width:44px;height:44px}.stName b{font-size:28px}.stTools{grid-template-columns:repeat(3,minmax(0,1fr))}.tool .art{height:84px}.tool .tx{padding:10px 12px}.tool .tx b{font-size:18px}.tool .tx span{font-size:13px}.slotv{width:48px;height:48px;padding:6px}.stAcct{min-height:42px}}
+@media (max-width:560px){.stName b{font-size:32px}.stLogo{width:52px;height:52px}#stTheme span{display:none}}
+.thGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.thBtn{display:grid;gap:6px;justify-items:start;padding:10px;min-height:0;white-space:normal;text-align:left;border-radius:12px;font-weight:600}
+.thBtn[aria-pressed=true]{background:var(--pn2);color:var(--ink);border-color:var(--em);box-shadow:0 0 0 3px color-mix(in srgb,var(--em) 30%,transparent)}
+.thSw{display:flex;width:100%;height:42px;border-radius:8px;overflow:hidden;border:1px solid #0002}
+.thSw i{flex:1}.thSw i:nth-child(3){flex:.6}.thSw i:nth-child(4){flex:.4}
+.fx{flex:1}
+.mnTop{display:flex;align-items:center;gap:6px;margin:-4px 0 -2px}
+
+/* ---------- Icon maker ---------- */
+#icon{position:fixed;inset:0;z-index:17;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.ictop{display:flex;align-items:center;gap:8px;padding:7px 10px;background:linear-gradient(180deg,var(--topA),var(--topB));border-bottom:1px solid var(--ln)}
+.ictitle{display:grid;line-height:1.15}.ictitle b{font:700 16px "Chakra Petch",Sarabun,sans-serif}.ictitle small{color:var(--mu);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+.icmain{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:0}
+.chkb{background:conic-gradient(var(--chkA) 25%,var(--chkB) 0 50%,var(--chkA) 0 75%,var(--chkB) 0) 0 0/20px 20px}
+.icvp{position:relative;min-height:0;overflow:hidden;touch-action:none}
+.icvp canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#icRefOv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:none}
+.icbusy{position:absolute;right:12px;top:10px;font:600 13px "Chakra Petch",Sarabun,sans-serif;color:var(--em)}
+.icviews{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;max-width:calc(100% - 16px);overflow-x:auto}
+.icviews button{border:0;background:transparent;min-height:38px;padding:3px 12px;font-size:14px;flex:none}
+.icviews button:hover{background:var(--pn3)}
+.icdrop{position:absolute;inset:0;display:none;place-items:center;background:color-mix(in srgb,var(--em) 20%,transparent);border:3px dashed var(--em);font:600 18px "Chakra Petch",Sarabun,sans-serif}
+.icvp.over .icdrop{display:grid}
+.icside{display:flex;flex-direction:column;min-height:0;background:var(--pn);border-left:1px solid var(--ln)}
+.icres{display:flex;gap:12px;padding:12px;border-bottom:1px solid var(--ln);align-items:center}
+.icout{width:136px;height:136px;flex:none;border-radius:12px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--ln)}
+.icout canvas{width:100%;height:100%;object-fit:contain}
+.icresR{flex:1;display:grid;gap:8px}
+.icresR .row button{flex:1;padding:4px 8px;white-space:normal;line-height:1.15;font-size:13.5px}
+#icMeta{margin:0;font-size:12px}
+.icinv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:#1a1511;padding:6px;border-radius:10px;border:2px solid #5a4a3a}
+.slot{aspect-ratio:1;border-radius:6px;background:radial-gradient(circle at 50% 40%,#4a3f35,#2a231d);box-shadow:inset 0 0 0 2px #6b5846,inset 0 3px 8px #0008;display:grid;place-items:center;position:relative;padding:8%;border:0!important;min-height:0!important}
+.slot:hover{background:radial-gradient(circle at 50% 40%,#5a4c40,#2a231d)}
+.slot img{width:100%;height:100%;object-fit:contain}
+.slot.on{box-shadow:inset 0 0 0 2px #ffc857,0 0 0 2px #ffc85766,inset 0 3px 8px #0008}
+.slot b{position:absolute;right:3px;bottom:0;font:700 11px "Chakra Petch",sans-serif;color:#fff;text-shadow:0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 -1px 0 #000}
+.ictabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid var(--ln);overflow-x:auto;flex:none}
+.ictabs button{flex:1 0 auto;border:0;border-radius:9px 9px 0 0;background:transparent;color:var(--mu);border-bottom:2px solid transparent;min-height:40px;padding:4px 8px;font-size:13.5px}
+.ictabs button[aria-pressed=true]{background:var(--pn2);color:var(--ink);border-color:transparent;border-bottom-color:var(--em)}
+.ictabs em{font-style:normal;font-size:11px;background:var(--em);color:var(--onem);border-radius:9px;padding:0 6px}.ictabs em:empty{display:none}
+.icpanes{flex:1;overflow:auto;padding:12px;min-height:0}
+.icpanes section{display:grid;gap:10px;align-content:start}
+.icpanes section:not(.on){display:none}
+.irow{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.2em;align-items:center;gap:8px;min-height:40px;font-size:14px}
+.irow output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mu);font-size:13px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.three button{white-space:normal;line-height:1.2;padding:4px 6px;min-height:42px}
+.three button.on{border-color:var(--em);box-shadow:inset 0 0 0 1px var(--em);color:var(--em)}
+.three svg{width:12px;height:12px;flex:none}.star{color:#e8a317;font-style:normal}
+.btnf{font-family:"Chakra Petch",Sarabun,sans-serif;font-weight:500;background:var(--pn3);border:1px solid var(--bd);border-radius:9px;min-height:40px;padding:4px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;position:relative}
+.btnf.pri{background:linear-gradient(180deg,var(--em2),var(--em));border-color:var(--em);color:var(--onem);font-weight:600}
+.btnf input{position:absolute;opacity:0;width:1px;height:1px}
+.btnf:focus-within{outline:2px solid var(--li);outline-offset:2px}
+.pset{border:1px solid var(--ln);border-radius:12px;padding:6px 10px 10px;display:grid;gap:8px}
+.pset summary{cursor:pointer;font-weight:600;font-size:14px;min-height:34px;display:flex;align-items:center;gap:8px}
+.pset .two button{white-space:normal;line-height:1.2;font-size:13.5px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp figure{margin:0}.cmp figcaption{font-size:12.5px;color:var(--mu);text-align:center;margin-top:4px}
+.cmp .box{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--ln)}
+.cmp img{max-width:100%;max-height:100%;object-fit:contain}
+.cmp img:not([src]){visibility:hidden}
+.picking #icRefCmp{cursor:crosshair;outline:3px solid var(--em)}
+.icHist{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.icHist figure{margin:0;text-align:center;font-size:11.5px;color:var(--mu)}
+.icHist button{width:100%;aspect-ratio:1;height:auto;padding:6px;border-radius:10px}
+.icHist img{width:100%;height:100%;object-fit:contain}
+.icHist figcaption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:860px) and (orientation:portrait){
+ .icmain{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(200px,40dvh) minmax(0,1fr)}
+ .icside{border-left:0;border-top:1px solid var(--ln)}
+ .icres{padding:8px 10px;gap:10px}.icout{width:92px;height:92px}
+}
+@media (max-width:860px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){
+ .icmain{grid-template-columns:minmax(0,1fr) min(370px,48vw)}
+ .ictop{padding:3px 8px}.ictop button{min-height:34px}
+ .icres{padding:6px 8px;gap:8px}.icout{width:78px;height:78px}.icresR{gap:5px}#icMeta{display:none}
+ .ictabs button{min-height:34px;padding:2px 8px;font-size:13px}
+ .icviews{bottom:6px}.icviews button{min-height:32px;padding:2px 9px}
+}
+@media (max-width:420px){#icGen2 span,#icBack span{display:none}}
+</style>
 <div class="toast" id="toast" role="status"></div>
 
 <script>window.addEventListener('error',e=>{const b=document.getElementById('boot');if(b&&b.isConnected)b.textContent='โหลดไม่สำเร็จ: '+(e.message||'ไม่ทราบสาเหตุ')});setTimeout(()=>{const b=document.getElementById('boot');if(b&&b.isConnected)b.textContent='โหลด 3D engine ไม่สำเร็จ — ตรวจการเชื่อมต่อแล้วรีโหลดหน้า'},25000);</script>
@@ -574,6 +817,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
 {
 /* ================= helpers ================= */
@@ -1196,7 +1440,7 @@ $('#bFocus').onclick=focus;$('#bHome').onclick=homeCam;
 $('#bTop').onclick=()=>{const c=orbit.target.clone();camera.position.set(c.x,c.y+T.size*.6,c.z+0.01)};
 window.addEventListener('keydown',e=>{
   if(PV.on){if(e.key==='Escape'){if($('.ov:not([hidden])'))return;W.on?pvView('orbit'):pvExit()}return}
-  if(!$('#menu').hidden&&!$('.ov:not([hidden])'))return;
+  if((APP!=='map'||!$('#menu').hidden)&&!$('.ov:not([hidden])'))return;
   if(e.key==='Shift')shiftDown=true;
   if(e.target.closest&&e.target.closest('input,textarea,select'))return;
   if($('.ov:not([hidden])')&&e.key!=='Escape')return;
@@ -1356,7 +1600,7 @@ $('#bCopy').onclick=async()=>{const ta=$('#copyTa');try{await navigator.clipboar
 /* ================= refresh & loop ================= */
 function refresh(){renderOutliner();renderLib();const n=[...lib.values()].filter(a=>!a.builtin&&!a.missing).length;$('#stat').textContent=`${objects.size} ชิ้น · คลัง ${n} โมเดล`;$('#bUndo').disabled=!past.length;$('#bRedo').disabled=!future.length}
 const clock=new THREE.Clock();
-renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);if(PV.on)pvUpdate(dt);else{orbit.update();if(ref)placeRef()}
+renderer.setAnimationLoop(()=>{if(APP!=='map'||!menuEl.hidden)return;const dt=Math.min(clock.getDelta(),.05);if(PV.on)pvUpdate(dt);else{orbit.update();if(ref)placeRef()}
   if(sc.on&&sc.pt){applyBrush(dt);placeRing(sc.pt)}
   const o=objects.get(sel);if(o&&selBox.visible)selBox.setFromObject(o);renderer.render(scene,vcam)});
 
@@ -1392,7 +1636,7 @@ async function syncNow(manual){
       const res=await Store.mapPut(r.id,JSON.parse(r.json));
       if(res.id!==r.id&&cur.id===r.id){cur.id=res.id;lsSet('tfp-last',res.id)}
     }
-    if(cur.id&&!pending&&!saving&&!/^m/.test(cur.id)&&$('#menu').hidden&&!PV.on){const mod=await Store.mapRemoteMod(cur.id);
+    if(cur.id&&!pending&&!saving&&!/^m/.test(cur.id)&&APP==='map'&&$('#menu').hidden&&!PV.on){const mod=await Store.mapRemoteMod(cur.id);
       if(mod&&mapMod[cur.id]&&mod!==mapMod[cur.id]){await openMap(cur.id);toast('อัปเดตแมพล่าสุดจากอีกเครื่องแล้ว')}}
     if(manual)toast('ซิงก์กับ Google Drive แล้ว');
     flushStatus();
@@ -1404,7 +1648,7 @@ async function afterConnect(){
   try{const ab=await api('about?fields=user(emailAddress,displayName),storageQuota(limit,usage)');G.email=ab.user&&ab.user.emailAddress||G.email;G.quota=ab.storageQuota||null;lsSet('fp-email',G.email)}catch{}
   renderDriveBtn();
   try{await ensureFolders()}catch(e){toast('สร้างโฟลเดอร์ใน Drive ไม่สำเร็จ: '+errMsg(e));return}
-  await syncNow();renderMenu();
+  await syncNow();renderMenu();renderStudio();
   if(pending)flush();
   Store.pruneCache().catch(()=>{});
 }
@@ -1413,7 +1657,7 @@ async function connect(prompt){
   try{if(!G.client)await initAuth();await signIn(prompt);await afterConnect()}
   catch(e){toast(errMsg(e));renderDriveBtn()}
 }
-function onAuthLost(){renderDriveBtn();renderMenu();setStatus('การเชื่อม Drive หมดอายุ — แตะ “เชื่อม Drive”','busy')}
+function onAuthLost(){renderDriveBtn();renderMenu();renderStudio();setStatus('การเชื่อม Drive หมดอายุ — แตะ “เชื่อม Drive”','busy')}
 /* refresh the 1-hour token on any tap before it runs out (a popup needs a tap) */
 let lastTry=0;
 window.addEventListener('pointerdown',()=>{
@@ -1663,9 +1907,273 @@ async function rotScreen(){const o=screen.orientation,to=/landscape/.test(o.type
   try{await o.lock(to);return}catch{}
   try{if(fsOk&&!fsEl())await reqFs();await o.lock(to)}catch{toast('มือถือนี้ไม่ให้แอพหมุนจอเอง — เปิด “หมุนหน้าจออัตโนมัติ” แล้วตะแคงเครื่อง')}}
 $('#bRot').onclick=rotScreen;$('#pvRot').onclick=rotScreen;
-function instUI(){const s=standalone();$('#bInstall').hidden=s;$('#mnInstall').hidden=s;document.body.classList.toggle('app',s)}
+function instUI(){const s=standalone();$('#bInstall').hidden=s;$('#mnInstall').hidden=s;$('#stInstall').hidden=s;document.body.classList.toggle('app',s)}
 try{matchMedia('(display-mode: standalone)').addEventListener('change',instUI)}catch{}
 rotUI();instUI();
+
+/* ================= Studio: home, tools, themes ================= */
+let APP='home';
+const menuEl=$('#menu');
+const THEMES=[['dusk','ม่วงยามค่ำ'],['light','ขาว'],['sand','ขาวครีม'],['graphite','เทาเข้ม'],['ocean','น้ำเงินทะเล'],['forest','เขียวป่า']];
+function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='dusk';document.documentElement.dataset.theme=t;lsSet('studio-theme',t);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--topB').trim()||'#15121a';
+  $$('#thGrid [data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t))}
+function openTheme(){const cs=t=>{document.documentElement.dataset.theme=t;const g=getComputedStyle(document.documentElement),v=k=>g.getPropertyValue(k).trim();return[v('--bg'),v('--pn'),v('--em'),v('--li')]};
+  const cur0=document.documentElement.dataset.theme||'dusk';
+  $('#thGrid').innerHTML=THEMES.map(([k,n])=>{const c=cs(k);return `<button class="thBtn" data-th="${k}" aria-pressed="${k===cur0}"><span class="thSw">${c.map(x=>`<i style="background:${esc(x)}"></i>`).join('')}</span>${esc(n)}</button>`}).join('');
+  document.documentElement.dataset.theme=cur0;$('#ovTheme').hidden=false}
+$('#thGrid').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(b)applyTheme(b.dataset.th)});
+$('#stTheme').onclick=openTheme;$('#icTheme').onclick=openTheme;$('#mnTheme').onclick=openTheme;
+applyTheme(lsGet('studio-theme')||'dusk');
+
+function renderStudio(){
+  const ac=$('#stAcct');
+  ac.innerHTML=authed()?`<svg class="i" style="color:var(--ok)"><use href="#i-cloud"/></svg><span style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(G.email||'Google Drive')}</span><span class="mu">เชื่อม Drive แล้ว</span>`
+    :`<svg class="i"><use href="#i-cloud"/></svg><span class="mu" style="flex:1">${CLIENT_ID?'เชื่อม Google Drive เพื่อเก็บงานและใช้ได้ทุกเครื่อง':'ยังไม่ได้ตั้งค่า Google Drive'}</span><button class="pri" id="stDrive">${CLIENT_ID?'เชื่อม Drive':'ตั้งค่า'}</button>`;
+  const n=[...lib.values()].filter(a=>!a.builtin&&!a.missing).length;$('#stMapInfo').textContent=`คลังโมเดล ${n} ชิ้น`+(cur.id?` · เปิดค้างไว้: ${cur.name}`:'');
+  $('#stInstall').hidden=standalone();
+}
+function goStudio(){if(PV.on)pvExit();if(pending)flush();APP='home';$('#studio').hidden=false;menuEl.hidden=true;$('#icon').hidden=true;renderStudio()}
+function goMap(){APP='map';$('#studio').hidden=true;$('#icon').hidden=true;menuShow()}
+function goIcon(){APP='icon';$('#studio').hidden=true;menuEl.hidden=true;$('#icon').hidden=false;icOpen()}
+$('#studio').addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){t.dataset.tool==='map'?goMap():goIcon();return}if(e.target.closest('#stDrive'))openAcct()});
+$('#stInstall').onclick=()=>$('#bInstall').click();
+$('#stHelp').onclick=()=>{$('#ovHelp').hidden=false};
+$('#mnStudio').onclick=goStudio;
+$('#icBack').onclick=goStudio;
+
+/* ================= Icon maker (lazy: built the first time it opens) ================= */
+let icReady=false;
+function icOpen(){if(icReady)return;icReady=true;try{icInit()}catch(e){icReady=false;toast('เปิดเครื่องมือไอคอนไม่สำเร็จ: '+errMsg(e))}}
+function icInit(){
+const $=id=>document.getElementById(id),F=f=>$('ic_'+f);
+const vp=$('icVp'),IRx={e:1};
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;
+vp.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(25,1,0.01,200);
+const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;
+const hemi=new THREE.HemisphereLight(0xffffff,0x4a5468,1),key=new THREE.DirectionalLight(0xffffff,2),rim=new THREE.DirectionalLight(0xffffff,1);scene.add(hemi,key,rim);
+const root=new THREE.Group();scene.add(root);
+const envV=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;scene.environment=envV;
+new ResizeObserver(()=>{const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(vp);
+function lights(c){const b=+F('bright').value,a=+F('lang').value*Math.PI/180;
+  hemi.intensity=0.35;key.intensity=2.2;rim.intensity=1.2;R.toneMappingExposure=IRx.e=b;
+  key.position.set(Math.sin(a)*3,2.4,Math.cos(a)*3).applyQuaternion(c.quaternion);
+  rim.position.set(-Math.sin(a)*3,1.2,-Math.cos(a)*3-2).applyQuaternion(c.quaternion)}
+R.setAnimationLoop(()=>{if(APP!=='icon')return;ctl.update();lights(cam);R.render(scene,cam)});
+
+/* materials */
+function gradTex(n){const d=new Uint8Array(n*4);for(let i=0;i<n;i++){const v=Math.round(70+185*i/(n-1));d.set([v,v,v,255],i*4)}const t=new THREE.DataTexture(d,n,1);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t}
+function toonOf(m,gm){return new THREE.MeshToonMaterial({color:m.color?m.color.clone():0xffffff,map:m.map||null,gradientMap:gm,transparent:!!m.transparent,opacity:m.opacity??1,alphaTest:m.alphaTest||0,side:m.side,emissive:m.emissive?m.emissive.clone():0,emissiveMap:m.emissiveMap||null,vertexColors:!!m.vertexColors})}
+function applyToon(){const on=F('toon').checked,gm=on?gradTex(+F('steps').value):null;
+  root.traverse(o=>{if(!o.isMesh)return;const orig=o.userData.orig;
+    if(o.userData.toon){[].concat(o.userData.toon).forEach(x=>x.dispose());o.userData.toon=null}
+    if(on){const t=Array.isArray(orig)?orig.map(m=>toonOf(m,gm)):toonOf(orig,gm);o.userData.toon=t;o.material=t}else o.material=orig})}
+
+/* model */
+let curName='',isSample=false;
+const fileBase=n=>String(n).replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N}_-]+/gu,'_').replace(/^_+|_+$/g,'').toLowerCase()||'item';
+function setModel(obj,name,label,keep){
+  root.clear();curName=name;
+  const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3()).length()||1;
+  obj.position.sub(c);const g=new THREE.Group();g.add(obj);g.scale.setScalar(2/s);root.add(g);
+  obj.traverse(m=>{if(m.isMesh){if(!m.userData.orig)m.userData.orig=m.material;m.frustumCulled=false}});
+  applyToon();if(label)$('icName').textContent=label;
+  if(keep){schedule();return}
+  $('icFname').value='icon_'+fileBase(name);setView(P().view);
+}
+function rotateModel(ax){const g=root.children[0];if(!g)return;const o=g.children[0],w=new THREE.Group();w.add(o);w.rotation[ax]=Math.PI/2;w.updateMatrixWorld(true);setModel(w,curName,null,true)}
+$$('[data-icr]').forEach(b=>b.onclick=()=>rotateModel(b.dataset.icr));
+const MM=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.45,metalness:.2,...o});
+function part(g,geo,mat,p,f){const m=new THREE.Mesh(geo,mat);m.position.set(...p);f&&f(m);g.add(m);return m}
+const SAMPLES={
+  gun(){const g=new THREE.Group(),gun=MM(0x2b2e33,{metalness:.8,roughness:.38}),dark=MM(0x16181b,{metalness:.6,roughness:.5}),grip=MM(0x4a3626,{roughness:.75});
+    part(g,new THREE.BoxGeometry(1.5,0.26,0.16),gun,[0.1,0.2,0]);part(g,new THREE.CylinderGeometry(0.05,0.05,0.7,16),dark,[1.15,0.24,0],m=>m.rotation.z=Math.PI/2);
+    part(g,new THREE.BoxGeometry(0.5,0.08,0.06),dark,[0.2,0.38,0]);part(g,new THREE.BoxGeometry(0.22,0.5,0.14),dark,[0.35,-0.15,0],m=>m.rotation.z=-0.15);
+    part(g,new THREE.BoxGeometry(0.24,0.55,0.15),grip,[-0.3,-0.2,0],m=>m.rotation.z=0.3);part(g,new THREE.BoxGeometry(0.75,0.3,0.12),grip,[-0.95,0.12,0],m=>m.rotation.z=-0.08);
+    part(g,new THREE.TorusGeometry(0.1,0.02,8,20,Math.PI),dark,[0.02,0.02,0],m=>m.rotation.z=Math.PI);return g},
+  item(){const g=new THREE.Group(),glass=MM(0xb8302a,{roughness:.12,metalness:.1}),cork=MM(0x9a7449,{roughness:.9}),neck=MM(0xd8e2e6,{roughness:.1,metalness:.3});
+    part(g,new THREE.SphereGeometry(0.6,40,28),glass,[0,0,0]);part(g,new THREE.CylinderGeometry(0.17,0.2,0.45,28),neck,[0,0.75,0]);
+    part(g,new THREE.TorusGeometry(0.19,0.04,10,28),neck,[0,0.97,0],m=>m.rotation.x=Math.PI/2);part(g,new THREE.CylinderGeometry(0.15,0.13,0.25,20),cork,[0,1.08,0]);return g},
+  equip(){const g=new THREE.Group(),steel=MM(0xa9b2bb,{metalness:.85,roughness:.3}),wood=MM(0x6e4a2c,{roughness:.8}),gold=MM(0xc9952f,{metalness:.8,roughness:.3});
+    part(g,new THREE.CylinderGeometry(1,1,0.12,48),wood,[0,0,0],m=>m.rotation.x=Math.PI/2);part(g,new THREE.TorusGeometry(1,0.07,12,48),steel,[0,0,0]);
+    part(g,new THREE.SphereGeometry(0.28,32,16,0,Math.PI*2,0,Math.PI/2),gold,[0,0,0.06],m=>m.rotation.x=Math.PI/2);
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2;part(g,new THREE.SphereGeometry(0.06,12,8),steel,[Math.cos(a)*0.82,Math.sin(a)*0.82,0.07])}
+    part(g,new THREE.BoxGeometry(0.14,1.8,0.04),steel,[0,0,0.07]);part(g,new THREE.BoxGeometry(1.8,0.14,0.04),steel,[0,0,0.07]);return g}
+};
+const NAMES={gun:'ปืน',item:'ยา',equip:'โล่'},FILES={gun:'gun',item:'potion',equip:'shield'};
+function sample(k){isSample=true;k=SAMPLES[k]?k:SAMPLES[P().sample]?P().sample:'item';setModel(SAMPLES[k](),FILES[k],'ตัวอย่าง: '+NAMES[k]+' — นำเข้า GLB หรือเลือกจากคลังเพื่อใช้โมเดลจริง')}
+$$('[data-ics]').forEach(b=>b.onclick=()=>sample(b.dataset.ics));
+async function loadFile(file){$('icBusy').textContent='กำลังโหลด…';
+  try{const g=await parseGLB(await file.arrayBuffer());isSample=false;setModel(g.scene,file.name,file.name)}
+  catch(err){const s=errMsg(err);toast(/draco|ktx/i.test(s)?'ไฟล์บีบอัดแบบ Draco/KTX2 ยังไม่รองรับ — export ใหม่แบบไม่บีบอัด':'โหลดไฟล์ไม่สำเร็จ: '+s)}
+  finally{$('icBusy').textContent=''}}
+$('icGlb').onchange=e=>{const f=e.target.files[0];if(f)loadFile(f);e.target.value=''};
+/* pick a model from the map library (Google Drive) */
+function renderPick(){const q=$('pkSearch').value.trim().toLowerCase();
+  const list=[...lib.values()].filter(a=>!a.builtin&&!a.missing&&(!q||a.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'th'));
+  $('pkGrid').innerHTML=list.map(a=>`<button class="card" data-pk="${esc(a.id)}" title="${esc(a.name)}"><span class="th">${a.thumbUrl?`<img src="${esc(a.thumbUrl)}" alt="">`:'<span class="ph">…</span>'}</span><span class="meta"><b>${esc(a.name)}</b></span></button>`).join('')
+    ||`<p class="mu" style="grid-column:1/-1">${lib.size?'ไม่พบโมเดลที่ค้นหา':'คลังยังว่าง — นำเข้า GLB ในเครื่องมือสร้างแมพ หรือกด “นำเข้า GLB” ที่นี่'}</p>`}
+$('icFromLib').onclick=()=>{$('pkSearch').value='';renderPick();$('ovPick').hidden=false};
+$('pkSearch').oninput=renderPick;
+$('pkGrid').addEventListener('click',async e=>{const b=e.target.closest('[data-pk]');if(!b)return;const a=lib.get(b.dataset.pk);if(!a)return;
+  $('ovPick').hidden=true;$('icBusy').textContent='กำลังโหลด '+a.name+'…';
+  try{await ensureLoaded(a);if(!a.tpl)throw new Error('โหลดโมเดลไม่ได้');isSample=false;setModel(SkeletonUtils.clone(a.tpl),a.name,a.name)}
+  catch(err){toast(errMsg(err))}finally{$('icBusy').textContent=''}});
+
+/* views */
+const VIEWS={f:[0,0.1,1],q:[0.85,0.5,1],i:[1,0.82,1],s:[0,0.03,1],t:[0.001,1,0.2]};
+const dist=()=>1.08/Math.sin(cam.fov*Math.PI/360);
+function setView(k){cam.position.copy(new THREE.Vector3(...(Array.isArray(k)?k:VIEWS[k]))).normalize().multiplyScalar(dist());ctl.target.set(0,0,0);ctl.update();schedule()}
+$$('[data-icv]').forEach(b=>b.onclick=()=>{setView(b.dataset.icv);markDirty()});
+$('icSpin').onclick=()=>{cam.position.sub(ctl.target).applyAxisAngle(new THREE.Vector3(0,1,0),Math.PI/4).add(ctl.target);ctl.update();schedule();markDirty()};
+ctl.addEventListener('end',()=>{schedule();markDirty()});
+
+/* icon render */
+const IR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+IR.outputColorSpace=THREE.SRGBColorSpace;IR.setClearColor(0,0);IR.toneMapping=THREE.ACESFilmicToneMapping;
+const envI=new THREE.PMREMGenerator(IR).fromScene(new RoomEnvironment(),0.04).texture;
+const nMat=new THREE.MeshNormalMaterial(),dMat=new THREE.MeshDepthMaterial();
+function samplePoints(){const pts=[],v=new THREE.Vector3();let total=0;root.updateMatrixWorld(true);
+  root.traverse(o=>{if(o.isMesh)total+=o.geometry.attributes.position.count});const step=Math.max(1,Math.ceil(total/60000));
+  root.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position;
+    for(let i=0;i<p.count;i+=step){v.fromBufferAttribute(p,i);if(o.isSkinnedMesh)o.applyBoneTransform(i,v);v.applyMatrix4(o.matrixWorld);pts.push(v.x,v.y,v.z)}});
+  return pts}
+function pass(c,S,mat){scene.overrideMaterial=mat;scene.environment=envI;IR.toneMappingExposure=IRx.e;IR.setSize(S,S,false);IR.render(scene,c);scene.overrideMaterial=null;scene.environment=envV;
+  const cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(IR.domElement,0,0);return{cv,x,d:x.getImageData(0,0,S,S)}}
+function edt1(f,n,d,v,z){let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;
+  for(let q=1;q<n;q++){let s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]);while(s<=z[k]){k--;s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k])}k++;v[k]=q;z[k]=s;z[k+1]=1e20}
+  k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;d[q]=(q-v[k])*(q-v[k])+f[v[k]]}}
+function edt(mask,S){const D=new Float64Array(S*S),f=new Float64Array(S),d=new Float64Array(S),v=new Int32Array(S),z=new Float64Array(S+1);
+  for(let i=0;i<S*S;i++)D[i]=mask[i]?0:1e20;
+  for(let x=0;x<S;x++){for(let y=0;y<S;y++)f[y]=D[y*S+x];edt1(f,S,d,v,z);for(let y=0;y<S;y++)D[y*S+x]=d[y]}
+  for(let y=0;y<S;y++){for(let x=0;x<S;x++)f[x]=D[y*S+x];edt1(f,S,d,v,z);for(let x=0;x<S;x++)D[y*S+x]=d[x]}return D}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+let icur=null,tm=0;
+function generate(){
+  if(!root.children.length)return;
+  const t0=performance.now(),S=+F('size').value,SS=S*2,t=+F('ow').value,m=Math.round(S*F('mg').value/100),sh=F('shadow').checked,so=sh?Math.max(1,Math.round(S/48)):0;
+  const c=cam.clone();c.aspect=1;c.clearViewOffset();c.updateProjectionMatrix();c.updateMatrixWorld();
+  const pts=samplePoints();if(!pts.length)return;
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;const v=new THREE.Vector3();
+  for(let i=0;i<pts.length;i+=3){v.set(pts[i],pts[i+1],pts[i+2]).applyMatrix4(c.matrixWorldInverse);z0=Math.min(z0,-v.z);z1=Math.max(z1,-v.z);
+    v.applyMatrix4(c.projectionMatrix);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}
+  c.near=Math.max(0.001,z0*0.9);c.far=z1*1.1+0.01;
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,avail=Math.max(4,S/2-t-m-so),h=Math.max(x1-x0,y1-y0)/2*(S/2)/avail;
+  const FF=10000;c.setViewOffset(FF,FF,(cx-h+1)/2*FF,(1-(cy+h))/2*FF,h*FF,h*FF);c.updateMatrixWorld();
+  lights(c);
+  const col=pass(c,SS,null),A=col.d.data,oc=hex(F('oc').value);
+  if(F('inner').checked){
+    const N=pass(c,SS,nMat).d.data,Dp=pass(c,SS,dMat).d.data,sens=+F('it').value,nt=0.25+(1-sens)*1.1,dt=(0.02+(1-sens)*0.2)*255,mk=new Uint8Array(SS*SS);
+    const nd=(i,j)=>{let s=0;for(let k=0;k<3;k++){const a=N[i*4+k]-N[j*4+k];s+=a*a}return Math.sqrt(s)/127.5};
+    for(let y=0;y<SS-1;y++)for(let x=0;x<SS-1;x++){const i=y*SS+x;if(A[i*4+3]<128)continue;
+      for(const j of [i+1,i+SS]){if(A[j*4+3]<128)continue;if(nd(i,j)>nt||Math.abs(Dp[i*4]-Dp[j*4])>dt){mk[i]=1;break}}}
+    const w=+F('lw').value-1,mk2=w?new Uint8Array(SS*SS):mk;
+    if(w)for(let y=0;y<SS;y++)for(let x=0;x<SS;x++){if(!mk[y*SS+x])continue;for(let dy=-w;dy<=w;dy++)for(let dx=-w;dx<=w;dx++){if(dx*dx+dy*dy>w*w+0.5)continue;const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<SS&&Y<SS)mk2[Y*SS+X]=1}}
+    for(let i=0;i<SS*SS;i++)if(mk2[i]&&A[i*4+3]>=128){A[i*4]=oc[0];A[i*4+1]=oc[1];A[i*4+2]=oc[2]}
+    col.x.putImageData(col.d,0,0)}
+  const bc=document.createElement('canvas');bc.width=bc.height=S;const bx=bc.getContext('2d',{willReadFrequently:true});bx.imageSmoothingQuality='high';bx.drawImage(col.cv,0,0,S,S);
+  const B=bx.getImageData(0,0,S,S),b=B.data,n=S*S,mask=new Uint8Array(n);for(let i=0;i<n;i++)mask[i]=b[i*4+3]>=128;
+  const D=t>0?edt(mask,S):null,out=new ImageData(S,S),o=out.data,ra=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=b[i*4+3]/255,oa=D?Math.min(1,Math.max(0,t+0.5-Math.sqrt(D[i]))):0;
+    const r=a+oa*(1-a);ra[i]=r;if(r<=0)continue;for(let k=0;k<3;k++)o[i*4+k]=(b[i*4+k]*a+oc[k]*oa*(1-a))/r;o[i*4+3]=r*255}
+  if(sh){for(let y=S-1;y>=0;y--)for(let x=S-1;x>=0;x--){const i=y*S+x,sx=x-so,sy=y-so;if(sx<0||sy<0)continue;const sa=ra[sy*S+sx]*0.4,a=ra[i];if(sa<=0||a>=1)continue;
+    const r=a+sa*(1-a);for(let k=0;k<3;k++)o[i*4+k]=(o[i*4+k]*a)/r;o[i*4+3]=r*255}}
+  const cv=$('icOut');cv.width=cv.height=S;cv.getContext('2d').putImageData(out,0,0);
+  icur={url:cv.toDataURL('image/png'),name:$('icFname').value.trim()||'icon',S};
+  $('icResCmp').src=icur.url;$('icMeta').textContent=`${S}×${S} px · พื้นใส · ขอบ ${t}px · ${Math.round(performance.now()-t0)} ms`;
+  renderInv();
+}
+function schedule(force){clearTimeout(tm);if(force||$('icAuto').checked)tm=setTimeout(()=>{try{generate()}catch(e){toast('สร้างไอคอนไม่สำเร็จ: '+errMsg(e))}},180)}
+$('icGen').onclick=()=>schedule(true);$('icGen2').onclick=()=>schedule(true);
+
+/* presets */
+const FACTORY={
+  gun:{name:'ปืน',sample:'gun',view:[0.06,0.04,1],fov:8,ow:1.5,mg:3,lang:-30,bright:1.05,shadow:false,desc:'มองด้านข้างแบนๆ เลนส์แคบเกือบ orthographic ปากกระบอกหันขวา ขอบบาง ไม่มีเงา — ถ้าหันผิดทาง กดหมุนแกน Y'},
+  item:{name:'ไอเท็ม',sample:'item',view:[0.85,0.5,1],fov:22,ow:2,mg:5,lang:-40,bright:1,shadow:true,desc:'มุม 3/4 เห็นรูปทรงชัด มีเงาตกกระทบเล็กน้อย เหมาะกับยา อาหาร วัตถุดิบ ของสะสม'},
+  equip:{name:'อุปกรณ์',sample:'equip',view:[0.3,0.22,1],fov:16,ow:2,mg:4,lang:-35,bright:1,shadow:true,desc:'มองหน้าตรงเยื้องเล็กน้อย เลนส์แคบ เหมาะกับเกราะ หมวก โล่ รองเท้า ถุงมือ'}};
+const BASE={oc:'#000000',inner:false,it:0.5,lw:2,toon:false,steps:3,size:'256'};
+const FIELDS=['fov','ow','oc','mg','lang','bright','shadow','inner','it','lw','toon','steps','size'];
+const SKEY='glbicon.presets.v1',LOCK='<svg viewBox="0 0 16 16" aria-label="ล็อค"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg>';
+let store={presets:{},order:[],locked:{},def:'item'};
+try{const j=JSON.parse(localStorage.getItem(SKEY));if(j&&j.presets&&Array.isArray(j.order))store={locked:{},def:'item',...j}}catch{}
+for(const k of Object.keys(FACTORY).reverse()){if(!store.presets[k])store.presets[k]={...BASE,...FACTORY[k]};if(!store.order.includes(k))store.order.unshift(k)}
+const persist=()=>{try{localStorage.setItem(SKEY,JSON.stringify(store))}catch{}};
+let preset=store.presets[store.def]?store.def:'item',pdirty=false,applying=false;
+const P=()=>store.presets[preset];
+function setInput(f,v){const el=F(f);if(el.type==='checkbox')el.checked=!!v;else el.value=v;el.dispatchEvent(new Event('input'))}
+function capture(){const o={};for(const f of FIELDS){const el=F(f);o[f]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value}
+  const d=cam.position.clone().sub(ctl.target).normalize();o.view=[d.x,d.y,d.z].map(n=>+n.toFixed(4));return o}
+function markDirty(){if(applying)return;pdirty=true;renderPresets()}
+function renderPresets(){const el=$('icPresets');el.textContent='';
+  for(const k of store.order){const p=store.presets[k];if(!p)continue;const b=document.createElement('button'),t=document.createElement('span');
+    b.className=k===preset?'on':'';t.textContent=p.name;b.append(t);
+    if(store.locked[k])b.insertAdjacentHTML('beforeend',LOCK);
+    if(store.def===k){const st=document.createElement('i');st.className='star';st.textContent='★';st.title='ค่าเริ่มต้น';b.append(st)}
+    b.onclick=()=>applyPreset(k);el.append(b)}
+  const lk=!!store.locked[preset],fac=!!FACTORY[preset],df=store.def===preset;
+  $('icPsave').disabled=lk||!pdirty;$('icPdel').disabled=lk;$('icPdel').textContent=fac?'รีเซ็ต Preset นี้เป็นค่าเดิม':'ลบ Preset นี้';
+  $('icPlock').textContent=lk?'ปลดล็อค':'ล็อค Preset';$('icPdef').disabled=df;$('icPdef').textContent=df?'★ ค่าเริ่มต้นอยู่แล้ว':'ตั้งเป็นค่าเริ่มต้น';
+  $('icPstat').textContent=[P().name,lk?'ล็อคอยู่':'',pdirty?(lk?'ปรับชั่วคราว':'ยังไม่บันทึก'):''].filter(Boolean).join(' · ');
+  $('icPdesc').textContent=P().desc||'Preset ที่คุณสร้างเอง'}
+function applyPreset(k){preset=k;const p=P();applying=true;for(const f of FIELDS)if(p[f]!==undefined)setInput(f,p[f]);
+  if(isSample||!root.children.length)sample(p.sample);else setView(p.view);applying=false;pdirty=false;renderPresets()}
+$('icPsave').onclick=()=>{if(store.locked[preset])return;Object.assign(P(),capture());persist();pdirty=false;renderPresets();toast('บันทึก Preset “'+P().name+'” แล้ว')};
+$('icPnew').onclick=()=>{$('icPnewrow').hidden=!$('icPnewrow').hidden;if(!$('icPnewrow').hidden)$('icPname').focus()};
+function addPreset(){const name=$('icPname').value.trim()||'Preset ใหม่',key='c'+Date.now();
+  store.presets[key]={...capture(),name,sample:P().sample||'item',desc:''};store.order.push(key);preset=key;persist();
+  $('icPname').value='';$('icPnewrow').hidden=true;pdirty=false;renderPresets();toast('สร้าง Preset “'+name+'” แล้ว')}
+$('icPnewok').onclick=addPreset;$('icPname').addEventListener('keydown',e=>{if(e.key==='Enter')addPreset()});
+$('icPlock').onclick=()=>{if(store.locked[preset])delete store.locked[preset];else store.locked[preset]=true;persist();renderPresets()};
+$('icPdef').onclick=()=>{store.def=preset;persist();renderPresets();toast('ตั้ง “'+P().name+'” เป็นค่าเริ่มต้นแล้ว')};
+$('icPdel').onclick=()=>{const k=preset;if(store.locked[k])return;
+  if(FACTORY[k]){store.presets[k]={...BASE,...FACTORY[k]};persist();applyPreset(k);toast('รีเซ็ต “'+P().name+'” แล้ว');return}
+  const n=store.presets[k].name;delete store.presets[k];store.order=store.order.filter(x=>x!==k);if(store.def===k)store.def='item';persist();applyPreset(store.def);toast('ลบ “'+n+'” แล้ว')};
+
+/* controls */
+const fmt={ic_fov:v=>v+'°',ic_lang:v=>v+'°',ic_ow:v=>v+'px',ic_mg:v=>v+'%',icRo:v=>v+'%'};
+document.querySelectorAll('#icon .irow input[type=range]').forEach(inp=>{const out=inp.parentElement.querySelector('output'),f=()=>out.textContent=(fmt[inp.id]||(v=>v))(inp.value);f();inp.addEventListener('input',f)});
+let lastFov=+F('fov').value;
+F('fov').addEventListener('input',e=>{const nf=+e.target.value,k=Math.sin(lastFov*Math.PI/360)/Math.sin(nf*Math.PI/360);cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);cam.fov=nf;cam.updateProjectionMatrix();lastFov=nf});
+['toon','steps'].forEach(id=>F(id).addEventListener('input',applyToon));
+FIELDS.forEach(id=>F(id).addEventListener('input',()=>{schedule();markDirty()}));
+$('icRo').addEventListener('input',e=>$('icRefOv').style.opacity=e.target.value/100);
+$('icFname').addEventListener('change',()=>{if(icur)icur.name=$('icFname').value.trim()||'icon'});
+function itab(t){$$('[data-ict]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ict===t));$$('[data-icp]').forEach(p=>p.classList.toggle('on',p.dataset.icp===t))}
+$$('[data-ict]').forEach(b=>b.onclick=()=>itab(b.dataset.ict));itab('model');
+
+/* reference */
+function setRef(file){const u=URL.createObjectURL(file);$('icRefOv').src=u;$('icRefOv').style.display='block';$('icRefOv').style.opacity=$('icRo').value/100;$('icRefCmp').src=u}
+$('icRef').onchange=e=>{const f=e.target.files[0];if(f)setRef(f);e.target.value=''};
+$('icRefClear').onclick=()=>{$('icRefOv').style.display='none';$('icRefOv').removeAttribute('src');$('icRefCmp').removeAttribute('src')};
+$('icPick').onclick=()=>{if(!$('icRefCmp').getAttribute('src')){toast('ใส่รูป reference ก่อน');return}const on=document.body.classList.toggle('picking');$('icPick').textContent=on?'แตะที่รูป reference…':'ดูดสีขอบจาก Reference'};
+$('icRefCmp').onclick=e=>{if(!document.body.classList.contains('picking'))return;const im=e.target,r=im.getBoundingClientRect(),cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;const x=cv.getContext('2d');x.drawImage(im,0,0);
+  const px=x.getImageData(Math.floor((e.clientX-r.left)/r.width*cv.width),Math.floor((e.clientY-r.top)/r.height*cv.height),1,1).data;
+  F('oc').value='#'+[px[0],px[1],px[2]].map(n=>n.toString(16).padStart(2,'0')).join('');document.body.classList.remove('picking');$('icPick').textContent='ดูดสีขอบจาก Reference';schedule();markDirty()};
+['dragenter','dragover'].forEach(ev=>vp.addEventListener(ev,e=>{e.preventDefault();vp.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>vp.addEventListener(ev,e=>{e.preventDefault();vp.classList.remove('over')}));
+vp.addEventListener('drop',e=>{for(const f of e.dataTransfer.files){if(/\.(glb|gltf)$/i.test(f.name))loadFile(f);else if(f.type.startsWith('image/'))setRef(f)}});
+
+/* outputs */
+const kept=[];
+const pngName=it=>(it.name||'icon').replace(/[^\p{L}\p{N}_-]+/gu,'_')+'.png';
+function saveIt(it){if(it)save(pngName(it),dataToBlob(it.url))}
+function renderInv(){const items=[icur,...kept].filter(Boolean),el=$('icInv');el.textContent='';
+  for(let i=0;i<5;i++){const s=document.createElement('button');s.className='slot'+(i===0&&icur?' on':'');const it=items[i];
+    if(it){const im=new Image();im.src=it.url;im.alt=it.name;s.append(im);if(i>0){const q=document.createElement('b');q.textContent=String(i);s.append(q)}s.title=pngName(it);s.onclick=()=>saveIt(it)}else s.disabled=true;el.append(s)}}
+function renderHist(){const el=$('icHist');el.textContent='';$('icSetN').textContent=kept.length||'';$('icZip').disabled=!kept.length;$('icClear').disabled=!kept.length;
+  if(!kept.length){el.innerHTML='<p class="mu" style="grid-column:1/-1;margin:0">ยังไม่มี — กด “เก็บเข้าชุด” เพื่อเก็บไอคอนแต่ละชิ้นไว้ แล้วดาวน์โหลดรวมเป็น .zip</p>';return}
+  kept.forEach(it=>{const f=document.createElement('figure'),b=document.createElement('button'),im=new Image(),c=document.createElement('figcaption');b.className='chkb';im.src=it.url;im.alt=it.name;b.append(im);b.onclick=()=>saveIt(it);c.textContent=pngName(it);f.append(b,c);el.append(f)})}
+$('icKeep').onclick=()=>{if(!icur)return;kept.unshift({...icur,name:$('icFname').value.trim()||icur.name});renderInv();renderHist();toast('เก็บ “'+pngName(kept[0])+'” เข้าชุดแล้ว')};
+$('icDl').onclick=()=>{if(icur){icur.name=$('icFname').value.trim()||icur.name;saveIt(icur)}};
+$('icZip').onclick=async()=>{if(!kept.length)return;const files={},used={};
+  for(const it of kept){let n=pngName(it);if(used[n]){used[n]++;n=n.replace(/\.png$/,`_${used[n]}.png`)}else used[n]=1;files[n]=new Uint8Array(await dataToBlob(it.url).arrayBuffer())}
+  save('icons.zip',new Blob([zipSync(files,{level:0})],{type:'application/zip'}))};
+$('icClear').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='ยืนยันล้าง?';setTimeout(()=>{delete b.dataset.arm;b.textContent='ล้างชุด'},3000);return}kept.length=0;delete b.dataset.arm;b.textContent='ล้างชุด';renderInv();renderHist()};
+
+renderHist();applyPreset(preset);
+}
 
 /* ================= boot ================= */
 (async()=>{
@@ -1677,7 +2185,7 @@ rotUI();instUI();
   const cl=await Store.catsGet();cats=(Array.isArray(cl)?cl:DEFAULT_CATS).filter(x=>x&&okId(x.id)).map(x=>({id:x.id,name:String(x.name||'หมวด'),color:okColor(x.color)}));
   for(const m of await Store.libList())if(m&&okId(m.id))lib.set(m.id,libFromMeta(m));
   renderLib();renderDriveBtn();
-  menuShow();
+  goStudio();
   if(!CLIENT_ID){openSetup();setStatus('ยังไม่ได้ตั้งค่า Google Drive','busy');return}
   try{await initAuth()}catch(e){toast(errMsg(e));setStatus('โหลด Google Sign-In ไม่ได้ — ใช้งานแบบออฟไลน์','busy');return}
   if(lsGet('fp-signed'))signIn('').then(afterConnect).catch(()=>{setStatus('แตะ “เชื่อม Drive” เพื่อซิงก์','busy');renderDriveBtn()});
