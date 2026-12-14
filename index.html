@@ -477,6 +477,7 @@ kbd{font:600 10.5px "Chakra Petch",sans-serif;opacity:.6;border:1px solid curren
   <tr><td>ภูมิประเทศ (3)</td><td>กดลากเพื่อปั้น: ยกเนิน · ขุดหลุม · เกลี่ยเรียบ · ปรับระดับ · ขรุขระ · กด Shift ค้าง = กลับด้าน · [ ] ปรับขนาดแปรง</td></tr>
   <tr><td>Outbreak Studio</td><td>หน้าแรกของแอพ เลือกเครื่องมือ: สร้างแมพ หรือ ทำไอคอนไอเท็ม · ปุ่ม “ธีม” เปลี่ยนสีทั้งโปรแกรม (มีธีมขาว)</td></tr>
   <tr><td>แก้ไฟล์ GLB</td><td>นำเข้า GLB → ดูค่า Armature และรายการท่า → เลือกท่าที่จะเก็บ (เดาจากชื่อไฟล์ให้ เช่น Hero_Run) → “แก้ไฟล์ GLB” → ตรวจผล VERIFY / ANIMATION CHECK → ดาวน์โหลดหรือบันทึกลงคลัง</td></tr>
+  <tr><td>ตรวจไฟล์ GLB</td><td>ลากไฟล์ .glb มาวาง หรือเลือกจากคลัง → อ่านจำนวน Polygon, Vertex, ขนาด, Material, Animation และรายละเอียด Texture พร้อมดูโมเดล 3D และโหมด Wireframe / ซ้อนเส้น / Solid</td></tr>
   <tr><td>ทำไอคอน</td><td>ปุ่ม “แบ่งครึ่ง” ใต้จอ: ดูโมเดลกับไอคอนที่ได้คู่กัน ลากเส้นกลางเพื่อปรับขนาด · เลือกโมเดล (นำเข้า GLB = เก็บลงคลังบน Drive) → เลือก Preset/มุมกล้อง → ปรับขอบ → “บันทึกลง Drive” · แท็บ คลังไอคอน: ดาวน์โหลด, แก้ต่อ, ลบ, รวม .zip</td></tr>
   <tr><td>พรีวิว</td><td>ปุ่ม ▶ ด้านบน: ดูแมพเต็มจอ · หมุนรอบ · Isometric (หมุนทีละ 90° ด้วย ⟲ ⟳) · มุมบน · เดินเล่น</td></tr>
   <tr><td>เดินเล่น</td><td>มือถือ: จอยซ้ายล่างเดิน · ลากจอหมุนกล้อง · ปุ่มกระโดด/วิ่ง/มุมมอง · คอม: WASD Space Shift V · เกิดที่ “จุดเกิด” · ตั้งตัวผู้เล่นและขนาดแมพในแท็บ ฉาก</td></tr>
@@ -639,6 +640,10 @@ body.walking .wk{display:block}
       <path d="M170 92V64M170 64l-14-22M170 64l14-22M156 42V20M184 42V20M170 64V30" stroke="var(--li)" stroke-width="5"/><circle cx="170" cy="22" r="7" fill="var(--li)"/></g>
       <rect x="40" y="96" width="60" height="6" rx="3" fill="var(--mu)" opacity=".35"/><rect x="140" y="96" width="60" height="6" rx="3" fill="var(--li)" opacity=".6"/></svg></span>
     <span class="tx"><b>แก้ไฟล์ GLB</b><span>แก้ Armature ที่ Scale/Rotation ค้างจาก FBX และเลือกเก็บเฉพาะ Animation ที่ต้องการ</span><small>นำเข้า GLB → ส่งออก GLB ที่แก้แล้ว</small></span>
+   </button>
+   <button class="tool" data-tool="inspect">
+    <span class="art artInsp"><svg viewBox="0 0 240 110" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="82,18 124,42 124,86 82,102 40,86 40,42" fill="color-mix(in srgb,var(--li) 14%,transparent)" stroke="var(--li)" stroke-width="2.2"/><path d="M82 18v84M40 42l84 44M124 42L40 86M40 42l42 18 42-18M82 60v42" stroke="var(--li)" stroke-opacity=".7" stroke-width="1.5"/><circle cx="82" cy="18" r="3.2" fill="var(--em)"/><circle cx="124" cy="42" r="3.2" fill="var(--em)"/><circle cx="40" cy="42" r="3.2" fill="var(--em)"/><circle cx="82" cy="60" r="3.2" fill="var(--em)"/><rect x="144" y="24" width="66" height="10" rx="5" fill="var(--em)" fill-opacity=".85"/><rect x="144" y="42" width="52" height="8" rx="4" fill="var(--li)" fill-opacity=".75"/><rect x="144" y="58" width="60" height="8" rx="4" fill="var(--ok)" fill-opacity=".75"/><rect x="144" y="74" width="40" height="8" rx="4" fill="var(--mu)" fill-opacity=".5"/></g></svg></span>
+    <span class="tx"><b>ตรวจไฟล์ GLB</b><span>ดูจำนวน Polygon, Vertex, ขนาด, Material, Animation และ Texture ทั้งหมด พร้อมโหมด Wireframe</span><small>ลากไฟล์ GLB มาวางเพื่อตรวจสอบทันที</small></span>
    </button>
    <div class="tool soon"><span class="art artSoon"><svg class="i"><use href="#i-plus"/></svg></span><span class="tx"><b>เครื่องมือถัดไป</b><span>บอก Claude ได้เลยว่าอยากได้อะไรเพิ่ม</span></span></div>
   </div>
@@ -1053,6 +1058,103 @@ input:not([type=range]):not([type=checkbox]):not([type=color]):focus,select:focu
 .fxlog summary{cursor:pointer;font-size:13px;color:var(--mu);min-height:30px;display:flex;align-items:center}
 .fxlog pre{margin:6px 0 0;padding:10px;border-radius:10px;background:var(--field);border:1px solid var(--ln);font:11.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
 .artFix{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--li) 25%,var(--pn3)),var(--pn2))!important}
+</style>
+<section id="inspect" hidden>
+ <header class="ictop">
+  <button class="ghost" id="inBack"><svg class="i"><use href="#i-back"/></svg><span>Outbreak Studio</span></button>
+  <div class="ictitle"><b>ตรวจไฟล์ GLB</b><small id="inName">วิเคราะห์ Polygon · Mesh · Material · Texture</small></div>
+  <span class="fx"></span>
+  <button class="ghost" id="inCopy" hidden title="คัดลอกสรุปข้อมูล">คัดลอกสรุป</button>
+  <button class="ghost" id="inTheme" aria-label="ธีมสี" title="ธีมสี"><svg class="i"><use href="#i-palette"/></svg></button>
+ </header>
+ <div class="icmain">
+  <div class="icvp invp" id="inVp">
+   <div class="fxempty" id="inEmpty"><svg class="i"><use href="#i-up"/></svg><b>ลากไฟล์ .glb มาวางที่นี่</b><span>หรือกด “นำเข้า GLB” ด้านขวา · อ่านจำนวน Polygon, Vertex, Texture และดู Wireframe</span></div>
+   <div class="fxtop glass" id="inMode" hidden>
+    <button data-inm="tex" aria-pressed="true">พื้นผิว</button>
+    <button data-inm="wire">Wireframe</button>
+    <button data-inm="both">ซ้อนเส้น</button>
+    <button data-inm="solid">Solid</button>
+   </div>
+   <div class="invr glass" id="inVctl" hidden>
+    <button id="inFocus" title="จัดกึ่งกลางโมเดล" aria-label="โฟกัส"><svg class="i"><use href="#i-focus"/></svg></button>
+    <button id="inBg" title="สลับพื้นหลัง สว่าง/มืด" aria-label="สลับพื้นหลัง"><svg class="i"><use href="#i-sun"/></svg></button>
+   </div>
+   <div class="inbadge glass" id="inBadge" hidden></div>
+   <div class="fxbar glass" id="inBar" hidden>
+    <span class="inanim" id="inAnimCtl" hidden><button id="inPlay" aria-label="เล่น/หยุด">⏸</button><select id="inClip" aria-label="เลือกท่า"></select></span>
+    <span class="inchecks">
+     <label class="chk"><input type="checkbox" id="inGrid" checked> ตาราง</label>
+     <label class="chk"><input type="checkbox" id="inBox"> กล่องขนาด</label>
+     <label class="chk" id="inBoneWrap" hidden><input type="checkbox" id="inBones"> กระดูก</label>
+     <label class="chk"><input type="checkbox" id="inSpin"> หมุน</label>
+    </span>
+   </div>
+   <div class="icdrop">วางไฟล์ .glb ที่นี่เพื่อตรวจสอบ</div>
+  </div>
+  <aside class="icside">
+   <div class="icpanes fxpanes">
+    <div class="box"><h2>1 · ไฟล์ GLB</h2>
+     <div class="two"><label class="btnf pri"><svg class="i"><use href="#i-up"/></svg>นำเข้า GLB<input type="file" id="inFile" accept=".glb,.gltf,model/gltf-binary"></label><button id="inFromLib"><svg class="i"><use href="#i-grid"/></svg>เลือกจากคลัง</button></div>
+     <p class="mu" id="inFileInfo" style="margin:0">ลากไฟล์ .glb มาวางในจอ หรือเลือกไฟล์เพื่อดูจำนวน Polygon, Vertex, Material, Animation และ Texture</p>
+    </div>
+    <div class="box" id="inSumBox" hidden><h2>2 · ภาพรวมโมเดล</h2>
+     <div class="inkpi" id="inKpi"></div>
+     <div class="fxkv" id="inMeta"></div>
+    </div>
+    <div class="box" id="inTexBox" hidden><h2>3 · Texture <span class="fxchip ok" id="inTexChip"></span></h2>
+     <p class="mu" id="inTexSum" style="margin:0"></p>
+     <div class="intexlist" id="inTexList"></div>
+    </div>
+    <div class="box" id="inMeshBox" hidden><h2>4 · รายการ Mesh <span class="fxchip ok" id="inMeshChip"></span></h2>
+     <div class="inlist" id="inMeshList"></div>
+    </div>
+    <div class="box" id="inMatBox" hidden><h2>5 · Material <span class="fxchip ok" id="inMatChip"></span></h2>
+     <div class="inlist" id="inMatList"></div>
+    </div>
+    <div class="box" id="inAnimBox" hidden><h2>6 · Animation <span class="fxchip ok" id="inAnimChip"></span></h2>
+     <div class="inlist" id="inAnimList"></div>
+    </div>
+   </div>
+  </aside>
+ </div>
+</section>
+<style>
+/* ---------- GLB inspector ---------- */
+#inspect{position:fixed;inset:0;z-index:17;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.invp{background:radial-gradient(circle at 50% 30%,var(--pn3),var(--vpbg))}
+.invp.lightbg{background:radial-gradient(circle at 50% 35%,#ffffff,#dce2ec)}
+.artInsp{background:radial-gradient(circle at 35% 45%,color-mix(in srgb,var(--li) 22%,var(--pn3)),var(--pn2))!important}
+.invr{position:absolute;top:10px;right:10px;display:flex;gap:2px;padding:3px;z-index:2}
+.invr button{width:34px;height:34px;min-height:34px;padding:0;border:0;background:transparent}
+.inbadge{position:absolute;left:10px;top:56px;padding:4px 10px;font:600 12px "Chakra Petch",sans-serif;color:var(--ink);z-index:2;pointer-events:none}
+.inanim{display:flex;align-items:center;gap:6px;flex:1;min-width:120px}
+.inanim button{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;flex:none}
+.inanim select{padding:4px 8px;font-size:13px;min-width:90px}
+.inchecks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-left:auto}
+.inkpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ink{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:9px 10px;display:grid;gap:2px}
+.ink span{font-size:12px;color:var(--mu)}
+.ink b{font:700 19px/1.1 "Chakra Petch",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.ink.hi b{color:var(--em2)}
+.ink small{font-size:11.5px;color:var(--mu)}
+.intexlist{display:grid;gap:8px}
+.intex{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:8px;border:1px solid var(--ln);border-radius:12px;background:var(--pn)}
+.intex .tth{width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--ln);display:grid;place-items:center;font-size:11px;color:var(--mu)}
+.intex .tth img{width:100%;height:100%;object-fit:contain;display:block}
+.intex .ti{display:grid;gap:3px;min-width:0}
+.intex .ti b{font:600 13.5px/1.2 "Chakra Petch",Sarabun,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.intex .ti small{font-size:12px;color:var(--mu)}
+.intags{display:flex;flex-wrap:wrap;gap:4px}
+.intags em{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--li) 18%,transparent);color:var(--li)}
+.intex .tdl{width:34px;height:34px;min-height:34px;padding:0;border-radius:9px}
+.inlist{display:grid;gap:6px;max-height:240px;overflow:auto}
+.inrow{display:grid;gap:2px;padding:7px 9px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);font-size:13px}
+.inrow .rh{display:flex;align-items:baseline;gap:8px}
+.inrow .rh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13.5px "Chakra Petch",Sarabun,sans-serif}
+.inrow .rh span{font:600 12px "Chakra Petch",sans-serif;color:var(--em2);white-space:nowrap}
+.inrow small{color:var(--mu);font-size:12px;overflow-wrap:anywhere}
+@media (max-width:860px){.inbadge{display:none}#inBar{flex-wrap:wrap;gap:6px}}
 </style>
 <canvas id="snowfx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status"></div>
@@ -2352,10 +2454,10 @@ function renderStudio(){
   const n=[...lib.values()].filter(a=>!a.builtin&&!a.missing).length;$('#stMapInfo').textContent=`คลังโมเดล ${n} ชิ้น`+(cur.id?` · เปิดค้างไว้: ${cur.name}`:'');
   $('#stInstall').hidden=standalone();
 }
-function goStudio(){if(PV.on)pvExit();if(pending)flush();APP='home';$('#studio').hidden=false;menuEl.hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;renderStudio()}
-function goMap(){APP='map';$('#studio').hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;menuShow()}
-function goIcon(){APP='icon';$('#studio').hidden=true;menuEl.hidden=true;$('#fix').hidden=true;$('#icon').hidden=false;icOpen()}
-$('#studio').addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){const k=t.dataset.tool;k==='map'?goMap():k==='fix'?goFix():goIcon();return}if(e.target.closest('#stDrive'))openAcct();else if(e.target.closest('#stCid'))copyText(CLIENT_ID,'คัดลอก Client ID แล้ว')});
+function goStudio(){if(PV.on)pvExit();if(pending)flush();APP='home';$('#studio').hidden=false;menuEl.hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;$('#inspect').hidden=true;renderStudio()}
+function goMap(){APP='map';$('#studio').hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;$('#inspect').hidden=true;menuShow()}
+function goIcon(){APP='icon';$('#studio').hidden=true;menuEl.hidden=true;$('#fix').hidden=true;$('#inspect').hidden=true;$('#icon').hidden=false;icOpen()}
+$('#studio').addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){const k=t.dataset.tool;k==='map'?goMap():k==='fix'?goFix():k==='inspect'?goInspect():goIcon();return}if(e.target.closest('#stDrive'))openAcct();else if(e.target.closest('#stCid'))copyText(CLIENT_ID,'คัดลอก Client ID แล้ว')});
 $('#stInstall').onclick=()=>$('#bInstall').click();
 $('#stHelp').onclick=()=>{$('#ovHelp').hidden=false};
 $('#mnStudio').onclick=goStudio;
@@ -2871,17 +2973,18 @@ function suggest(ctx,fileName,want){
 return{open,fix,suggest,guessKind,animLine,MOVES,GFError};
 })();
 /* shared "pick from library" dialog for tools other than the icon maker */
-let pickFor='icon',fxPickHook=null;
+let pickFor='icon',fxPickHook=null,inPickHook=null;
 function renderPickList(){const q=$('#pkSearch').value.trim().toLowerCase();
   const list=[...lib.values()].filter(a=>!a.builtin&&!a.missing&&(!q||a.name.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'th'));
   $('#pkGrid').innerHTML=list.map(a=>`<button class="card" data-pk="${esc(a.id)}" title="${esc(a.name)}"><span class="th">${a.thumbUrl?`<img src="${esc(a.thumbUrl)}" alt="">`:'<span class="ph">…</span>'}</span><span class="meta"><b>${esc(a.name)}</b></span></button>`).join('')
     ||`<p class="mu" style="grid-column:1/-1">${lib.size?'ไม่พบโมเดลที่ค้นหา':'คลังยังว่าง'}</p>`}
-$('#pkGrid').addEventListener('click',e=>{if(pickFor!=='fix')return;const b=e.target.closest('[data-pk]');if(!b)return;e.stopImmediatePropagation();
-  const a=lib.get(b.dataset.pk);$('#ovPick').hidden=true;pickFor='icon';if(a&&fxPickHook)fxPickHook(a)},true);
-$('#pkSearch').addEventListener('input',()=>{if(pickFor==='fix')renderPickList()});
+$('#pkGrid').addEventListener('click',e=>{if(pickFor==='icon')return;const b=e.target.closest('[data-pk]');if(!b)return;e.stopImmediatePropagation();
+  const a=lib.get(b.dataset.pk),target=pickFor;$('#ovPick').hidden=true;pickFor='icon';
+  if(a&&target==='fix'&&fxPickHook)fxPickHook(a);else if(a&&target==='inspect'&&inPickHook)inPickHook(a)},true);
+$('#pkSearch').addEventListener('input',()=>{if(pickFor!=='icon')renderPickList()});
 /* ================= GLB fixer tool (UI) ================= */
 let fxReady=false;
-function goFix(){APP='fix';$('#studio').hidden=true;menuEl.hidden=true;$('#icon').hidden=true;$('#fix').hidden=false;if(!fxReady){fxReady=true;try{fxInit()}catch(e){fxReady=false;toast('เปิดเครื่องมือไม่สำเร็จ: '+errMsg(e))}}}
+function goFix(){APP='fix';$('#studio').hidden=true;menuEl.hidden=true;$('#icon').hidden=true;$('#inspect').hidden=true;$('#fix').hidden=false;if(!fxReady){fxReady=true;try{fxInit()}catch(e){fxReady=false;toast('เปิดเครื่องมือไม่สำเร็จ: '+errMsg(e))}}}
 function fxInit(){
 const $=id=>document.getElementById(id),vp=$('fxVp');
 const KIND={run:'วิ่ง',walk:'เดิน',idle:'ยืนนิ่ง',pick:'ก้ม/หยิบ'};
@@ -2978,6 +3081,313 @@ vp.addEventListener('drop',async e=>{const f=[...e.dataTransfer.files].find(x=>/
 $('fxFromLib').onclick=()=>{pickFor='fix';$('pkSearch').value='';renderPickList();$('ovPick').hidden=false};
 $('fxBack').onclick=goStudio;$('fxTheme').onclick=openTheme;
 fxPickHook=async a=>{try{toast('กำลังโหลด '+a.name+'…');await ensureLoaded(a);if(!a.buf)throw new Error('โหลดไฟล์ไม่ได้');openFile(a.name+'.glb',a.buf.slice(0))}catch(e){toast(errMsg(e))}};
+}
+/* ================= GLB inspector tool (UI) ================= */
+let inReady=false;
+function goInspect(){APP='inspect';$('#studio').hidden=true;menuEl.hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;$('#inspect').hidden=false;if(!inReady){inReady=true;try{inInit()}catch(e){inReady=false;toast('เปิดเครื่องมือตรวจไฟล์ไม่สำเร็จ: '+errMsg(e))}}}
+function inInit(){
+const $=id=>document.getElementById(id),vp=$('inVp');
+const I={name:'',ab:null,model:null,mixer:null,clips:[],bones:null,boxH:null,wireOv:[],origMats:new WeakMap(),mode:'tex',playing:true,lightBg:false,texUrls:[],summary:'',token:0};
+const num=n=>Number(n||0).toLocaleString('th-TH');
+const fmtBytes=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':b>=1024?(b/1024).toFixed(1)+' KB':b+' B';
+const extOf=m=>({png:'png',jpeg:'jpg',jpg:'jpg',webp:'webp',ktx2:'ktx2',avif:'avif'}[String(m||'').split('/').pop().toLowerCase()]||'png');
+const copyFallback=txt=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('คัดลอกสรุปแล้ว')).catch(()=>fbCopy(txt))}else fbCopy(txt)};
+function fbCopy(txt){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();toast('คัดลอกสรุปแล้ว')}catch{toast('คัดลอกไม่สำเร็จ')}}
+
+/* 3D viewport */
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;
+vp.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,0.01,5000),ctl=new OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.autoRotateSpeed=1.8;
+const envTex=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
+scene.environment=envTex;
+scene.add(new THREE.HemisphereLight(0xffffff,0x3d3848,1.1));
+const keyL=new THREE.DirectionalLight(0xffffff,1.8);keyL.position.set(4,7,5);scene.add(keyL);
+const grid=new THREE.GridHelper(10,20,0x7f8899,0x494f5c);grid.material.transparent=true;grid.material.opacity=.45;scene.add(grid);
+const wireOnlyMat=new THREE.MeshBasicMaterial({color:0x66d9ff,wireframe:true});
+const wireOverMat=new THREE.MeshBasicMaterial({color:0xff9466,wireframe:true,transparent:true,opacity:.48,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+cam.position.set(2.5,1.8,3.5);ctl.target.set(0,0.8,0);
+new ResizeObserver(()=>{const w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(vp);
+const clock=new THREE.Clock();
+R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);if(APP!=='inspect')return;if(I.mixer&&I.playing)I.mixer.update(dt);if(I.boxH&&I.boxH.visible&&I.model)I.boxH.setFromObject(I.model);ctl.update();R.render(scene,cam)});
+
+function clearWireOverlay(){for(const m of I.wireOv)if(m.parent)m.parent.remove(m);I.wireOv=[]}
+function applyViewMode(m){
+  I.mode=m;
+  $$('#inMode [data-inm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.inm===m));
+  if(!I.model)return;
+  clearWireOverlay();
+  I.model.traverse(o=>{
+    if(!o.isMesh||o.userData._inOv)return;
+    if(!I.origMats.has(o))I.origMats.set(o,o.material);
+    const orig=I.origMats.get(o);
+    if(m==='tex'){o.material=orig}
+    else if(m==='wire'){o.material=wireOnlyMat}
+    else if(m==='solid'){o.material=solidMat}
+    else if(m==='both'){
+      o.material=orig;
+      const ov=o.isSkinnedMesh?new THREE.SkinnedMesh(o.geometry,wireOverMat):new THREE.Mesh(o.geometry,wireOverMat);
+      ov.userData._inOv=true;ov.renderOrder=2;ov.frustumCulled=false;
+      if(o.isSkinnedMesh&&o.skeleton)ov.bind(o.skeleton,o.bindMatrix);
+      o.add(ov);I.wireOv.push(ov);
+    }
+  });
+}
+$$('#inMode [data-inm]').forEach(b=>b.onclick=()=>applyViewMode(b.dataset.inm));
+
+function fitCamera(){
+  if(!I.model)return;
+  const bb=new THREE.Box3().setFromObject(I.model);if(bb.isEmpty())return;
+  const c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length()||1;
+  ctl.target.copy(c);cam.position.copy(c).add(new THREE.Vector3(.75,.48,1).normalize().multiplyScalar(sz*1.25));
+  cam.near=Math.max(sz/500,0.001);cam.far=Math.max(sz*80,100);cam.updateProjectionMatrix();
+  grid.scale.setScalar(Math.max(sz/5,0.2));grid.position.set(c.x,bb.min.y,c.z);
+}
+$('inFocus').onclick=fitCamera;
+$('inBg').onclick=()=>{I.lightBg=!I.lightBg;vp.classList.toggle('lightbg',I.lightBg)};
+$('inGrid').onchange=e=>{grid.visible=e.target.checked};
+$('inBox').onchange=e=>{if(I.boxH)I.boxH.visible=e.target.checked};
+$('inBones').onchange=e=>{if(I.bones)I.bones.visible=e.target.checked};
+$('inSpin').onchange=e=>{ctl.autoRotate=e.target.checked};
+$('inPlay').onclick=()=>{I.playing=!I.playing;$('inPlay').textContent=I.playing?'⏸':'▶'};
+$('inClip').onchange=e=>playClip(+e.target.value);
+function playClip(idx){
+  if(!I.mixer)return;
+  I.mixer.stopAllAction();
+  const c=I.clips[idx];
+  if(c){I.mixer.clipAction(c).play();I.playing=true;$('inPlay').textContent='⏸'}
+}
+
+/* parse GLB JSON + BIN chunk for exact metadata and embedded textures */
+function parseGlbMeta(ab){
+  const dv=new DataView(ab);
+  let j=null,bin=null;
+  if(ab.byteLength>=20&&dv.getUint32(0,true)===0x46546C67){
+    let off=12;
+    while(off+8<=ab.byteLength){
+      const len=dv.getUint32(off,true),type=dv.getUint32(off+4,true);
+      const data=new Uint8Array(ab,off+8,len);
+      if(type===0x4E4F534A)try{j=JSON.parse(new TextDecoder().decode(data))}catch{}
+      else if(type===0x004E4942&&!bin)bin=data;
+      off+=8+len;
+    }
+  }
+  return{j,bin};
+}
+
+function collectTexUsage(j){
+  const map=new Map();
+  const add=(ti,slot)=>{if(ti===undefined||ti===null)return;const tx=(j.textures||[])[ti];if(!tx||tx.source===undefined)return;
+    const im=tx.source;if(!map.has(im))map.set(im,new Set());map.get(im).add(slot)};
+  for(const m of j.materials||[]){
+    const p=m.pbrMetallicRoughness||{};
+    if(p.baseColorTexture)add(p.baseColorTexture.index,'BaseColor');
+    if(p.metallicRoughnessTexture)add(p.metallicRoughnessTexture.index,'MetallicRoughness');
+    if(m.normalTexture)add(m.normalTexture.index,'Normal');
+    if(m.occlusionTexture)add(m.occlusionTexture.index,'Occlusion');
+    if(m.emissiveTexture)add(m.emissiveTexture.index,'Emissive');
+    const ex=m.extensions||{};
+    if(ex.KHR_materials_specular&&ex.KHR_materials_specular.specularTexture)add(ex.KHR_materials_specular.specularTexture.index,'Specular');
+    if(ex.KHR_materials_transmission&&ex.KHR_materials_transmission.transmissionTexture)add(ex.KHR_materials_transmission.transmissionTexture.index,'Transmission');
+    if(ex.KHR_materials_clearcoat&&ex.KHR_materials_clearcoat.clearcoatTexture)add(ex.KHR_materials_clearcoat.clearcoatTexture.index,'Clearcoat');
+  }
+  return map;
+}
+
+function imgDims(url){return new Promise(res=>{const im=new Image();im.onload=()=>res({w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>res({w:0,h:0});im.src=url})}
+
+async function extractTextures(j,bin,sceneObj){
+  for(const u of I.texUrls)try{URL.revokeObjectURL(u)}catch{}
+  I.texUrls=[];
+  const list=[];
+  if(j&&Array.isArray(j.images)&&j.images.length){
+    const usage=collectTexUsage(j);
+    for(let i=0;i<j.images.length;i++){
+      const im=j.images[i],mime=im.mimeType||'image/png';
+      let bytes=0,blob=null,url='',w=0,h=0;
+      if(im.bufferView!==undefined&&j.bufferViews&&j.bufferViews[im.bufferView]&&bin){
+        const bv=j.bufferViews[im.bufferView],bo=bv.byteOffset||0,bl=bv.byteLength||0;
+        bytes=bl;
+        if(bo+bl<=bin.byteLength){blob=new Blob([bin.subarray(bo,bo+bl)],{type:mime});url=URL.createObjectURL(blob);I.texUrls.push(url);
+          if(!/ktx2/i.test(mime)){const d=await imgDims(url);w=d.w;h=d.h}}
+      }else if(typeof im.uri==='string'&&im.uri.startsWith('data:')){
+        blob=dataToBlob(im.uri);bytes=blob.size;url=URL.createObjectURL(blob);I.texUrls.push(url);
+        const d=await imgDims(url);w=d.w;h=d.h;
+      }
+      const vram=w&&h?Math.round(w*h*4*1.333):0;
+      list.push({i,name:im.name||`Texture_${i}`,mime,bytes,w,h,vram,url,blob,slots:[...(usage.get(i)||[])]});
+    }
+  }else if(sceneObj){
+    const seen=new Set();
+    sceneObj.traverse(o=>{if(!o.isMesh)return;for(const mat of[].concat(o.material)){if(!mat)continue;
+      for(const [k,lbl] of [['map','BaseColor'],['normalMap','Normal'],['roughnessMap','Roughness'],['metalnessMap','Metalness'],['aoMap','Occlusion'],['emissiveMap','Emissive']]){
+        const t=mat[k];if(!t||!t.image||seen.has(t.image))continue;seen.add(t.image);
+        const w=t.image.width||0,h=t.image.height||0;
+        list.push({i:list.length,name:t.name||`${lbl}_${list.length}`,mime:'image/*',bytes:0,w,h,vram:w&&h?Math.round(w*h*4*1.333):0,url:'',blob:null,slots:[lbl]});
+      }}});
+  }
+  return list;
+}
+
+async function openFile(name,ab){
+  const tk=++I.token;
+  I.name=name;I.ab=ab;
+  $('inName').textContent=name;
+  $('inFileInfo').textContent=`กำลังวิเคราะห์ ${name} (${fmtBytes(ab.byteLength)})…`;
+  let g;
+  try{g=await parseGLB(ab.slice(0))}
+  catch(e){if(tk!==I.token)return;const m=errMsg(e);$('inFileInfo').innerHTML=`<b style="color:var(--em)">อ่านไฟล์ไม่ได้:</b> ${esc(/draco/i.test(m)?'ไฟล์บีบอัดแบบ Draco ยังไม่รองรับ':m)}`;return}
+  if(tk!==I.token)return;
+
+  /* clean previous scene objects */
+  clearWireOverlay();
+  if(I.model)scene.remove(I.model);
+  if(I.bones){scene.remove(I.bones);I.bones=null}
+  if(I.boxH){scene.remove(I.boxH);I.boxH=null}
+  if(I.mixer){I.mixer.stopAllAction();I.mixer=null}
+
+  I.model=g.scene;I.clips=g.animations||[];
+  scene.add(I.model);I.model.updateMatrixWorld(true);
+  I.boxH=new THREE.BoxHelper(I.model,0xa99bff);I.boxH.visible=$('inBox').checked;scene.add(I.boxH);
+
+  /* analyze geometry, meshes, materials, bones */
+  let totalTris=0,totalVerts=0,totalLines=0,totalPoints=0,totalMorphs=0,nodeCount=0,skinnedCount=0;
+  const meshes=[],matSet=new Set(),boneSet=new Set(),uvSet=new Set();
+  let hasNorm=false,hasTan=false,hasVCol=false;
+  I.model.traverse(o=>{
+    nodeCount++;
+    if(o.isBone)boneSet.add(o);
+    if(o.isSkinnedMesh&&o.skeleton){skinnedCount++;o.skeleton.bones.forEach(b=>boneSet.add(b))}
+    if(o.isLine||o.isLineSegments){const p=o.geometry&&o.geometry.attributes.position;if(p)totalLines+=o.geometry.index?o.geometry.index.count/2:p.count/2}
+    if(o.isPoints){const p=o.geometry&&o.geometry.attributes.position;if(p)totalPoints+=p.count}
+    if(!o.isMesh)return;
+    const geo=o.geometry,pos=geo&&geo.attributes.position;
+    const verts=pos?pos.count:0;
+    const tris=geo&&geo.index?Math.floor(geo.index.count/3):Math.floor(verts/3);
+    totalTris+=tris;totalVerts+=verts;
+    if(geo){
+      if(geo.attributes.normal)hasNorm=true;
+      if(geo.attributes.tangent)hasTan=true;
+      if(geo.attributes.color)hasVCol=true;
+      for(const ak of Object.keys(geo.attributes))if(/^uv\d*$/.test(ak))uvSet.add(ak);
+      if(geo.morphAttributes&&geo.morphAttributes.position)totalMorphs+=geo.morphAttributes.position.length;
+    }
+    const ms=[].concat(o.material).filter(Boolean);ms.forEach(m=>matSet.add(m));
+    meshes.push({name:o.name||`Mesh_${meshes.length+1}`,tris,verts,mat:ms.map(m=>m.name||m.type).join(', ')||'-',skinned:!!o.isSkinnedMesh,morphs:(geo&&geo.morphAttributes&&geo.morphAttributes.position)?geo.morphAttributes.position.length:0});
+  });
+
+  if(boneSet.size){I.bones=new THREE.SkeletonHelper(I.model);I.bones.visible=$('inBones').checked;scene.add(I.bones);$('inBoneWrap').hidden=false}
+  else $('inBoneWrap').hidden=true;
+
+  if(I.clips.length){
+    I.mixer=new THREE.AnimationMixer(I.model);
+    $('inClip').innerHTML=I.clips.map((c,i)=>`<option value="${i}">[${i}] ${esc(c.name||'Anim_'+i)} (${c.duration.toFixed(2)}s)</option>`).join('');
+    $('inAnimCtl').hidden=false;playClip(0);
+  }else $('inAnimCtl').hidden=true;
+
+  fitCamera();
+  applyViewMode(I.mode);
+  $('inEmpty').hidden=true;$('inMode').hidden=false;$('inVctl').hidden=false;$('inBar').hidden=false;$('inBadge').hidden=false;$('inCopy').hidden=false;
+
+  /* bounding box dimensions */
+  const bb=new THREE.Box3().setFromObject(I.model);
+  const dim=bb.isEmpty()?new THREE.Vector3():bb.getSize(new THREE.Vector3());
+
+  /* parse raw GLB json + textures */
+  const{j,bin}=parseGlbMeta(ab);
+  const textures=await extractTextures(j,bin,I.model);
+  if(tk!==I.token)return;
+
+  const texBytes=textures.reduce((s,t)=>s+t.bytes,0);
+  const texVram=textures.reduce((s,t)=>s+t.vram,0);
+  const maxRes=textures.reduce((m,t)=>Math.max(m,t.w,t.h),0);
+  const exts=(j&&j.extensionsUsed)||[];
+  const gen=(j&&j.asset&&j.asset.generator)||'-';
+  const gltfVer=(j&&j.asset&&j.asset.version)||'2.0';
+
+  $('inFileInfo').textContent=`${name} · ${fmtBytes(ab.byteLength)} · glTF ${gltfVer}`;
+  $('inBadge').textContent=`${num(totalTris)} Polygons · ${num(totalVerts)} Verts · ${textures.length} Textures`;
+
+  /* 2. Summary KPIs + metadata */
+  $('inSumBox').hidden=false;
+  $('inKpi').innerHTML=`
+    <div class="ink hi"><span>Polygons (Triangles)</span><b>${num(totalTris)}</b><small>${meshes.length} Mesh</small></div>
+    <div class="ink"><span>Vertices (จุดยอด)</span><b>${num(totalVerts)}</b><small>${uvSet.size?uvSet.size+' UV':'ไม่มี UV'}${hasNorm?' · Normal':''}</small></div>
+    <div class="ink"><span>Textures</span><b>${textures.length}</b><small>${textures.length?(texBytes?fmtBytes(texBytes):'ฝังในฉาก')+(maxRes?` · สูงสุด ${maxRes}px`:''):'ไม่มี Texture'}</small></div>
+    <div class="ink"><span>ขนาดไฟล์</span><b>${fmtBytes(ab.byteLength)}</b><small>${texVram?'VRAM ≈ '+fmtBytes(texVram):matSet.size+' Material'}</small></div>`;
+  const dimStr=`${dim.x.toFixed(2)} × ${dim.y.toFixed(2)} × ${dim.z.toFixed(2)} ม.`;
+  $('inMeta').innerHTML=`
+    <span>ขนาด (W×H×D)</span><b>${dimStr}</b>
+    <span>Materials</span><b>${matSet.size}</b>
+    <span>Nodes / Meshes</span><b>${num(nodeCount)} nodes · ${num(meshes.length)} meshes${skinnedCount?` (${skinnedCount} skinned)`:''}</b>
+    <span>Bones / Morphs</span><b>${num(boneSet.size)} กระดูก · ${num(totalMorphs)} blendshapes</b>
+    <span>Animations</span><b>${I.clips.length} ท่า</b>
+    <span>Attributes</span><b>${[hasNorm&&'Normal',hasTan&&'Tangent',hasVCol&&'VertexColor',uvSet.size&&`UV(${[...uvSet].join(',')})`].filter(Boolean).join(', ')||'-'}</b>
+    ${totalLines||totalPoints?`<span>Lines / Points</span><b>${num(totalLines)} lines · ${num(totalPoints)} points</b>`:''}
+    <span>Generator</span><b>${esc(gen)}</b>
+    ${exts.length?`<span>Extensions</span><b>${esc(exts.join(', '))}</b>`:''}`;
+
+  /* 3. Textures */
+  $('inTexBox').hidden=false;
+  $('inTexChip').textContent=`${textures.length} รูป`;
+  $('inTexChip').className='fxchip '+(textures.length?'ok':'bad');
+  $('inTexSum').textContent=textures.length?`ขนาดในไฟล์รวม ${fmtBytes(texBytes)} · หน่วยความจำ VRAM โดยประมาณ ${fmtBytes(texVram)} (RGBA + Mipmaps)`:'ไม่พบ Texture ในไฟล์นี้ (ใช้สีหรือ Material เปล่า)';
+  $('inTexList').innerHTML=textures.map((t,idx)=>`
+    <div class="intex">
+      <div class="tth chkb">${t.url&&!/ktx2/i.test(t.mime)?`<img src="${esc(t.url)}" alt="">`:esc(extOf(t.mime).toUpperCase())}</div>
+      <div class="ti">
+        <b title="${esc(t.name)}">${esc(t.name)}</b>
+        <small>${t.w&&t.h?`${t.w}×${t.h} px`:'ไม่ทราบขนาด'} · ${esc(extOf(t.mime).toUpperCase())}${t.bytes?' · '+fmtBytes(t.bytes):''}${t.vram?' · VRAM ≈ '+fmtBytes(t.vram):''}</small>
+        ${t.slots.length?`<div class="intags">${t.slots.map(s=>`<em>${esc(s)}</em>`).join('')}</div>`:''}
+      </div>
+      ${t.blob?`<button class="tdl" data-tdl="${idx}" title="ดาวน์โหลด Texture" aria-label="ดาวน์โหลด"><svg class="i"><use href="#i-down"/></svg></button>`:'<span></span>'}
+    </div>`).join('');
+  $('inTexList').onclick=e=>{const b=e.target.closest('[data-tdl]');if(!b)return;const t=textures[+b.dataset.tdl];if(t&&t.blob)save(`${t.name}.${extOf(t.mime)}`,t.blob)};
+
+  /* 4. Meshes */
+  $('inMeshBox').hidden=false;
+  $('inMeshChip').textContent=`${meshes.length} ชิ้น`;
+  const sortedMeshes=[...meshes].sort((a,b)=>b.tris-a.tris);
+  $('inMeshList').innerHTML=sortedMeshes.map(m=>`
+    <div class="inrow"><div class="rh"><b title="${esc(m.name)}">${esc(m.name)}</b><span>${num(m.tris)} tris</span></div>
+    <small>${num(m.verts)} verts · Mat: ${esc(m.mat)}${m.skinned?' · Skinned':''}${m.morphs?` · ${m.morphs} morphs`:''}</small></div>`).join('')||'<p class="mu" style="margin:0">ไม่พบ Mesh</p>';
+
+  /* 5. Materials */
+  const matList=[...matSet];
+  $('inMatBox').hidden=false;
+  $('inMatChip').textContent=`${matList.length} แบบ`;
+  $('inMatList').innerHTML=matList.map((m,i)=>{
+    const maps=[['map','BaseColor'],['normalMap','Normal'],['roughnessMap','Roughness'],['metalnessMap','Metalness'],['aoMap','AO'],['emissiveMap','Emissive']].filter(([k])=>m[k]).map(([,l])=>l);
+    const props=[m.side===THREE.DoubleSide&&'DoubleSided',m.transparent&&'Transparent',m.alphaTest>0&&`AlphaTest(${m.alphaTest})`].filter(Boolean);
+    return `<div class="inrow"><div class="rh"><b>${esc(m.name||`Material_${i+1}`)}</b><span>${esc(m.type.replace(/^Mesh|Material$/g,''))}</span></div>
+    <small>${maps.length?'Maps: '+maps.join(', '):'ไม่มี Texture Map'}${props.length?' · '+props.join(', '):''}</small></div>`;
+  }).join('')||'<p class="mu" style="margin:0">ไม่พบ Material</p>';
+
+  /* 6. Animations */
+  $('inAnimBox').hidden=!I.clips.length;
+  $('inAnimChip').textContent=`${I.clips.length} ท่า`;
+  $('inAnimList').innerHTML=I.clips.map((c,i)=>`<div class="inrow"><div class="rh"><b>[${i}] ${esc(c.name||'Anim_'+i)}</b><span>${c.duration.toFixed(2)} วิ</span></div><small>${c.tracks.length} tracks</small></div>`).join('');
+
+  /* build plain-text summary for Copy button */
+  I.summary=[
+    `ไฟล์: ${name} (${fmtBytes(ab.byteLength)}, glTF ${gltfVer})`,
+    `Polygons (Triangles): ${num(totalTris)} | Vertices: ${num(totalVerts)}`,
+    `ขนาด (W×H×D): ${dimStr}`,
+    `Meshes: ${meshes.length} | Materials: ${matList.length} | Bones: ${boneSet.size} | Animations: ${I.clips.length}`,
+    `Textures: ${textures.length} (ในไฟล์ ${fmtBytes(texBytes)}, VRAM ≈ ${fmtBytes(texVram)})`,
+    ...textures.map(t=>`  - ${t.name}: ${t.w}×${t.h} ${extOf(t.mime).toUpperCase()} (${fmtBytes(t.bytes)}) [${t.slots.join(', ')||'-'}]`)
+  ].join('\n');
+}
+
+$('inCopy').onclick=()=>{if(I.summary)copyFallback(I.summary)};
+$('inFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)openFile(f.name,await f.arrayBuffer())};
+['dragenter','dragover'].forEach(ev=>vp.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();vp.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>vp.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();vp.classList.remove('over')}));
+vp.addEventListener('drop',async e=>{e.stopPropagation();const f=[...e.dataTransfer.files].find(x=>/\.(glb|gltf)$/i.test(x.name));if(f)openFile(f.name,await f.arrayBuffer());else toast('รองรับเฉพาะไฟล์ .glb / .gltf')});
+$('inFromLib').onclick=()=>{pickFor='inspect';$('pkSearch').value='';renderPickList();$('ovPick').hidden=false};
+$('inBack').onclick=goStudio;$('inTheme').onclick=openTheme;
+inPickHook=async a=>{try{toast('กำลังโหลด '+a.name+'…');await ensureLoaded(a);if(!a.buf)throw new Error('โหลดไฟล์ไม่ได้');openFile(a.name+'.glb',a.buf.slice(0))}catch(e){toast(errMsg(e))}};
 }
 /* ================= boot ================= */
 (async()=>{
