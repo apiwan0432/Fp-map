@@ -1211,6 +1211,7 @@ input:not([type=range]):not([type=checkbox]):not([type=color]):focus,select:focu
 <span role="group" aria-label="ขนาดการ์ด" style="display:flex;gap:4px;align-items:center"><button id="dcOut" aria-label="ย่อ">−</button><input id="dcZoom" type="range" min="110" max="420" step="10" value="210" aria-label="ขนาดการ์ด" style="width:110px"><button id="dcIn" aria-label="ขยาย">+</button></span>
 <button id="dcAll">เลือกทั้งหมด</button><button id="dcDlSel" disabled>ดาวน์โหลดที่เลือก</button>
 <button class="pri" id="dcAdd">+ นำเข้า GLB</button><input id="dcFile" type="file" accept=".glb" multiple hidden></div>
+<div style="display:flex;gap:8px;align-items:center;padding:6px 14px"><span id="dcSync" class="mu" role="status" style="flex:1"></span><button id="dcSyncBtn">ซิงก์กับ Drive</button></div>
 <div class="db"><div id="dcGrid"></div><div class="side2" role="dialog" aria-label="ดูโมเดล"><div id="dcBar"><button id="dcClose">← กลับไปคลัง</button><button id="dcPrev">‹ ก่อนหน้า</button><button id="dcNext">ถัดไป ›</button></div><div id="dcView"></div><div id="dcInfo"></div></div></div>
 </div>
 <script>window.addEventListener('error',e=>{const b=document.getElementById('boot');if(b&&b.isConnected)b.textContent='โหลดไม่สำเร็จ: '+(e.message||'ไม่ทราบสาเหตุ')});setTimeout(()=>{const b=document.getElementById('boot');if(b&&b.isConnected)b.textContent='โหลด 3D engine ไม่สำเร็จ — ตรวจการเชื่อมต่อแล้วรีโหลดหน้า'},25000);</script>
@@ -2538,10 +2539,59 @@ function stats(root){
   for(const t of[].concat(m.material)){mats.add(t);for(const k in t)if(t[k]&&t[k].isTexture)tex.add(t[k].source)}});
  return{tri:Math.round(tri),vert,mat:mats.size,tex:tex.size};
 }
+const stat=t=>{$('#dcSync').textContent=t;$('#dcSyncBtn').textContent=authed()?'ซิงก์ตอนนี้':'เชื่อม Drive'};
+const put=x=>D.db.req('m','readwrite',s=>s.put(x,x.id));
+const forget=async id=>{await D.db.req('m','readwrite',s=>s.delete(id));D.items.delete(id);D.pick.delete(id)};
+const dataURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)});
+let folder=null;
+async function decoFolder(){
+ await ensureFolders();
+ folder=await findOne(`'${F.root}' in parents and appProperties has {key='fp' and value='decorations'}`)||await mkFolder('decorations',F.root,'decorations');
+ return folder.id;
+}
+async function getBlob(x){
+ if(x.blob)return x.blob;
+ if(!authed())throw authErr();
+ toast('กำลังโหลด '+x.name+' จาก Drive…');
+ x.blob=await api(`files/${x.driveId}?alt=media`,{},'blob');await put(x);return x.blob;
+}
+async function doSync(){
+ if(!authed()){stat('ยังไม่ได้เชื่อม Drive · โมเดลที่เพิ่มจะอยู่ในเครื่องนี้เท่านั้น');return}
+ stat('กำลังซิงก์…');
+ const fid=await decoFolder(),files=[];let page='';
+ do{const r=await api(`files?q=${qe(`'${fid}' in parents and trashed=false`)}&fields=nextPageToken,files(id,size,name,modifiedTime,appProperties)&pageSize=1000&spaces=drive${page?'&pageToken='+page:''}`);files.push(...r.files);page=r.nextPageToken}while(page);
+ const thumbs=new Map(),remote=new Map();
+ for(const f of files){const p=f.appProperties||{};if(p.fp==='decothumb')thumbs.set(p.did,f.id);if(p.fp==='deco')remote.set(p.did,f)}
+ for(const[did,f]of remote){
+  const old=D.items.get(did);
+  if(old&&(old.dirty||old.rev===f.modifiedTime))continue;
+  const p=f.appProperties,tid=thumbs.get(did);let thumb='';
+  if(tid)try{thumb=await dataURL(await api(`files/${tid}?alt=media`,{},'blob'))}catch{}
+  const x={id:did,driveId:f.id,thumbId:tid,rev:f.modifiedTime,name:f.name.replace(/\.glb$/i,''),size:+f.size,tri:+p.tri,vert:+p.vert,mat:+p.mat,tex:+p.tex,thumb,blob:null};
+  D.items.set(did,x);await put(x);
+ }
+ for(const x of[...D.items.values()]){
+  if(x.dirty||!x.driveId){
+   stat('กำลังอัปโหลด '+x.name+'…');
+   const png=await(await fetch(x.thumb)).blob(),tm={name:x.id+'.png',appProperties:{fp:'decothumb',did:x.id}};
+   x.thumbId=thumbs.get(x.id)||x.thumbId;
+   if(x.thumbId)await api(`${UAPI}/${x.thumbId}?uploadType=media&fields=id`,{method:'PATCH',headers:{'Content-Type':'image/png'},body:png});
+   else x.thumbId=(await multipart('POST',UAPI,{...tm,parents:[fid]},png,'image/png')).id;
+   const had=remote.get(x.id)?.id||x.driveId,meta={name:x.name+'.glb',appProperties:{fp:'deco',did:x.id,tri:''+x.tri,vert:''+x.vert,mat:''+x.mat,tex:''+x.tex}};
+   if(!had)meta.parents=[fid];
+   const r=await resumable(had?'PATCH':'POST',had?`${UAPI}/${had}`:UAPI,meta,x.blob,q=>stat(`กำลังอัปโหลด ${x.name} ${Math.round(q*100)}%`));
+   x.driveId=r.id||had;x.rev=r.modifiedTime;x.dirty=false;await put(x);
+  }else if(!remote.has(x.id)){
+   try{if((await api(`files/${x.driveId}?fields=trashed`)).trashed)await forget(x.id)}catch(e){if(e.code==='auth')throw e}
+  }
+ }
+ draw();stat('ซิงก์แล้ว · เครื่องอื่นที่เชื่อมบัญชีเดียวกันโหลดได้');
+}
+const sync=()=>queue=queue.then(doSync).catch(e=>{draw();stat('ซิงก์ไม่สำเร็จ: '+errMsg(e))});
 async function open(){
  APP='deco';$('#studio').hidden=true;$('#deco').hidden=false;
  D.ready=D.ready||(async()=>{D.db.db=await D.db.open('fp-deco',['m']);for(const x of await D.db.req('m','readonly',s=>s.getAll())||[])D.items.set(x.id,x)})();
- await D.ready;viewer();draw();info();
+ await D.ready;viewer();draw();info();sync();
 }
 function draw(){
  const q=$('#dcQ').value.trim().toLowerCase(),list=[...D.items.values()].filter(x=>x.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
@@ -2555,7 +2605,7 @@ function info(){
 }
 async function show(id){
  D.cur=id;$('#deco .side2').classList.add('open');draw();info();const v0=viewer();if(v0.obj)v0.obj.visible=false;const n=++D.seq,x=D.items.get(id);
- try{const g=await parseGLB(await x.blob.arrayBuffer());if(n===D.seq)mount(g.scene);else drop3d(g.scene)}catch{toast('เปิด '+x.name+' ไม่ได้')}
+ try{const g=await parseGLB(await(await getBlob(x)).arrayBuffer());if(n===D.seq)mount(g.scene);else drop3d(g.scene)}catch{toast('เปิด '+x.name+' ไม่ได้')}
 }
 const same=n=>[...D.items.values()].find(x=>x.name.toLowerCase()===n.toLowerCase());
 const freeName=n=>{let i=2;while(same(`${n}_${i}`))i++;return`${n}_${i}`};
@@ -2581,19 +2631,19 @@ async function add(files){
    if(c.a==='skip'){skip++;continue}
    if(c.a==='rename'){name=c.name;old=null}}
   try{const g=await parseGLB(await f.arrayBuffer()),st=stats(g.scene);D.seq++;mount(g.scene);const v=viewer();v.r.setSize(400,400,false);v.cam.aspect=1;v.cam.updateProjectionMatrix();v.r.render(v.scene,v.cam);
-   const x={id:old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,size:f.size,blob:f.slice(0,f.size,'model/gltf-binary'),thumb:viewer().r.domElement.toDataURL('image/png'),...st};
+   const x={id:old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,size:f.size,blob:f.slice(0,f.size,'model/gltf-binary'),thumb:viewer().r.domElement.toDataURL('image/png'),driveId:old?.driveId,thumbId:old?.thumbId,dirty:true,...st};
    D.items.set(x.id,x);ok++;
    if(await D.db.req('m','readwrite',s=>s.put(x,x.id))===null)toast('บันทึกลงเครื่องไม่ได้ โมเดลจะหายเมื่อปิดหน้า');
   }catch{bad.push(f.name)}
  }
- draw();
+ draw();sync();
  toast(`นำเข้า ${ok} ไฟล์`+(skip?` · ข้าม ${skip}`:'')+(bad.length?` · ไม่สำเร็จ: ${bad.join(', ')}`:''));
 }
 async function dlSelected(){
  const list=[...D.pick].map(i=>D.items.get(i));
- if(list.length===1)return save(list[0].name+'.glb',list[0].blob);
+ if(list.length===1)return save(list[0].name+'.glb',await getBlob(list[0]));
  const z={};
- for(const x of list){let k=x.name+'.glb',i=2;while(z[k])k=`${x.name}_${i++}.glb`;z[k]=new Uint8Array(await x.blob.arrayBuffer())}
+ for(const x of list){let k=x.name+'.glb',i=2;while(z[k])k=`${x.name}_${i++}.glb`;z[k]=new Uint8Array(await(await getBlob(x)).arrayBuffer())}
  save('decorations.zip',new Blob([zipSync(z,{level:0})],{type:'application/zip'}));
 }
 openDeco=open;
@@ -2614,14 +2664,16 @@ $('#dcZoom').oninput=e=>zoom(+e.target.value);
 $('#dcOut').onclick=()=>zoom(+$('#dcZoom').value-30);$('#dcIn').onclick=()=>zoom(+$('#dcZoom').value+30);
 $('#deco .db').addEventListener('wheel',e=>{if(!e.ctrlKey||e.target.closest('.side2'))return;e.preventDefault();zoom(+$('#dcZoom').value+(e.deltaY<0?20:-20))},{passive:false});
 $('#dcAll').onclick=()=>{const ids=$$('#dcGrid .dc').map(c=>c.dataset.id),all=ids.every(i=>D.pick.has(i));ids.forEach(i=>all?D.pick.delete(i):D.pick.add(i));draw()};
-$('#dcDlSel').onclick=dlSelected;
+$('#dcDlSel').onclick=()=>dlSelected().catch(e=>toast(errMsg(e)));
+$('#dcSyncBtn').onclick=async()=>{if(!authed())await connect('');sync()};
 $('#dcGrid').onclick=e=>{const c=e.target.closest('.dc');if(!c)return;const id=c.dataset.id;
  if(e.target.closest('label')){if(e.target.tagName==='INPUT'){e.target.checked?D.pick.add(id):D.pick.delete(id);draw()}}else show(id)};
 $('#dcGrid').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.id)show(e.target.dataset.id)};
 $('#dcInfo').onclick=async e=>{const x=D.items.get(D.cur);if(!x)return;
- if(e.target.id==='dcDl')save(x.name+'.glb',x.blob);
+ if(e.target.id==='dcDl')try{save(x.name+'.glb',await getBlob(x))}catch(err){toast(errMsg(err))}
  if(e.target.id==='dcDel'){const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อลบ';return}
-  await D.db.req('m','readwrite',s=>s.delete(x.id));D.items.delete(x.id);D.pick.delete(x.id);D.cur=null;shut();const v=viewer();if(v.obj){v.scene.remove(v.obj);drop3d(v.obj);v.obj=null}draw();info()}};
+  if(x.driveId){try{for(const id of[x.driveId,x.thumbId])if(id)await api(`files/${id}?fields=id`,{method:'PATCH',headers:JH,body:JSON.stringify({trashed:true})})}catch(err){toast('ลบไม่ได้: '+errMsg(err));return}}
+  await forget(x.id);D.cur=null;shut();const v=viewer();if(v.obj){v.scene.remove(v.obj);drop3d(v.obj);v.obj=null}draw();info()}};
 for(const t of['dragenter','dragover','drop'])window.addEventListener(t,e=>{if($('#deco').hidden)return;e.preventDefault();e.stopImmediatePropagation();$('#dcZone').classList.toggle('over',t!=='drop'&&!!e.target.closest?.('#dcZone'));if(t==='drop'&&e.dataTransfer.files.length){$('#dcImp').close();enqueue([...e.dataTransfer.files])}},true);
 }
 function goStudio(){if(PV.on)pvExit();if(pending)flush();APP='home';$('#studio').hidden=false;menuEl.hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;$('#inspect').hidden=true;renderStudio()}
