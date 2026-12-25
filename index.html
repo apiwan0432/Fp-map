@@ -645,7 +645,11 @@ body.walking .wk{display:block}
     <span class="art artInsp"><svg viewBox="0 0 240 110" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="82,18 124,42 124,86 82,102 40,86 40,42" fill="color-mix(in srgb,var(--li) 14%,transparent)" stroke="var(--li)" stroke-width="2.2"/><path d="M82 18v84M40 42l84 44M124 42L40 86M40 42l42 18 42-18M82 60v42" stroke="var(--li)" stroke-opacity=".7" stroke-width="1.5"/><circle cx="82" cy="18" r="3.2" fill="var(--em)"/><circle cx="124" cy="42" r="3.2" fill="var(--em)"/><circle cx="40" cy="42" r="3.2" fill="var(--em)"/><circle cx="82" cy="60" r="3.2" fill="var(--em)"/><rect x="144" y="24" width="66" height="10" rx="5" fill="var(--em)" fill-opacity=".85"/><rect x="144" y="42" width="52" height="8" rx="4" fill="var(--li)" fill-opacity=".75"/><rect x="144" y="58" width="60" height="8" rx="4" fill="var(--ok)" fill-opacity=".75"/><rect x="144" y="74" width="40" height="8" rx="4" fill="var(--mu)" fill-opacity=".5"/></g></svg></span>
     <span class="tx"><b>ตรวจไฟล์ GLB</b><span>ดูจำนวน Polygon, Vertex, ขนาด, Material, Animation และ Texture ทั้งหมด พร้อมโหมด Wireframe</span><small>ลากไฟล์ GLB มาวางเพื่อตรวจสอบทันที</small></span>
    </button>
-   <div class="tool soon"><span class="art artSoon"><svg class="i"><use href="#i-plus"/></svg></span><span class="tx"><b>เครื่องมือถัดไป</b><span>บอก Claude ได้เลยว่าอยากได้อะไรเพิ่ม</span></span></div>
+   <button class="tool" data-tool="deco">
+<span class="art"><svg viewBox="0 0 240 110" aria-hidden="true" fill="none" stroke="var(--em)" stroke-width="2.2" stroke-linejoin="round"><path d="M40 92h160M52 92V58h40v34M104 92V30h34v62M150 92V68h36v24M62 58l10-22 10 22"/></svg></span>
+<span class="tx"><b>คลัง Decoration</b><span>นำเข้า GLB เก็บเป็นคลัง ดู 3D, จำนวน Polygon, ขนาดไฟล์ และเลือกดาวน์โหลด</span><small>เลือกหลายชิ้นแล้วโหลดเป็น .zip ได้</small></span>
+</button>
+<div class="tool soon"><span class="art artSoon"><svg class="i"><use href="#i-plus"/></svg></span><span class="tx"><b>เครื่องมือถัดไป</b><span>บอก Claude ได้เลยว่าอยากได้อะไรเพิ่ม</span></span></div>
   </div>
   <footer class="stFoot"><button class="ghost" id="stInstall"><svg class="i"><use href="#i-phone"/></svg>ติดตั้งแอพ</button><button class="ghost" id="stHelp">วิธีใช้</button><span class="mu" style="margin-left:auto">งานทั้งหมดเก็บใน Google Drive ของคุณ</span></footer>
  </div>
@@ -1159,6 +1163,56 @@ input:not([type=range]):not([type=checkbox]):not([type=color]):focus,select:focu
 <canvas id="snowfx" aria-hidden="true" hidden></canvas>
 <div class="toast" id="toast" role="status"></div>
 
+<style>
+#deco{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+#deco[hidden]{display:none}
+#toast{z-index:70!important}
+#deco .dh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:var(--pn);border-bottom:1px solid var(--ln)}
+#deco .dh b{margin-right:auto}
+#deco .db{flex:1;min-height:0;display:grid;grid-template-columns:1fr minmax(300px,42%)}
+#dcGrid{overflow:auto;padding:10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start}
+#deco .dc{background:var(--pn);border:2px solid var(--ln);border-radius:12px;padding:6px;cursor:pointer;min-width:0}
+#deco .dc.on{border-color:var(--em)}
+#deco .dc img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+#deco .dc div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deco .dc label{display:flex;gap:6px;align-items:center;font-size:12px}
+#deco .side2{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--ln);background:var(--pn)}
+#deco .db{display:block;overflow:auto}
+#dcGrid{overflow:visible;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--dcw,210px)),1fr));gap:14px;padding:14px}
+#deco .dc{transition:border-color .15s}
+#deco .dc:hover{border-color:var(--em)}
+#deco .dc img{background:radial-gradient(circle,var(--pn3),var(--pn2));border-radius:8px;margin-bottom:6px}
+#deco .side2{position:fixed;inset:0;z-index:2;border:0;background:var(--bg);display:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#deco .side2.open{display:flex}
+#dcBar{display:flex;gap:8px;padding:8px 10px;background:var(--pn);border-bottom:1px solid var(--ln)}
+#dcClose{margin-right:auto}
+#dcInfo{background:var(--pn);border-top:1px solid var(--ln)}
+#dcView{flex:1;min-height:220px;position:relative;overflow:hidden}
+#dcView canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+#dcInfo{padding:10px;overflow:auto;max-height:45%}
+@media(max-width:760px){#deco .db{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#deco .side2{border-left:0;border-top:1px solid var(--ln)}#dcView{min-height:140px}}
+</style>
+<div id="deco" hidden>
+<style>#dcZone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;min-height:min(50vh,320px);border:2px dashed var(--ln);border-radius:14px;background:var(--pn2);color:var(--ink);text-align:center;cursor:pointer}
+#dcZone:hover,#dcZone.over{border-color:var(--em);background:var(--pn3)}</style>
+<dialog id="dcImp" aria-label="นำเข้า GLB" style="background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:16px;padding:14px;width:min(92vw,560px)">
+<button type="button" id="dcZone"><b>ลากไฟล์ .glb มาวางตรงนี้</b><span class="mu">หรือกดเพื่อเลือกไฟล์ เลือกได้หลายไฟล์</span></button>
+<div style="text-align:right;margin-top:10px"><button id="dcImpClose">ปิด</button></div>
+</dialog>
+<dialog id="dcDup" style="background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:14px;padding:16px;width:min(92vw,420px)">
+<h2>มีไฟล์ชื่อนี้อยู่แล้ว</h2><p id="dcDupMsg" style="overflow-wrap:anywhere"></p>
+<label>ชื่อใหม่ (ถ้าจะเก็บแยก)<input id="dcDupName" type="text" style="width:100%;box-sizing:border-box;margin:4px 0 6px"></label>
+<p id="dcDupErr" role="alert" class="mu"></p>
+<label style="display:flex;gap:6px;margin-bottom:10px"><input id="dcDupAll" type="checkbox">ทำแบบเดียวกันกับไฟล์ซ้ำที่เหลือในรอบนี้</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" data-a="rename">เก็บแยก เปลี่ยนชื่อ</button><button data-a="over">วางทับไฟล์เดิม</button><button class="ghost" data-a="skip">ข้าม</button></div>
+</dialog>
+<div class="dh"><button class="ghost" id="dcBack">← กลับ</button><b>คลัง Decoration</b>
+<input id="dcQ" type="search" placeholder="ค้นหาชื่อ…">
+<span role="group" aria-label="ขนาดการ์ด" style="display:flex;gap:4px;align-items:center"><button id="dcOut" aria-label="ย่อ">−</button><input id="dcZoom" type="range" min="110" max="420" step="10" value="210" aria-label="ขนาดการ์ด" style="width:110px"><button id="dcIn" aria-label="ขยาย">+</button></span>
+<button id="dcAll">เลือกทั้งหมด</button><button id="dcDlSel" disabled>ดาวน์โหลดที่เลือก</button>
+<button class="pri" id="dcAdd">+ นำเข้า GLB</button><input id="dcFile" type="file" accept=".glb" multiple hidden></div>
+<div class="db"><div id="dcGrid"></div><div class="side2" role="dialog" aria-label="ดูโมเดล"><div id="dcBar"><button id="dcClose">← กลับไปคลัง</button><button id="dcPrev">‹ ก่อนหน้า</button><button id="dcNext">ถัดไป ›</button></div><div id="dcView"></div><div id="dcInfo"></div></div></div>
+</div>
 <script>window.addEventListener('error',e=>{const b=document.getElementById('boot');if(b&&b.isConnected)b.textContent='โหลดไม่สำเร็จ: '+(e.message||'ไม่ทราบสาเหตุ')});setTimeout(()=>{const b=document.getElementById('boot');if(b&&b.isConnected)b.textContent='โหลด 3D engine ไม่สำเร็จ — ตรวจการเชื่อมต่อแล้วรีโหลดหน้า'},25000);</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/","fflate":"https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js"}}</script>
 <script type="module">
@@ -2454,10 +2508,126 @@ function renderStudio(){
   const n=[...lib.values()].filter(a=>!a.builtin&&!a.missing).length;$('#stMapInfo').textContent=`คลังโมเดล ${n} ชิ้น`+(cur.id?` · เปิดค้างไว้: ${cur.name}`:'');
   $('#stInstall').hidden=standalone();
 }
+let openDeco;
+/* ---------- คลัง Decoration ---------- */
+{const D={db:Object.assign({},idb,{db:null}),items:new Map(),pick:new Set(),cur:null,v:null,seq:0,ready:null};
+const sizeTx=n=>n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+const num=n=>n.toLocaleString('en-US');
+function viewer(){
+ if(D.v)return D.v;
+ const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.01,100);
+ scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+ $('#dcView').append(r.domElement);
+ const oc=new OrbitControls(cam,r.domElement);
+ const fit=()=>{const b=$('#dcView'),w=b.clientWidth||300,h=b.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ new ResizeObserver(fit).observe($('#dcView'));
+ r.setAnimationLoop(()=>{if(!$('#deco').hidden){oc.update();r.render(scene,cam)}});
+ return D.v={r,scene,cam,oc,fit,obj:null};
+}
+function drop3d(o){if(!o)return;o.traverse(m=>{if(!m.isMesh)return;m.geometry.dispose();for(const t of[].concat(m.material)){for(const k in t)if(t[k]&&t[k].isTexture)t[k].dispose();t.dispose()}})}
+function mount(obj){
+ const v=viewer();if(v.obj){v.scene.remove(v.obj);drop3d(v.obj)}
+ const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),len=box.getSize(new THREE.Vector3()).length()||1;
+ const g=new THREE.Group();g.add(obj);g.scale.setScalar(2/len);g.position.copy(c).multiplyScalar(-2/len);
+ v.scene.add(g);v.obj=g;v.fit();v.cam.position.set(1.7,1.1,2.2);v.oc.target.set(0,0,0);v.oc.update();v.r.render(v.scene,v.cam);
+}
+function stats(root){
+ let tri=0,vert=0;const mats=new Set(),tex=new Set();
+ root.traverse(m=>{if(!m.isMesh)return;const g=m.geometry,p=g.attributes.position,n=m.isInstancedMesh?m.count:1;
+  tri+=(g.index?g.index.count:p.count)/3*n;vert+=p.count*n;
+  for(const t of[].concat(m.material)){mats.add(t);for(const k in t)if(t[k]&&t[k].isTexture)tex.add(t[k].source)}});
+ return{tri:Math.round(tri),vert,mat:mats.size,tex:tex.size};
+}
+async function open(){
+ APP='deco';$('#studio').hidden=true;$('#deco').hidden=false;
+ D.ready=D.ready||(async()=>{D.db.db=await D.db.open('fp-deco',['m']);for(const x of await D.db.req('m','readonly',s=>s.getAll())||[])D.items.set(x.id,x)})();
+ await D.ready;viewer();draw();info();
+}
+function draw(){
+ const q=$('#dcQ').value.trim().toLowerCase(),list=[...D.items.values()].filter(x=>x.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+ $('#dcGrid').innerHTML=list.map(x=>`<div class="dc ${x.id===D.cur?'on':''}" data-id="${x.id}" tabindex="0"><img src="${x.thumb}" alt=""><div title="${esc(x.name)}"><b>${esc(x.name)}</b></div><div class="mu">${num(x.tri)} polygon</div><div class="mu">${sizeTx(x.size)}</div><label><input type="checkbox" ${D.pick.has(x.id)?'checked':''}>เลือก</label></div>`).join('')
+  ||`<p class="mu" style="grid-column:1/-1">${D.items.size?'ไม่พบชื่อที่ค้นหา':'ยังไม่มีโมเดล กด “นำเข้า GLB” หรือลากไฟล์มาวางที่นี่'}</p>`;
+ const b=$('#dcDlSel');b.disabled=!D.pick.size;b.textContent=D.pick.size?`ดาวน์โหลดที่เลือก (${D.pick.size}) · ${sizeTx([...D.pick].reduce((s,i)=>s+D.items.get(i).size,0))}`:'ดาวน์โหลดที่เลือก';
+}
+function info(){
+ const x=D.items.get(D.cur);
+ $('#dcInfo').innerHTML=x?`<h2>${esc(x.name)}</h2><p>Polygon (สามเหลี่ยม): <b>${num(x.tri)}</b><br>Vertex: ${num(x.vert)}<br>ขนาดไฟล์: <b>${sizeTx(x.size)}</b><br>Material: ${x.mat} · Texture: ${x.tex}</p><button class="pri" id="dcDl">ดาวน์โหลด GLB</button> <button class="ghost" id="dcDel">ลบออกจากคลัง</button>`:'';
+}
+async function show(id){
+ D.cur=id;$('#deco .side2').classList.add('open');draw();info();const v0=viewer();if(v0.obj)v0.obj.visible=false;const n=++D.seq,x=D.items.get(id);
+ try{const g=await parseGLB(await x.blob.arrayBuffer());if(n===D.seq)mount(g.scene);else drop3d(g.scene)}catch{toast('เปิด '+x.name+' ไม่ได้')}
+}
+const same=n=>[...D.items.values()].find(x=>x.name.toLowerCase()===n.toLowerCase());
+const freeName=n=>{let i=2;while(same(`${n}_${i}`))i++;return`${n}_${i}`};
+function askDup(name){
+ const d=$('#dcDup'),inp=$('#dcDupName');
+ $('#dcDupMsg').textContent=name+'.glb';inp.value=freeName(name);$('#dcDupErr').textContent='';$('#dcDupAll').checked=false;d.showModal();
+ return new Promise(res=>{
+  const done=a=>{const r={a,name:inp.value.trim().replace(/\.glb$/i,''),all:$('#dcDupAll').checked};d.onclick=d.oncancel=null;d.close();res(r)};
+  d.oncancel=e=>{e.preventDefault();done('skip')};
+  d.onclick=e=>{const a=e.target.dataset.a;if(!a)return;const n=inp.value.trim().replace(/\.glb$/i,'');
+   if(a==='rename'&&(!n||same(n))){$('#dcDupErr').textContent=n?'ชื่อนี้มีอยู่แล้ว ใช้ชื่ออื่น':'กรุณาใส่ชื่อ';return}
+   done(a)};
+ });
+}
+let queue=Promise.resolve();
+const enqueue=files=>queue=queue.then(()=>add(files)).catch(()=>toast('นำเข้าไม่สำเร็จ'));
+async function add(files){
+ await D.ready;let ok=0,skip=0,rule=null;const bad=[];
+ for(const f of files){
+  if(!/\.glb$/i.test(f.name)){bad.push(f.name);continue}
+  let name=f.name.replace(/\.glb$/i,''),old=same(name);
+  if(old){const c=rule?{a:rule,name:freeName(name)}:await askDup(name);if(c.all)rule=c.a;
+   if(c.a==='skip'){skip++;continue}
+   if(c.a==='rename'){name=c.name;old=null}}
+  try{const g=await parseGLB(await f.arrayBuffer()),st=stats(g.scene);D.seq++;mount(g.scene);const v=viewer();v.r.setSize(400,400,false);v.cam.aspect=1;v.cam.updateProjectionMatrix();v.r.render(v.scene,v.cam);
+   const x={id:old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,size:f.size,blob:f.slice(0,f.size,'model/gltf-binary'),thumb:viewer().r.domElement.toDataURL('image/png'),...st};
+   D.items.set(x.id,x);ok++;
+   if(await D.db.req('m','readwrite',s=>s.put(x,x.id))===null)toast('บันทึกลงเครื่องไม่ได้ โมเดลจะหายเมื่อปิดหน้า');
+  }catch{bad.push(f.name)}
+ }
+ draw();
+ toast(`นำเข้า ${ok} ไฟล์`+(skip?` · ข้าม ${skip}`:'')+(bad.length?` · ไม่สำเร็จ: ${bad.join(', ')}`:''));
+}
+async function dlSelected(){
+ const list=[...D.pick].map(i=>D.items.get(i));
+ if(list.length===1)return save(list[0].name+'.glb',list[0].blob);
+ const z={};
+ for(const x of list){let k=x.name+'.glb',i=2;while(z[k])k=`${x.name}_${i++}.glb`;z[k]=new Uint8Array(await x.blob.arrayBuffer())}
+ save('decorations.zip',new Blob([zipSync(z,{level:0})],{type:'application/zip'}));
+}
+openDeco=open;
+const shut=()=>{D.seq++;$('#deco .side2').classList.remove('open')};
+const step=d=>{const ids=$$('#dcGrid .dc').map(c=>c.dataset.id);if(ids.length)show(ids[(ids.indexOf(D.cur)+d+ids.length)%ids.length])};
+$('#dcClose').onclick=shut;$('#dcPrev').onclick=()=>step(-1);$('#dcNext').onclick=()=>step(1);
+window.addEventListener('keydown',e=>{if($('#deco').hidden)return;e.stopImmediatePropagation();if(!$('#deco .side2').classList.contains('open'))return;
+ if(e.key==='Escape')shut();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)},true);
+$('#dcBack').onclick=()=>{$('#deco').hidden=true;goStudio()};
+$('#dcAdd').onclick=()=>$('#dcImp').showModal();
+$('#dcImpClose').onclick=()=>$('#dcImp').close();
+$('#dcZone').onclick=()=>$('#dcFile').click();
+$('#dcFile').onchange=e=>{$('#dcImp').close();enqueue([...e.target.files]);e.target.value=''};
+$('#dcQ').oninput=draw;
+const zoom=w=>{w=Math.min(420,Math.max(110,Math.round(w/10)*10||210));$('#dcZoom').value=w;$('#dcGrid').style.setProperty('--dcw',w+'px');try{localStorage.setItem('deco-zoom',w)}catch{}};
+try{zoom(+localStorage.getItem('deco-zoom')||210)}catch{zoom(210)}
+$('#dcZoom').oninput=e=>zoom(+e.target.value);
+$('#dcOut').onclick=()=>zoom(+$('#dcZoom').value-30);$('#dcIn').onclick=()=>zoom(+$('#dcZoom').value+30);
+$('#deco .db').addEventListener('wheel',e=>{if(!e.ctrlKey||e.target.closest('.side2'))return;e.preventDefault();zoom(+$('#dcZoom').value+(e.deltaY<0?20:-20))},{passive:false});
+$('#dcAll').onclick=()=>{const ids=$$('#dcGrid .dc').map(c=>c.dataset.id),all=ids.every(i=>D.pick.has(i));ids.forEach(i=>all?D.pick.delete(i):D.pick.add(i));draw()};
+$('#dcDlSel').onclick=dlSelected;
+$('#dcGrid').onclick=e=>{const c=e.target.closest('.dc');if(!c)return;const id=c.dataset.id;
+ if(e.target.closest('label')){if(e.target.tagName==='INPUT'){e.target.checked?D.pick.add(id):D.pick.delete(id);draw()}}else show(id)};
+$('#dcGrid').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.id)show(e.target.dataset.id)};
+$('#dcInfo').onclick=async e=>{const x=D.items.get(D.cur);if(!x)return;
+ if(e.target.id==='dcDl')save(x.name+'.glb',x.blob);
+ if(e.target.id==='dcDel'){const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อลบ';return}
+  await D.db.req('m','readwrite',s=>s.delete(x.id));D.items.delete(x.id);D.pick.delete(x.id);D.cur=null;shut();const v=viewer();if(v.obj){v.scene.remove(v.obj);drop3d(v.obj);v.obj=null}draw();info()}};
+for(const t of['dragenter','dragover','drop'])window.addEventListener(t,e=>{if($('#deco').hidden)return;e.preventDefault();e.stopImmediatePropagation();$('#dcZone').classList.toggle('over',t!=='drop'&&!!e.target.closest?.('#dcZone'));if(t==='drop'&&e.dataTransfer.files.length){$('#dcImp').close();enqueue([...e.dataTransfer.files])}},true);
+}
 function goStudio(){if(PV.on)pvExit();if(pending)flush();APP='home';$('#studio').hidden=false;menuEl.hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;$('#inspect').hidden=true;renderStudio()}
 function goMap(){APP='map';$('#studio').hidden=true;$('#icon').hidden=true;$('#fix').hidden=true;$('#inspect').hidden=true;menuShow()}
 function goIcon(){APP='icon';$('#studio').hidden=true;menuEl.hidden=true;$('#fix').hidden=true;$('#inspect').hidden=true;$('#icon').hidden=false;icOpen()}
-$('#studio').addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){const k=t.dataset.tool;k==='map'?goMap():k==='fix'?goFix():k==='inspect'?goInspect():goIcon();return}if(e.target.closest('#stDrive'))openAcct();else if(e.target.closest('#stCid'))copyText(CLIENT_ID,'คัดลอก Client ID แล้ว')});
+$('#studio').addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){const k=t.dataset.tool;k==='deco'?openDeco():k==='map'?goMap():k==='fix'?goFix():k==='inspect'?goInspect():goIcon();return}if(e.target.closest('#stDrive'))openAcct();else if(e.target.closest('#stCid'))copyText(CLIENT_ID,'คัดลอก Client ID แล้ว')});
 $('#stInstall').onclick=()=>$('#bInstall').click();
 $('#stHelp').onclick=()=>{$('#ovHelp').hidden=false};
 $('#mnStudio').onclick=goStudio;
@@ -3406,6 +3576,7 @@ inPickHook=async a=>{try{toast('กำลังโหลด '+a.name+'…');awai
   else setStatus('แตะ “เชื่อม Drive” เพื่อเก็บงานใน Google Drive','busy');
 })();
 }
+
 </script>
 </body>
 </html>
